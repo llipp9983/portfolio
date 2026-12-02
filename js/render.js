@@ -176,6 +176,12 @@
   }
 
   function renderDesign(c) {
+    var arch = document.getElementById('design-archive');
+    if (c.designArchive && filled(c.designArchive.url)) {
+      arch.href = c.designArchive.url;
+      arch.textContent = c.designArchive.label || '전체 작업 보기';
+      arch.hidden = false;
+    }
     var track = document.getElementById('design-track');
     RD.list(c.design).forEach(function (d) {
       var web = d.type === 'Web';
@@ -209,17 +215,32 @@
       rows.forEach(function (t) {
         var li = el('li');
         li.appendChild(el('time', null, t.period));
-        li.appendChild(el('span', null, t.text));
+        var body = el('div', 'timeline__body');
+        body.appendChild(el('b', null, t.text));
+        if (filled(t.role)) body.appendChild(el('span', 'timeline__role', t.role));
+        if (filled(t.desc)) body.appendChild(el('p', 'timeline__desc', t.desc));
+        li.appendChild(body);
         tl.appendChild(li);
       });
     }
     var tools = document.getElementById('tools');
     RD.list(c.tools).forEach(function (t) { tools.appendChild(el('li', null, t)); });
+    var facts = document.getElementById('facts');
+    RD.list(c.about && c.about.facts).forEach(function (f) {
+      if (!filled(f.value)) return;
+      facts.appendChild(el('dt', null, f.label));
+      facts.appendChild(el('dd', null, f.value));
+    });
   }
 
   function renderContact(c) {
     var box = document.getElementById('contact-actions');
     var ct = c.contact;
+    if (filled(ct.phone)) {
+      var tel = el('a', 'contact__email', ct.phone);
+      tel.href = 'tel:' + String(ct.phone).replace(/[^0-9+]/g, '');
+      box.appendChild(tel);
+    }
     if (filled(ct.email)) {
       var a = el('a', 'contact__email', ct.email);
       a.href = 'mailto:' + ct.email;

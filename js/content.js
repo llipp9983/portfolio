@@ -14,7 +14,7 @@
 window.CONTENT = {
   profile: {
     name: '김순규',
-    nameEn: 'Kim Soongyu',
+    nameEn: 'Kim Soon Gyu',
     title: 'AI 영상 디자인 마케터',
     titleEn: 'AI Video Design Marketer',
     brand: 'redoodle.studio'
@@ -28,48 +28,72 @@ window.CONTENT = {
     noteLeft: 'AI는 도구,\n판단은 사람',
     noteRight: '전부 직접\n기획·촬영·편집',
     // 쇼릴(대표 영상) — 있으면 '쇼릴 보기' 버튼이 생깁니다
-    reel: { poster: '', preview: '', full: '' }
+    reel: { poster: '', preview: '', full: 'https://youtu.be/34f73_kPLus' }
   },
 
   strengths: [
     {
-      title: 'AI를 쓰는 영상 마케팅',
-      desc: '아이디어 발상, 스크립트, 이미지·영상 생성에 AI를 붙여 한 편을 만드는 시간을 줄입니다. 남는 시간은 메시지와 완성도에 씁니다.',
-      metric: { value: '', label: '' } // 예) value: '3배', label: '제작 속도'
+      title: 'AI를 쓰는 영상 마케터',
+      desc: '기획, 카피, 이미지, 판매 데이터 정리에 AI를 붙여 속도를 냅니다. 카페24 자사몰을 개선하고 전후 4개월을 비교했더니 월평균 매출은 12.59%, 주문 전환율은 13.45%에서 14.50%로 올랐습니다.',
+      metric: { value: '+12.59%', label: '카페24 월평균 매출 (개선 전후 4개월 비교)' }
     },
     {
-      title: '팔리는 장면을 찍고 자르는 영상·모션',
-      desc: '브이로그, 제품 광고, 레시피 모션그래픽까지. 첫 3초에 멈추게 하고 끝까지 보게 만드는 편집을 합니다.',
+      title: '제품을 빨리 이해시키는 영상',
+      desc: '70초 브랜드 홍보영상, 기업 소개 영상, 30초 세로형 제품소개 영상까지. 짧은 시간 안에 제품의 쓰임과 장점이 보이도록 기획하고 편집합니다.',
       metric: { value: '', label: '' }
     },
     {
-      title: '웹과 편집디자인까지',
-      desc: '영상이 올라갈 랜딩 페이지와 인쇄물까지 같은 톤으로 이어서 만듭니다. 팀 안에서 외주 없이 캠페인 하나를 끝까지 낼 수 있습니다.',
-      metric: { value: '', label: '' }
+      title: '웹, 상세페이지, 편집디자인까지',
+      desc: '홈페이지와 랜딩페이지, 상세페이지, 배너, 카탈로그와 리플렛을 같은 톤으로 만들고 쇼핑몰에 직접 올려 운영합니다.',
+      metric: { value: '55개', label: '2019–2026 프로젝트' }
     }
   ],
 
   videos: [
     {
+      id: 'brand-film',
+      title: '모던위생복 브랜드 홍보영상',
+      category: 'Brand Film',
+      year: '2026',
+      role: ['기획', '편집', '모션그래픽'],
+      tools: ['Premiere Pro', 'After Effects'],
+      intent: '“위생의 기준을 만드는 기업”이라는 한 줄 메시지로 위생복부터 소모품까지 70초 안에 소개하고, 마지막에 맞춤 제작과 공식 쇼핑몰로 연결했습니다.',
+      poster: 'assets/posters/brand-film.webp',
+      preview: '',
+      full: 'https://youtu.be/34f73_kPLus'
+    },
+    {
+      id: 'md1001s',
+      title: 'MD-1001S 제품소개 숏폼',
+      category: 'Product Ad',
+      year: '2026',
+      role: ['기획', '편집', '모션그래픽'],
+      tools: ['Premiere Pro', 'After Effects'],
+      intent: '공용 위생복 상의의 특징과 착용 모습을 약 30초 세로 영상으로 압축했습니다.',
+      poster: 'assets/posters/md1001s.webp',
+      preview: '',
+      full: 'https://youtu.be/UoqZJAncHMI'
+    },
+    {
+      id: 'company-film',
+      title: '모던위생복 기업 소개 영상',
+      category: 'Company Film',
+      year: '2026',
+      role: ['기획', '편집'],
+      tools: ['Premiere Pro', 'After Effects'],
+      intent: '회사가 다루는 제품과 서비스를 한눈에 이해할 수 있도록 구성했습니다.',
+      poster: 'assets/posters/company-film.webp',
+      preview: '',
+      full: 'https://youtu.be/5UvYBxLVJy8'
+    },
+    {
       id: 'vlog',
       title: '브이로그',
       category: 'Vlog',
       year: '2026',
-      role: ['기획', '촬영', '편집', '색보정'],
-      tools: ['Premiere Pro', 'DaVinci Resolve'],
+      role: ['기획', '촬영', '편집'],
+      tools: ['Premiere Pro'],
       intent: '일상의 리듬을 컷 길이로 설계했습니다.',
-      poster: '',
-      preview: '',
-      full: ''
-    },
-    {
-      id: 'product',
-      title: '제품 광고',
-      category: 'Commercial',
-      year: '2026',
-      role: ['기획', '촬영', '편집', '모션'],
-      tools: ['Premiere Pro', 'After Effects'],
-      intent: '제품이 손에 들리는 순간을 가장 먼저 보여줍니다.',
       poster: '',
       preview: '',
       full: ''
@@ -91,8 +115,8 @@ window.CONTENT = {
       title: 'AI 활용 니콘 영상',
       category: 'AI Film',
       year: '2026',
-      role: ['기획', 'AI 생성', '편집', '사운드'],
-      tools: ['Midjourney', 'Runway', 'Premiere Pro'],
+      role: ['기획', 'AI 생성', '편집'],
+      tools: ['Premiere Pro'],
       intent: '카메라가 담는 순간을 AI 이미지와 실제 촬영으로 엮었습니다.',
       poster: '',
       preview: '',
@@ -102,34 +126,44 @@ window.CONTENT = {
 
   // AI 작업 흐름 — 4단계
   workflow: [
-    { title: '기획', ai: ['ChatGPT', 'Claude'], human: '타깃과 한 줄 메시지는 직접 정합니다.' },
-    { title: '생성', ai: ['Midjourney', 'Runway', 'ElevenLabs'], human: '수십 개 시안 중 브랜드에 맞는 것만 고릅니다.' },
-    { title: '편집', ai: ['Premiere Pro 생성형 확장', 'CapCut 자동 자막'], human: '컷의 길이와 리듬은 손으로 맞춥니다.' },
-    { title: '배포', ai: ['플랫폼별 리사이즈', '카피 변형 테스트'], human: '반응을 보고 다음 편을 고칩니다.' }
+    { title: '기획', ai: ['브랜드 아이디어 도출', '기획서와 카피 초안'], human: '타깃과 핵심 메시지는 직접 정합니다.' },
+    { title: '제작', ai: ['이미지·목업 생성', 'HTML·CSS 구현 보조'], human: '브랜드 컬러와 톤에 맞는 것만 골라 다듬습니다.' },
+    { title: '적용', ai: ['상품 정보 정리'], human: '카페24와 쿠팡에 직접 올리고 상품·가격·옵션을 관리합니다.' },
+    { title: '분석', ai: ['판매 데이터 정리', '성과 인사이트 초안'], human: '숫자를 보고 다음에 고칠 곳을 직접 판단합니다.' }
   ],
 
   // 편집·웹디자인 — 항목을 복사해서 늘릴 수 있습니다
   // type: 'Editorial' 또는 'Web'
   design: [
-    { title: '편집디자인 01', type: 'Editorial', image: '', link: '' },
-    { title: '웹디자인 01', type: 'Web', image: '', link: '' },
-    { title: '편집디자인 02', type: 'Editorial', image: '', link: '' },
-    { title: '웹디자인 02', type: 'Web', image: '', link: '' },
-    { title: '편집디자인 03', type: 'Editorial', image: '', link: '' },
-    { title: '웹디자인 03', type: 'Web', image: '', link: '' }
+    { title: '리얼스윔 아카데미 홈페이지', type: 'Web', image: 'assets/work/realswim-web.webp', link: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio?work=32' },
+    { title: '모던위생복 제품 카탈로그 (34쪽)', type: 'Editorial', image: 'assets/work/catalog.webp', link: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio?work=49' },
+    { title: 'NODEN 웹사이트 (AI로 기획·제작)', type: 'Web', image: 'assets/work/noden-web.webp', link: 'https://noden-smart-workspace.choyatv.chatgpt.site/' },
+    { title: 'PRO PROW 안전화 4단 리플렛', type: 'Editorial', image: 'assets/work/proprow-leaflet.webp', link: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio?work=10' },
+    { title: '모던에이치씨 기업 홈페이지', type: 'Web', image: 'assets/work/modernhc-web.webp', link: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio?work=58' },
+    { title: '코오롱글로벌 안전화 잡지 광고', type: 'Editorial', image: 'assets/work/kolon-magazine.webp', link: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio?work=17' },
+    { title: '반도아이비플래닛 홈페이지', type: 'Web', image: 'assets/work/bando-web.webp', link: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio?work=29' }
   ],
+  // 전체 작업 모음 주소 (디자인 섹션 제목 옆 링크)
+  designArchive: { label: '작업 55개 전체 보기', url: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio' },
 
   about: {
-    intro: '영상과 디자인을 각각 다른 사람이 맡으면 톤이 흩어집니다. 저는 기획부터 마지막 업로드까지 한 흐름으로 만들 수 있어서, 마케팅 팀에서 한 사람 몫 이상을 합니다. AI는 더 빨리, 더 많이 시도하는 데 씁니다.',
-    // 경력 — period(기간)와 text(내용)를 채워주세요
+    intro: '5년 8개월 동안 광고, 브랜드, 스포츠, 분양, 이커머스 분야에서 일했습니다. 영상과 디자인, 쇼핑몰 적용과 운영까지 한 흐름으로 이어서 하기 때문에 마케팅 팀에서 한 사람 몫 이상을 합니다.',
+    // 경력 — period(기간), text(회사), role(역할), desc(한 일)
     timeline: [
-      { period: '', text: '' },
-      { period: '', text: '' },
-      { period: '', text: '' }
+      { period: '현재', text: '모던에이치씨', role: '웹디자인 · 디자인연구개발', desc: '공식 쇼핑몰, 상세페이지, 배너, 오픈마켓 콘텐츠와 운영 체계 개선' },
+      { period: '2025', text: '서부산 SK V1 · 반도아이비플래닛', role: '영업마케팅 · 콘텐츠 기획', desc: '분양 웹콘텐츠, 랜딩페이지, 카피라이팅과 영업 홍보물' },
+      { period: '2024–25', text: '국제식품 스포츠클럽 · 빅토리회관', role: '마케팅 · 그래픽 디자인', desc: '온·오프라인 프로모션, 웹콘텐츠, 촬영과 공간 커뮤니케이션' },
+      { period: '2019–23', text: '빅토스 디자인 · 레브드디자인', role: '브랜드 · 광고 디자인', desc: '브랜드 웹, 상세페이지, E-book, 패키지, 편집물과 제안서' }
+    ],
+    // 학력·자격 등
+    facts: [
+      { label: '학력', value: '고신대학교 시각디자인 전공' },
+      { label: '자격', value: 'GTQ 그래픽기술자격 1급' },
+      { label: '지역', value: '부산광역시' }
     ]
   },
 
-  tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Photoshop', 'Illustrator', 'InDesign', 'Figma', 'Midjourney', 'Runway', 'ChatGPT'],
+  tools: ['Photoshop', 'Illustrator', 'Premiere Pro', 'After Effects', 'InDesign', 'HTML5 · CSS3', 'ChatGPT', '카페24', 'PowerPoint'],
 
   // 직접 운영하는 인스타그램 브랜드 계정
   channel: {
@@ -160,6 +194,7 @@ window.CONTENT = {
   contact: {
     // 맨 아래 연락 영역 안내 문장
     lede: '영상 마케팅, 영상·콘텐츠 디자인 포지션에 지원합니다. 경력과 자세한 내용은 이력서 PDF에 정리했습니다.',
+    phone: '010-9983-3892',
     email: '',                       // 예) 'hello@example.com'
     resume: 'assets/resume.pdf',     // 이력서 PDF 경로
     instagram: 'https://www.instagram.com/redoodle.studio/',

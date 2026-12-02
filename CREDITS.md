@@ -17,3 +17,4 @@
 | 파일 | 출처 | 권리 |
 |---|---|---|
 | assets/insta/redu-*.jpg | 김순규 본인이 운영하는 인스타그램 @redoodle.studio 게시물 표지 (2026-11) | 본인 저작물 |
+| assets/work/*.webp, assets/posters/*.webp | 김순규 본인 작업물 (이전 포트폴리오 사이트 sunkyukim-portfolio.choyatv.chatgpt.site 에서 옮김) | 본인 저작물 |
