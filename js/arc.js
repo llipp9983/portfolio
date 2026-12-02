@@ -114,36 +114,45 @@
       requestAnimationFrame(tick);
     }
 
+    /* 끌기: 포인터를 띠에 붙잡아 두어, 커서가 띠 밖으로 나가도 끝까지 따라온다 */
     box.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    var pid = null;
     box.addEventListener('pointerdown', function (e) {
-      if (e.button !== 0) return;
-      dragging = true; moved = 0; vel = 0;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.pointerType === 'mouse') e.preventDefault(); // 글자 선택·이미지 끌기 방지
+      dragging = true; moved = 0; vel = 0; pid = e.pointerId;
       lastX = e.clientX; lastT = performance.now();
       downTarget = e.target.closest('.arc__card');
+      try { box.setPointerCapture(pid); } catch (err) { /* 일부 브라우저 */ }
       box.classList.add('is-dragging');
     });
-    window.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
+    function onMove(e) {
+      if (!dragging || e.pointerId !== pid) return;
       var dx = e.clientX - lastX, now = performance.now();
-      if (Math.abs(dx) > 0) {
+      if (dx !== 0) {
         moved += Math.abs(dx);
         offset -= dx / u;
         var dtt = Math.max((now - lastT) / 1000, 0.008);
         vel = (-dx / u) / dtt;
         lastX = e.clientX; lastT = now;
+        layout(); // 손을 따라 바로 그린다
       }
-    });
-    function release() {
-      if (!dragging) return;
-      dragging = false;
+    }
+    function release(e) {
+      if (!dragging || (e && e.pointerId !== pid)) return;
+      dragging = false; pid = null;
       box.classList.remove('is-dragging');
       if (performance.now() - lastT > 80) vel = 0;
       vel = Math.max(-2500, Math.min(2500, vel));
-      if (moved < 6 && downTarget) onOpen(downTarget.dataset.full, downTarget.dataset.title, downTarget);
+      if (e && e.type === 'pointerup' && moved < 6 && downTarget) onOpen(downTarget.dataset.full, downTarget.dataset.title, downTarget);
       downTarget = null;
     }
+    box.addEventListener('pointermove', onMove);
+    window.addEventListener('pointermove', onMove);
+    box.addEventListener('pointerup', release);
     window.addEventListener('pointerup', release);
-    window.addEventListener('pointercancel', function () { dragging = false; box.classList.remove('is-dragging'); downTarget = null; });
+    box.addEventListener('pointercancel', release);
+    box.addEventListener('lostpointercapture', release);
 
     /* 키보드: 카드 띠에 포커스 후 좌우 화살표 */
     box.tabIndex = 0;
