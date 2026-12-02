@@ -86,3 +86,14 @@ js/*.js            동작 (렌더링, 영상 띠, 플레이어, 사운드, 커�
 assets/            영상·이미지·이력서
 tests/             기본 로직 테스트 (npm test)
 ```
+
+## 인터넷 주소 (GitHub Pages)
+
+- 사이트 주소: https://llipp9983.github.io/portfolio/
+- 내용을 고친 뒤 다시 올리기 (이 폴더에서 PowerShell로 실행):
+
+```powershell
+git add -A; git commit -m "내용 수정"; git push
+```
+
+올리고 1~2분 뒤 주소에 반영됩니다.
