@@ -1,0 +1,19 @@
+# 사용한 외부 소스
+
+| 이름 | 용도 | 라이선스 |
+|---|---|---|
+| [GSAP 3.13](https://gsap.com) + ScrollTrigger | 등장·스크롤 모션 | GSAP Standard License (상업적 사용 무료) |
+| [Lenis 1.3](https://github.com/darkroomengineering/lenis) | 부드러운 스크롤 | MIT |
+| [Pretendard](https://github.com/orioncactus/pretendard) | 본문·제목 서체 | SIL Open Font License 1.1 |
+| [Nanum Pen Script](https://fonts.google.com/specimen/Nanum+Pen+Script) | 빨간 펜 손글씨 메모 | SIL Open Font License 1.1 |
+| MotionSites "Reelmark" | 히어로 곡면 카드 띠의 구성 참고 | 무료 공개 프롬프트, 코드와 문구는 새로 작성 |
+
+- 효과음은 Web Audio API로 직접 합성했습니다. 외부 음원 파일은 쓰지 않았습니다.
+- 손그림 화살표, 동그라미, 밑줄은 직접 그린 SVG입니다.
+- 사진과 영상은 모두 본인 작업물로 채우는 자리입니다. 스톡 이미지는 쓰지 않았습니다.
+
+## 본인 작업물
+
+| 파일 | 출처 | 권리 |
+|---|---|---|
+| assets/insta/redu-*.jpg | 김순규 본인이 운영하는 인스타그램 @redoodle.studio 게시물 표지 (2026-11) | 본인 저작물 |

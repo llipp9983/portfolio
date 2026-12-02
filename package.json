@@ -1,0 +1,8 @@
+{
+  "name": "kimsoongyu-portfolio",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/lib.test.cjs",
+    "start": "npx serve ."
+  }
+}

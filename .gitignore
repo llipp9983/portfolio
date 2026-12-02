@@ -1,0 +1,5 @@
+# 작업용 파일 (사이트에 필요 없음)
+.superpowers/
+.claude/
+docs/
+node_modules/
