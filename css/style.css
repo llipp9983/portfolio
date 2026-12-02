@@ -149,7 +149,7 @@ body.is-locked { overflow: hidden; }
 
 .arc { position: relative; z-index: 1; margin: clamp(16px, 3vh, 36px) calc(var(--gutter) * -1) 0; height: 420px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .arc.is-dragging { cursor: grabbing; }
-.arc__card { position: absolute; top: 0; left: 0; will-change: transform, clip-path; background: var(--night-tile); }
+.arc__card { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; background: var(--night-tile); border-radius: 15px; overflow: hidden; backface-visibility: hidden; }
 .arc__card .media { position: absolute; inset: 0; }
 .arc__card .media, .arc__card img, .arc__card video { pointer-events: none; -webkit-user-drag: none; user-select: none; }
 .arc .ph__note { display: none; }

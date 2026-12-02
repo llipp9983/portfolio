@@ -1,18 +1,15 @@
 /* 히어로의 곡면 영상 카드 띠 — 천천히 흐르고, 끌어서 넘길 수 있다 */
 (function (RD) {
-  function quadPath(w, H, hl, hr, r) {
-    var l0 = (H - hl) / 2, l1 = (H + hl) / 2, r0 = (H - hr) / 2, r1 = (H + hr) / 2;
-    var s0 = (r0 - l0) / w, s1 = (r1 - l1) / w; // 위·아래 변의 기울기
-    function f(n) { return n.toFixed(1); }
-    return 'path("M' + f(r) + ' ' + f(l0 + s0 * r) +
-      ' L' + f(w - r) + ' ' + f(r0 - s0 * r) +
-      ' Q' + f(w) + ' ' + f(r0) + ' ' + f(w) + ' ' + f(r0 + r) +
-      ' L' + f(w) + ' ' + f(r1 - r) +
-      ' Q' + f(w) + ' ' + f(r1) + ' ' + f(w - r) + ' ' + f(r1 - s1 * r) +
-      ' L' + f(r) + ' ' + f(l1 + s1 * r) +
-      ' Q0 ' + f(l1) + ' 0 ' + f(l1 - r) +
-      ' L0 ' + f(l0 + r) +
-      ' Q0 ' + f(l0) + ' ' + f(r) + ' ' + f(l0 + s0 * r) + ' Z")';
+  /* 폭 W·높이 H 직사각형의 네 모서리를 (x0,y0)좌상 (x1,y1)우상 (x2,y2)우하 (x3,y3)좌하 로 옮기는 matrix3d */
+  function quadMatrix(W, H, x0, y0, x1, y1, x2, y2, x3, y3) {
+    var dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+    var dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    var den = dx1 * dy2 - dx2 * dy1;
+    var g = (dx3 * dy2 - dx2 * dy3) / den, h = (dx1 * dy3 - dx3 * dy1) / den;
+    var a = x1 - x0 + g * x1, b = x3 - x0 + h * x3;
+    var d = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
+    var m = [a / W, d / W, 0, g / W, b / H, e / H, 0, h / H, 0, 0, 1, 0, x0, y0, 0, 1];
+    return 'matrix3d(' + m.map(function (n) { return +n.toFixed(6); }).join(',') + ')';
   }
 
   function initArc(content, onOpen) {
@@ -92,8 +89,8 @@
         c.style.visibility = '';
         c.style.width = w.toFixed(1) + 'px';
         c.style.height = ch.toFixed(1) + 'px';
-        c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
-        c.style.clipPath = quadPath(w, ch, hl, hr, 15 * u);
+        /* 직사각형 카드를 휘어진 사다리꼴에 그대로 투영한다 — 안의 글자·테두리도 같은 각도로 좁아진다 */
+        c.style.transform = quadMatrix(w, ch, x, y + (ch - hl) / 2, x + w, y + (ch - hr) / 2, x + w, y + (ch + hr) / 2, x, y + (ch + hl) / 2);
       }
     }
 
