@@ -36,10 +36,10 @@
         card.dataset.title = v.title;
         card.dataset.cursor = RD.isFilled(v.full) ? '재생' : '끌기';
         /* 휴대폰에서는 데이터를 아끼려고 띠에는 대표 이미지만 쓴다 */
-        var m = RD.buildMedia({ poster: v.poster, preview: phone ? '' : v.preview, title: v.title, meta: v.category, kind: 'video', index: i + 1 });
+        var m = RD.buildMedia({ poster: v.card || v.poster, preview: phone ? '' : v.preview, title: v.title, meta: v.category, kind: 'video', index: i + 1 });
         /* 정사각형 대표 이미지가 세로 카드에서 잘리지 않도록: 흐린 배경 + 전체 보이기 */
         var pimg = m.querySelector('img');
-        if (pimg) {
+        if (pimg && !RD.isFilled(v.card)) {
           var bg = pimg.cloneNode(false);
           bg.className = 'media__bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true');
           m.insertBefore(bg, pimg);

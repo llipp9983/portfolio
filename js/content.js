@@ -4,7 +4,8 @@
    · 따옴표 '' 안의 글자만 바꾸세요. 쉼표와 괄호는 지우지 마세요.
    · 칸을 '' (빈칸)으로 두면 그 자리는 "준비 중" 디자인 타일로 자동 표시됩니다.
    · 영상 칸 설명
-       poster  : 대표 이미지   예) 'assets/posters/vlog.jpg'
+       poster  : 대표 이미지(정사각형)   예) 'assets/posters/vlog.jpg'
+       card    : 첫 화면 곡면 카드용 세로 이미지(720×1200). 없으면 poster 를 씁니다
        preview : 짧은 미리보기 (5~8초, 소리 없는 mp4, 1MB 안팎)   예) 'assets/videos/vlog-preview.mp4'
        full    : 전체 영상. mp4 경로 또는 유튜브/비메오 주소
                  예) 'https://youtu.be/영상ID'   예) 'assets/videos/vlog.mp4'
@@ -59,6 +60,7 @@ window.CONTENT = {
       tools: ['Premiere Pro', 'After Effects'],
       intent: '“위생의 기준을 만드는 기업”이라는 한 줄 메시지로 위생복부터 소모품까지 70초 안에 소개하고, 마지막에 맞춤 제작과 공식 쇼핑몰로 연결했습니다.',
       poster: 'assets/posters/brand-film.webp',
+      card: 'assets/posters/brand-film-card.webp',
       preview: '',
       full: 'https://youtu.be/34f73_kPLus'
     },
@@ -71,6 +73,7 @@ window.CONTENT = {
       tools: ['Premiere Pro', 'After Effects'],
       intent: '공용 위생복 상의의 특징과 착용 모습을 약 30초 세로 영상으로 압축했습니다.',
       poster: 'assets/posters/md1001s.webp',
+      card: 'assets/posters/md1001s-card.webp',
       preview: '',
       full: 'https://youtu.be/UoqZJAncHMI'
     },
@@ -83,6 +86,7 @@ window.CONTENT = {
       tools: ['Premiere Pro', 'After Effects'],
       intent: '회사가 다루는 제품과 서비스를 한눈에 이해할 수 있도록 구성했습니다.',
       poster: 'assets/posters/company-film.webp',
+      card: 'assets/posters/company-film-card.webp',
       preview: '',
       full: 'https://youtu.be/5UvYBxLVJy8'
     },
