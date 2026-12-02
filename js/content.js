@@ -163,7 +163,7 @@ window.CONTENT = {
     ]
   },
 
-  tools: ['Photoshop', 'Illustrator', 'Premiere Pro', 'After Effects', 'InDesign', 'HTML5 · CSS3', 'ChatGPT', '카페24', 'PowerPoint'],
+  tools: ['Photoshop', 'Illustrator', 'Premiere Pro', 'After Effects', 'InDesign', 'HTML5 · CSS3', 'ChatGPT', 'Claude', '카페24', 'PowerPoint'],
 
   // 직접 운영하는 인스타그램 브랜드 계정
   channel: {
