@@ -135,22 +135,22 @@ window.CONTENT = {
   // 편집·웹디자인 — 항목을 복사해서 늘릴 수 있습니다
   // type: 'Editorial' 또는 'Web'
   design: [
-    { title: '리얼스윔 아카데미 홈페이지', type: 'Web', image: 'assets/work/realswim-web.webp', link: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio?work=32' },
-    { title: '모던위생복 제품 카탈로그 (34쪽)', type: 'Editorial', image: 'assets/work/catalog.webp', link: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio?work=49' },
-    { title: 'NODEN 웹사이트 (AI로 기획·제작)', type: 'Web', image: 'assets/work/noden-web.webp', link: 'https://noden-smart-workspace.choyatv.chatgpt.site/' },
-    { title: 'PRO PROW 안전화 4단 리플렛', type: 'Editorial', image: 'assets/work/proprow-leaflet.webp', link: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio?work=10' },
-    { title: '모던에이치씨 기업 홈페이지', type: 'Web', image: 'assets/work/modernhc-web.webp', link: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio?work=58' },
-    { title: '코오롱글로벌 안전화 잡지 광고', type: 'Editorial', image: 'assets/work/kolon-magazine.webp', link: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio?work=17' },
-    { title: '반도아이비플래닛 홈페이지', type: 'Web', image: 'assets/work/bando-web.webp', link: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio?work=29' }
+    { title: '리얼스윔 아카데미 홈페이지', type: 'Web', image: 'assets/work/realswim-web.webp', link: 'works.html#w32' },
+    { title: '모던위생복 제품 카탈로그 (34쪽)', type: 'Editorial', image: 'assets/work/catalog.webp', link: 'works.html#w39' },
+    { title: 'NODEN 웹사이트 (AI로 기획·제작)', type: 'Web', image: 'assets/work/noden-web.webp', link: 'works.html#w44' },
+    { title: 'PRO PROW 안전화 4단 리플렛', type: 'Editorial', image: 'assets/work/proprow-leaflet.webp', link: 'works.html#w10' },
+    { title: '모던에이치씨 기업 홈페이지', type: 'Web', image: 'assets/work/modernhc-web.webp', link: 'works.html#w33' },
+    { title: '코오롱글로벌 안전화 잡지 광고', type: 'Editorial', image: 'assets/work/kolon-magazine.webp', link: 'works.html#w17' },
+    { title: '반도아이비플래닛 홈페이지', type: 'Web', image: 'assets/work/bando-web.webp', link: 'works.html#w29' }
   ],
-  // 전체 작업 모음 주소 (디자인 섹션 제목 옆 링크)
-  designArchive: { label: '작업 55개 전체 보기', url: 'https://sunkyukim-portfolio.choyatv.chatgpt.site/portfolio' },
+  // 작업 전체 페이지 링크 (디자인 섹션 제목 옆). link 의 works.html#w39 는 그 작업 상세를 바로 엽니다
+  designArchive: { label: '작업 55개 전체 보기', url: 'works.html' },
 
   about: {
     intro: '5년 8개월 동안 광고, 브랜드, 스포츠, 분양, 이커머스 분야에서 일했습니다. 영상과 디자인, 쇼핑몰 적용과 운영까지 한 흐름으로 이어서 하기 때문에 마케팅 팀에서 한 사람 몫 이상을 합니다.',
     // 경력 — period(기간), text(회사), role(역할), desc(한 일)
     timeline: [
-      { period: '현재', text: '모던에이치씨', role: '웹디자인 · 디자인연구개발', desc: '공식 쇼핑몰, 상세페이지, 배너, 오픈마켓 콘텐츠와 운영 체계 개선' },
+      { period: '~2026.09', text: '모던에이치씨', role: '웹디자인 · 디자인연구개발', desc: '공식 쇼핑몰, 상세페이지, 배너, 오픈마켓 콘텐츠와 운영 체계 개선' },
       { period: '2025', text: '서부산 SK V1 · 반도아이비플래닛', role: '영업마케팅 · 콘텐츠 기획', desc: '분양 웹콘텐츠, 랜딩페이지, 카피라이팅과 영업 홍보물' },
       { period: '2024–25', text: '국제식품 스포츠클럽 · 빅토리회관', role: '마케팅 · 그래픽 디자인', desc: '온·오프라인 프로모션, 웹콘텐츠, 촬영과 공간 커뮤니케이션' },
       { period: '2019–23', text: '빅토스 디자인 · 레브드디자인', role: '브랜드 · 광고 디자인', desc: '브랜드 웹, 상세페이지, E-book, 패키지, 편집물과 제안서' }

@@ -179,6 +179,7 @@
     var arch = document.getElementById('design-archive');
     if (c.designArchive && filled(c.designArchive.url)) {
       arch.href = c.designArchive.url;
+      if (!/^https?:/.test(c.designArchive.url)) { arch.removeAttribute('target'); arch.removeAttribute('rel'); }
       arch.textContent = c.designArchive.label || '전체 작업 보기';
       arch.hidden = false;
     }
@@ -190,7 +191,8 @@
       var wrap = media;
       if (filled(d.link)) {
         wrap = el('a');
-        wrap.href = d.link; wrap.target = '_blank'; wrap.rel = 'noopener';
+        wrap.href = d.link;
+        if (/^https?:/.test(d.link)) { wrap.target = '_blank'; wrap.rel = 'noopener'; }
         wrap.dataset.cursor = '보기';
         wrap.appendChild(media);
       }
