@@ -93,7 +93,7 @@ tests/             기본 로직 테스트 (npm test)
 - 내용을 고친 뒤 다시 올리기 (이 폴더에서 PowerShell로 실행):
 
 ```powershell
-git add -A; git commit -m "내용 수정"; git push
+npm run stamp; git add -A; git commit -m "내용 수정"; git push
 ```
 
 올리고 1~2분 뒤 주소에 반영됩니다.

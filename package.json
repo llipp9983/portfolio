@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "test": "node --test tests/lib.test.cjs",
-    "start": "npx serve ."
+    "start": "npx serve .",
+    "stamp": "node scripts/stamp.cjs"
   }
 }
