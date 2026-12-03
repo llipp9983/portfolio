@@ -304,6 +304,12 @@ main > section:not(.hero):not(.is-dark) + section:not(.is-dark) { padding-top: c
 .timeline .is-empty { color: var(--graphite); }
 .timeline .is-empty-row { grid-template-columns: 1fr; }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 20px; }
+.tool-levels { padding-top: 8px; }
+.tool-level { padding: 16px 0 18px; border-bottom: 1px solid var(--rule); }
+.tool-level .tools { padding-top: 12px; }
+.tool-level__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14px; color: var(--graphite); }
+.tool-level__head b { font-size: 16px; font-weight: 700; color: var(--ink); }
+.tool-level:first-child .tool-level__head b { color: var(--red); }
 .tools li { padding: 8px 16px; border: 1px solid var(--rule); border-radius: 999px; font-size: 15px; }
 
 /* ============ 12. 연락 ============ */

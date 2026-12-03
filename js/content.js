@@ -167,7 +167,15 @@ window.CONTENT = {
     ]
   },
 
-  tools: ['Photoshop', 'Illustrator', 'Premiere Pro', 'After Effects', 'InDesign', 'HTML5 · CSS3', 'ChatGPT', 'Claude', '카페24', 'PowerPoint'],
+  /* 다루는 도구 — 숙련도별로 묶는다 (이전 포트폴리오의 구분: 주력 / 실무 활용 / 기초 활용) */
+  tools: [
+    { level: '주력', desc: '혼자 기획하고 제작해 실무 결과물까지 완성합니다.',
+      items: ['Photoshop', 'Illustrator'] },
+    { level: '실무 활용', desc: '업무 목적에 맞춰 필요한 제작·편집·운영을 합니다.',
+      items: ['Premiere Pro', 'After Effects', 'InDesign', 'PowerPoint', 'ChatGPT', 'Claude', '카페24', '네이버 스마트스토어', '옥션', '지마켓', '11번가'] },
+    { level: '기초 활용', desc: '기본 기능을 이해하고 보조 작업에 씁니다.',
+      items: ['HTML5 · CSS3'] }
+  ],
 
   // 직접 운영하는 인스타그램 브랜드 계정
   channel: {

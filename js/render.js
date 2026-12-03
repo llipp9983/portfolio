@@ -226,7 +226,23 @@
       });
     }
     var tools = document.getElementById('tools');
-    RD.list(c.tools).forEach(function (t) { tools.appendChild(el('li', null, t)); });
+    var toolList = RD.list(c.tools);
+    if (toolList.length && typeof toolList[0] === 'string') toolList = [{ items: toolList }]; // 예전처럼 이름만 적은 경우
+    toolList.forEach(function (g) {
+      var items = RD.list(g.items).filter(filled);
+      if (!items.length) return;
+      var box = el('div', 'tool-level');
+      if (filled(g.level)) {
+        var head = el('p', 'tool-level__head');
+        head.appendChild(el('b', null, g.level));
+        if (filled(g.desc)) head.appendChild(el('span', null, g.desc));
+        box.appendChild(head);
+      }
+      var ul = el('ul', 'tools');
+      items.forEach(function (t) { ul.appendChild(el('li', null, t)); });
+      box.appendChild(ul);
+      tools.appendChild(box);
+    });
     var facts = document.getElementById('facts');
     RD.list(c.about && c.about.facts).forEach(function (f) {
       if (!filled(f.value)) return;
