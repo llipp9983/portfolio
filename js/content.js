@@ -100,7 +100,9 @@ window.CONTENT = {
       intent: '일상의 리듬을 컷 길이로 설계했습니다.',
       poster: '',
       preview: '',
-      full: ''
+      full: '',
+      // 주소에 ?sample 을 붙였을 때만 보이는 임시 사진 (Unsplash) — 실제 영상이 생기면 지우세요
+      sample: { poster: 'assets/sample/vlog.webp', card: 'assets/sample/vlog-card.webp' }
     },
     {
       id: 'recipe',
@@ -112,7 +114,9 @@ window.CONTENT = {
       intent: '따라 하기 쉬운 순서를 움직임으로 정리했습니다.',
       poster: '',
       preview: '',
-      full: ''
+      full: '',
+      // 주소에 ?sample 을 붙였을 때만 보이는 임시 사진 (Unsplash) — 실제 영상이 생기면 지우세요
+      sample: { poster: 'assets/sample/recipe.webp', card: 'assets/sample/recipe-card.webp' }
     },
     {
       id: 'nikon-ai',
@@ -124,7 +128,9 @@ window.CONTENT = {
       intent: '카메라가 담는 순간을 AI 이미지와 실제 촬영으로 엮었습니다.',
       poster: '',
       preview: '',
-      full: ''
+      full: '',
+      // 주소에 ?sample 을 붙였을 때만 보이는 임시 사진 (Unsplash) — 실제 영상이 생기면 지우세요
+      sample: { poster: 'assets/sample/nikon-ai.webp', card: 'assets/sample/nikon-ai-card.webp' }
     }
   ],
 

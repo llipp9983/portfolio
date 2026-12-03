@@ -19,3 +19,9 @@
 | assets/insta/redu-*.jpg | 김순규 본인이 운영하는 인스타그램 @redoodle.studio 게시물 표지 (2026-11) | 본인 저작물 |
 | assets/work/*.webp, assets/posters/*.webp | 김순규 본인 작업물 (이전 포트폴리오 사이트 sunkyukim-portfolio.choyatv.chatgpt.site 에서 옮김) | 본인 저작물 |
 | assets/works/*.webp | 김순규 본인 작업물 55개 (이전 포트폴리오 사이트와 노트폴리오에서 옮김) | 본인 저작물 |
+
+## 샘플 사진 (미리보기 전용)
+`assets/sample/` 의 사진은 Unsplash 무료 사진이며, 주소에 `?sample` 을 붙였을 때만 보입니다. 본인 작업이 아니므로 실제 영상이 준비되면 지우세요.
+- 브이로그: https://unsplash.com/photos/UqlWfdDiEIM
+- 요리 레시피: https://images.unsplash.com/photo-1506368249639-73a05d6f6488 (Unsplash)
+- AI 활용 니콘 영상: https://unsplash.com/photos/rUg_pbQCWcs
