@@ -101,7 +101,7 @@ window.CONTENT = {
       poster: '',
       preview: '',
       full: '',
-      // 주소에 ?sample 을 붙였을 때만 보이는 임시 사진 (Unsplash) — 실제 영상이 생기면 지우세요
+      // 빈 자리를 채우는 임시 사진 (Unsplash) — 실제 영상이 생기면 poster·card·full 을 채우고 이 줄은 지우세요
       sample: { poster: 'assets/sample/vlog.webp', card: 'assets/sample/vlog-card.webp' }
     },
     {
@@ -115,7 +115,7 @@ window.CONTENT = {
       poster: '',
       preview: '',
       full: '',
-      // 주소에 ?sample 을 붙였을 때만 보이는 임시 사진 (Unsplash) — 실제 영상이 생기면 지우세요
+      // 빈 자리를 채우는 임시 사진 (Unsplash) — 실제 영상이 생기면 poster·card·full 을 채우고 이 줄은 지우세요
       sample: { poster: 'assets/sample/recipe.webp', card: 'assets/sample/recipe-card.webp' }
     },
     {
@@ -129,7 +129,7 @@ window.CONTENT = {
       poster: '',
       preview: '',
       full: '',
-      // 주소에 ?sample 을 붙였을 때만 보이는 임시 사진 (Unsplash) — 실제 영상이 생기면 지우세요
+      // 빈 자리를 채우는 임시 사진 (Unsplash) — 실제 영상이 생기면 poster·card·full 을 채우고 이 줄은 지우세요
       sample: { poster: 'assets/sample/nikon-ai.webp', card: 'assets/sample/nikon-ai-card.webp' }
     }
   ],

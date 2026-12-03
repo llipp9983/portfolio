@@ -112,17 +112,13 @@
     document.body.appendChild(bar);
   }
 
-  /* 완성된 모습 미리보기: 주소에 ?sample 을 붙이면 빈 영상 자리에 임시 사진을 채운다 (공개 주소에는 보이지 않음) */
+  /* 빈 영상 자리는 임시 사진(content.js 의 sample)으로 채운다. 주소에 ?nosample 을 붙이면 빈 자리로 보인다 */
   function applySamples() {
-    if (!/[?&]sample(=|&|$)/.test(location.search)) return;
+    if (/[?&]nosample(=|&|$)/.test(location.search)) return;
     RD.list(C.videos).forEach(function (v) {
       if (!v.sample || RD.isFilled(v.poster)) return;
       v.poster = v.sample.poster; v.card = v.sample.card;
     });
-    var tag = document.createElement('div');
-    tag.textContent = '샘플 사진 미리보기 — 빈 영상 자리를 임시 사진으로 채운 화면입니다';
-    tag.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:150;background:#000;color:#fff;padding:10px 16px;border-radius:999px;font:600 13px/1.4 sans-serif;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis';
-    document.body.appendChild(tag);
   }
 
   function start() {
