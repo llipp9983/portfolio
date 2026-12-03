@@ -31,4 +31,4 @@
 `assets/reel/` 은 본인 유튜브 영상(브랜드 홍보영상, 기업 소개 영상)의 장면입니다.
 
 ## 효과 참고
-`js/fx.js` 의 Count Up, Scroll Velocity, Scroll Reveal, Magnet, Spotlight Card 는 React Bits(https://reactbits.dev)의 같은 이름 컴포넌트 동작을 참고해 이 사이트용으로 새로 작성했습니다.
+`js/fx.js` 의 Count Up, Scroll Velocity, Scroll Reveal, Magnet, Spotlight Card 는 React Bits(https://reactbits.dev)의 같은 이름 컴포넌트 동작을 참고해 이 사이트용으로 새로 작성했습니다. 연락 구역의 등고선 배경(Topography)과 소개 사진의 망점 효과(Halftone)는 React Bits Tools 의 Background Studio · Texture Lab 을 참고해 WebGL 없이 2D 캔버스로 새로 작성했습니다.
