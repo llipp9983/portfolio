@@ -59,7 +59,7 @@ window.CONTENT = {
       role: ['기획', '제작', '편집', '모션그래픽'],
       tools: ['Premiere Pro', 'After Effects'],
       intent: '“위생의 기준을 만드는 기업”이라는 한 줄 메시지로 위생복부터 소모품까지 70초 안에 소개하고, 마지막에 맞춤 제작과 공식 쇼핑몰로 연결했습니다. AI는 자료 영상을 생성하는 데에만 썼고, 기획·편집·제작은 모두 직접 했습니다.',
-      poster: 'assets/posters/brand-film.webp',
+      poster: 'assets/posters/brand-film-frame.webp',
       card: 'assets/posters/brand-film-card.webp',
       preview: '',
       full: 'https://youtu.be/34f73_kPLus'
@@ -72,7 +72,7 @@ window.CONTENT = {
       role: ['기획', '제작', '편집', '모션그래픽'],
       tools: ['Premiere Pro', 'After Effects'],
       intent: '공용 위생복 상의의 특징과 착용 모습을 약 30초 세로 영상으로 압축했습니다. AI는 자료 영상을 생성하는 데에만 썼고, 기획·편집·제작은 모두 직접 했습니다.',
-      poster: 'assets/posters/md1001s.webp',
+      poster: 'assets/posters/md1001s-frame.webp',
       card: 'assets/posters/md1001s-card.webp',
       preview: '',
       full: 'https://youtu.be/UoqZJAncHMI'
@@ -85,7 +85,7 @@ window.CONTENT = {
       role: ['기획', '제작', '편집'],
       tools: ['Premiere Pro', 'After Effects'],
       intent: '회사가 다루는 제품과 서비스를 한눈에 이해할 수 있도록 구성했습니다. AI는 자료 영상을 생성하는 데에만 썼고, 기획·편집·제작은 모두 직접 했습니다.',
-      poster: 'assets/posters/company-film.webp',
+      poster: 'assets/posters/company-film-frame.webp',
       card: 'assets/posters/company-film-card.webp',
       preview: '',
       full: 'https://youtu.be/5UvYBxLVJy8'
@@ -101,7 +101,7 @@ window.CONTENT = {
       poster: '',
       preview: '',
       full: '',
-      // 빈 자리를 채우는 임시 사진 (Unsplash) — 실제 영상이 생기면 poster·card·full 을 채우고 이 줄은 지우세요
+      // 영상이 없으면 공개 화면에서 숨김. 주소에 ?sample 을 붙이면 이 임시 사진(Unsplash)으로 미리보기
       sample: { poster: 'assets/sample/vlog.webp', card: 'assets/sample/vlog-card.webp' }
     },
     {
@@ -115,7 +115,7 @@ window.CONTENT = {
       poster: '',
       preview: '',
       full: '',
-      // 빈 자리를 채우는 임시 사진 (Unsplash) — 실제 영상이 생기면 poster·card·full 을 채우고 이 줄은 지우세요
+      // 영상이 없으면 공개 화면에서 숨김. 주소에 ?sample 을 붙이면 이 임시 사진(Unsplash)으로 미리보기
       sample: { poster: 'assets/sample/recipe.webp', card: 'assets/sample/recipe-card.webp' }
     },
     {
@@ -129,10 +129,35 @@ window.CONTENT = {
       poster: '',
       preview: '',
       full: '',
-      // 빈 자리를 채우는 임시 사진 (Unsplash) — 실제 영상이 생기면 poster·card·full 을 채우고 이 줄은 지우세요
+      // 영상이 없으면 공개 화면에서 숨김. 주소에 ?sample 을 붙이면 이 임시 사진(Unsplash)으로 미리보기
       sample: { poster: 'assets/sample/nikon-ai.webp', card: 'assets/sample/nikon-ai-card.webp' }
     }
   ],
+
+  // 성과 사례 — 작업 36(이커머스 채널 개선 성과 프로젝트)의 실제 수치만 사용
+  caseStudy: {
+    title: '디자인을 매출로\n연결한 이커머스 개선',
+    lede: '모던위생복의 카페24 자사몰과 쿠팡 판매 채널에서 상품 정보, 상세페이지, 배너, 운영 구조를 함께 고쳤습니다. 보기 좋은 화면보다 구매로 이어지는 화면을 목표로 했습니다.',
+    metrics: [
+      { value: '+12.59%', label: '카페24 월평균 매출' },
+      { value: '14.50%', label: '카페24 주문 전환율 (13.45%에서 +1.05%p)' },
+      { value: '+17.22%', label: '쿠팡 판매량 (3,825개)' },
+      { value: '+10.84%', label: '쿠팡 방문자 (22.3만 명)' }
+    ],
+    steps: [
+      { title: '상품 체계 정비', desc: '상품명·가격·옵션·사이즈 정보를 정리했습니다.' },
+      { title: '콘텐츠·구매 정보 개선', desc: '상세페이지, 배너, 구매 안내를 다시 만들었습니다.' },
+      { title: '채널 운영 문제 해결', desc: '쿠팡 로켓그로스 재고와 브랜드 연결을 관리했습니다.' },
+      { title: '데이터 분석', desc: '방문·주문·전환율·매출을 함께 비교해 다음 개선점을 정했습니다.' }
+    ],
+    insight: '주문당 매출은 +0.24%로 거의 그대로였습니다. 매출이 오른 건 가격 인상이 아니라 방문 증가와 구매 전환 개선 덕분이었습니다.',
+    images: [
+      { src: 'assets/works/w36-4.webp', alt: '카페24 자사몰 전환 효율 개선 — 개선 전후 지표 비교 차트' },
+      { src: 'assets/works/w36-5.webp', alt: '쿠팡 판매 채널 성장 — 판매 지표 증가율 차트' }
+    ],
+    link: { label: '프로젝트 자세히 보기', url: 'works.html#w36' },
+    note: '카페24는 개선 전후 각 4개월, 쿠팡은 최근 180일 기준입니다.'
+  },
 
   // AI 작업 흐름 — 4단계
   workflow: [

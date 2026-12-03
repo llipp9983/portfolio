@@ -112,12 +112,14 @@
     document.body.appendChild(bar);
   }
 
-  /* 빈 영상 자리는 임시 사진(content.js 의 sample)으로 채운다. 주소에 ?nosample 을 붙이면 빈 자리로 보인다 */
+  /* 아직 영상이 없는 항목은 공개 화면에서 숨긴다 (빈 칸은 미완성처럼 보이므로).
+     주소에 ?sample 을 붙이면 임시 사진(content.js 의 sample)으로 채운 완성 모습을 볼 수 있다 */
   function applySamples() {
-    if (/[?&]nosample(=|&|$)/.test(location.search)) return;
-    RD.list(C.videos).forEach(function (v) {
-      if (!v.sample || RD.isFilled(v.poster)) return;
-      v.poster = v.sample.poster; v.card = v.sample.card;
+    var preview = /[?&]sample(=|&|$)/.test(location.search);
+    C.videos = RD.list(C.videos).filter(function (v) {
+      if (RD.isFilled(v.poster) || RD.isFilled(v.full)) return true;
+      if (preview && v.sample) { v.poster = v.sample.poster; v.card = v.sample.card; return true; }
+      return false;
     });
   }
 

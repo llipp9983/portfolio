@@ -21,7 +21,7 @@
 | assets/works/*.webp | 김순규 본인 작업물 55개 (이전 포트폴리오 사이트와 노트폴리오에서 옮김) | 본인 저작물 |
 
 ## 샘플 사진 (임시)
-`assets/sample/` 의 사진은 Unsplash 무료 사진이며, 빈 영상 자리에 임시로 보입니다 (`?nosample` 을 붙이면 빈 자리로 보임). 본인 작업이 아니므로 실제 영상이 준비되면 지우세요.
+`assets/sample/` 의 사진은 Unsplash 무료 사진이며, 주소에 `?sample` 을 붙였을 때만 빈 영상 자리에 보입니다 (공개 화면에서는 영상이 없는 항목을 숨김). 본인 작업이 아니므로 실제 영상이 준비되면 지우세요.
 - 브이로그: https://unsplash.com/photos/UqlWfdDiEIM
 - 요리 레시피: https://images.unsplash.com/photo-1506368249639-73a05d6f6488 (Unsplash)
 - AI 활용 니콘 영상: https://unsplash.com/photos/rUg_pbQCWcs

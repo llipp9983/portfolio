@@ -310,11 +310,49 @@
     }
   }
 
+  /* 성과 사례 — 내용이 없으면 구역째 숨긴다 */
+  function renderCase(c) {
+    var cs = c.caseStudy, sec = document.getElementById('case');
+    if (!sec) return;
+    if (!cs || !RD.list(cs.metrics).length) {
+      sec.hidden = true;
+      document.querySelectorAll('a[href="#case"]').forEach(function (a) { a.hidden = true; });
+      return;
+    }
+    var dl = document.getElementById('case-metrics');
+    RD.list(cs.metrics).forEach(function (m) {
+      var d = el('div', 'case__metric');
+      d.appendChild(el('dt', null, m.label));
+      d.appendChild(el('dd', null, m.value));
+      dl.appendChild(d);
+    });
+    var figs = document.getElementById('case-figs');
+    RD.list(cs.images).forEach(function (im) {
+      if (!filled(im.src)) return;
+      var f = el('figure', 'case__fig');
+      var i = el('img');
+      i.src = im.src; i.alt = im.alt || ''; i.loading = 'lazy'; i.decoding = 'async';
+      f.appendChild(i);
+      figs.appendChild(f);
+    });
+    var ol = document.getElementById('case-steps');
+    RD.list(cs.steps).forEach(function (s) {
+      var li = el('li', 'case__step');
+      li.appendChild(el('b', null, s.title));
+      if (filled(s.desc)) li.appendChild(el('p', null, s.desc));
+      ol.appendChild(li);
+    });
+    var a = document.getElementById('case-link');
+    if (cs.link && filled(cs.link.url)) { a.href = cs.link.url; a.textContent = cs.link.label || '자세히 보기'; }
+    else a.hidden = true;
+  }
+
   function renderAll(c) {
     bindText(c);
     renderHero(c);
     renderStrengths(c);
     renderVideos(c);
+    renderCase(c);
     renderWorkflow(c);
     renderDesign(c);
     renderChannel(c);
