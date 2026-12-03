@@ -196,6 +196,9 @@ body.is-locked { overflow: hidden; }
 
 /* ============ 6. 섹션 공통 ============ */
 main > section:not(.hero) { padding: clamp(88px, 12vw, 176px) var(--gutter); }
+/* 밝은 구역이 연달아 붙으면 위·아래 여백이 겹쳐 너무 벌어지므로 줄인다 */
+main > section:not(.hero):not(.is-dark):has(+ section:not(.is-dark)) { padding-bottom: clamp(32px, 4vw, 56px); }
+main > section:not(.hero):not(.is-dark) + section:not(.is-dark) { padding-top: clamp(56px, 6vw, 96px); }
 .section-title { font-size: clamp(32px, 4.6vw, 68px); font-weight: 800; line-height: 1.12; letter-spacing: -0.05em; }
 .is-dark { background: var(--night); color: var(--night-text); }
 
