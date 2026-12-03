@@ -25,3 +25,10 @@
 - 브이로그: https://unsplash.com/photos/UqlWfdDiEIM
 - 요리 레시피: https://images.unsplash.com/photo-1506368249639-73a05d6f6488 (Unsplash)
 - AI 활용 니콘 영상: https://unsplash.com/photos/rUg_pbQCWcs
+- 소개 예시 사진 (작업 화면): https://unsplash.com/photos/mQxttWjHFjA — 실제 사진으로 바꾸면 content.js 의 about.photo 를 고치고 sample 을 false 로
+
+## 쇼릴 배너 장면
+`assets/reel/` 은 본인 유튜브 영상(브랜드 홍보영상, 기업 소개 영상)의 장면입니다.
+
+## 효과 참고
+`js/fx.js` 의 Count Up, Scroll Velocity, Scroll Reveal, Magnet, Spotlight Card 는 React Bits(https://reactbits.dev)의 같은 이름 컴포넌트 동작을 참고해 이 사이트용으로 새로 작성했습니다.

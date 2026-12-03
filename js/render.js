@@ -206,6 +206,15 @@
   }
 
   function renderAbout(c) {
+    var ph = c.about && c.about.photo, fig = document.getElementById('about-photo');
+    if (fig && ph && filled(ph.src)) {
+      var im = el('img');
+      im.src = ph.src; im.alt = ph.alt || ''; im.loading = 'lazy'; im.decoding = 'async';
+      fig.appendChild(im);
+      if (ph.sample) fig.appendChild(el('figcaption', null, '예시 사진'));
+      fig.hidden = false;
+      fig.parentNode.classList.add('has-photo');
+    }
     var tl = document.getElementById('timeline');
     var rows = RD.list(c.about && c.about.timeline).filter(function (t) { return filled(t.period) || filled(t.text); });
     if (!rows.length) {

@@ -134,6 +134,15 @@ window.CONTENT = {
     }
   ],
 
+  // 흐르는 글자 띠 — 스크롤을 빠르게 하면 더 빨리 흐른다
+  ticker: ['기획', '촬영', '편집', '모션그래픽', '상세페이지', '웹디자인', '브랜드 계정 운영'],
+
+  // 쇼릴 배너 — 직접 만든 영상의 장면을 이어서 보여주고, 누르면 hero.reel.full 영상을 재생
+  reelBanner: {
+    title: '영상 작업 장면 모음',
+    frames: ['assets/reel/reel-1.webp', 'assets/reel/reel-2.webp', 'assets/reel/reel-3.webp', 'assets/reel/reel-4.webp', 'assets/reel/reel-5.webp', 'assets/reel/reel-6.webp']
+  },
+
   // 성과 사례 — 작업 36(이커머스 채널 개선 성과 프로젝트)의 실제 수치만 사용
   caseStudy: {
     title: '디자인을 매출로\n연결한 이커머스 개선',
@@ -182,6 +191,8 @@ window.CONTENT = {
   designArchive: { label: '작업 55개 전체 보기', url: 'works.html' },
 
   about: {
+    // 소개 사진 — 지금은 예시 사진(Unsplash). 실제 사진으로 바꾸면 sample 을 false 로
+    photo: { src: 'assets/sample/about-desk.webp', alt: '영상 편집 프로그램 타임라인이 열린 작업 화면', sample: true },
     intro: '5년 8개월 동안 광고, 브랜드, 스포츠, 분양, 이커머스 분야에서 일했습니다. 영상과 디자인, 쇼핑몰 적용과 운영까지 한 흐름으로 이어서 하기 때문에 마케팅 팀에서 한 사람 몫 이상을 합니다.',
     // 경력 — period(기간), text(회사), role(역할), desc(한 일)
     timeline: [

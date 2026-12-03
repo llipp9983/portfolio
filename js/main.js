@@ -144,6 +144,7 @@
     initNavState();
     initCopy();
     RD.initMotion();
+    if (RD.initFx) RD.initFx(C, RD.openLightbox);
   }
 
   if (!C) {
