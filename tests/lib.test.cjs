@@ -38,13 +38,19 @@ test('pad2', () => {
 test('arcCard: centre card is upright and smallest, edge card is taller and leans', () => {
   const c = arcCard(0, 706);
   assert.equal(c.w, 170);
-  assert.equal(c.hl, 280);
-  assert.equal(c.hr, 280);
+  assert.ok(Math.abs(c.hl - 280) < 1);
+  assert.equal(c.hl, c.hr, 'centre card is symmetric');
   const e = arcCard(600, 706);
   assert.ok(e.w > c.w);
   assert.ok(e.hr > e.hl, 'outer (right) edge taller on the right side');
   const l = arcCard(-600, 706);
   assert.ok(l.hl > l.hr, 'outer (left) edge taller on the left side');
+});
+
+test('arcCard: height changes smoothly (no whole-pixel steps that make cards shake)', () => {
+  const a = arcCard(400, 706), b = arcCard(400.3, 706);
+  assert.notEqual(a.hr, b.hr, 'a tiny move must change the height a little');
+  assert.ok(Math.abs(a.hr - b.hr) < 0.5);
 });
 
 test('list: owner-friendly list coercion', () => {

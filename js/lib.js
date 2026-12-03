@@ -42,7 +42,7 @@
     var x = t * (1 + 0.083 * Math.pow(t / R, 2));
     function edgeH(ex) {
       var q = Math.min(Math.abs(ex) / R, 1.25);
-      return Math.round(280 + 92 * Math.pow(q, 2.6));
+      return 280 + 92 * Math.pow(q, 2.6);
     }
     return { x: x, w: w, hl: edgeH(x - w / 2), hr: edgeH(x + w / 2), cy: -12 * d * d };
   }

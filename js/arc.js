@@ -9,7 +9,7 @@
     var a = x1 - x0 + g * x1, b = x3 - x0 + h * x3;
     var d = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
     var m = [a / W, d / W, 0, g / W, b / H, e / H, 0, h / H, 0, 0, 1, 0, x0, y0, 0, 1];
-    return 'matrix3d(' + m.map(function (n) { return +n.toFixed(6); }).join(',') + ')';
+    return 'matrix3d(' + m.join(',') + ')';
   }
 
   function initArc(content, onOpen) {
@@ -44,7 +44,7 @@
         }
         card.appendChild(m);
         card._video = card.querySelector('video.preview');
-        card._shown = false;
+        card._shown = true;
         box.appendChild(card);
         cards.push(card);
       });
@@ -52,8 +52,9 @@
 
     var PITCH = 196, SPEED = 50;
     var L = cards.length * PITCH;
-    var offset = 0, vel = 0, dragging = false, moved = 0, lastX = 0, lastT = 0, downTarget = null;
-    var W = 0, u = 1, R = 706, H = 0, visible = true;
+    var offset = 0, vel = 0, dragging = false, moved = 0, downTarget = null, pid = null;
+    var startX = 0, startOffset = 0, pointerX = 0, samples = [];
+    var W = 0, u = 1, R = 706, H = 0, BW = 1, BH = 1, visible = true;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function measure() {
@@ -69,6 +70,14 @@
       }
       H = Math.round((mobile ? 390 : 400) * u);
       box.style.height = H + 'px';
+      /* 모든 카드는 가운데 카드 크기 하나로 한 번만 배치하고, 이후엔 transform 으로만 휘게 한다
+         (매 프레임 크기를 바꾸면 안의 글자가 다시 줄바꿈되며 떨리고 늘어난다) */
+      var g0 = RD.arcCard(0, R);
+      BW = g0.w * u; BH = g0.hl * u;
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].style.width = BW + 'px';
+        cards[i].style.height = BH + 'px';
+      }
     }
 
     function layout() {
@@ -76,21 +85,18 @@
         var raw = i * PITCH - offset;
         var t = ((raw % L) + L) % L - L / 2;
         var g = RD.arcCard(t, R);
-        var w = g.w * u, hl = g.hl * u, hr = g.hr * u, ch = Math.max(hl, hr);
+        var w = g.w * u, hl = g.hl * u, hr = g.hr * u;
         var x = W / 2 + g.x * u - w / 2;
-        var y = H / 2 + g.cy * u - ch / 2;
+        var cy = H / 2 + g.cy * u;
         var c = cards[i];
         var inView = !(x > W + 40 || x + w < -40);
         if (inView !== c._shown) {
           c._shown = inView;
+          c.style.visibility = inView ? '' : 'hidden';
           if (c._video) { if (inView) RD.playPreview(c._video); else c._video.pause(); }
         }
-        if (!inView) { c.style.visibility = 'hidden'; continue; }
-        c.style.visibility = '';
-        c.style.width = w.toFixed(1) + 'px';
-        c.style.height = ch.toFixed(1) + 'px';
-        /* 직사각형 카드를 휘어진 사다리꼴에 그대로 투영한다 — 안의 글자·테두리도 같은 각도로 좁아진다 */
-        c.style.transform = quadMatrix(w, ch, x, y + (ch - hl) / 2, x + w, y + (ch - hr) / 2, x + w, y + (ch + hr) / 2, x, y + (ch + hl) / 2);
+        if (!inView) continue;
+        c.style.transform = quadMatrix(BW, BH, x, cy - hl / 2, x + w, cy - hr / 2, x + w, cy + hr / 2, x, cy + hl / 2);
       }
     }
 
@@ -98,7 +104,9 @@
     function tick(now) {
       var dt = Math.min((now - prev) / 1000, 0.05);
       prev = now;
-      if (visible && !dragging) {
+      if (dragging) {
+        offset = startOffset - (pointerX - startX) / u; // 손가락 위치를 그대로 따른다 (프레임마다 한 번)
+      } else if (visible) {
         if (Math.abs(vel) > 1) {
           offset += vel * dt;
           vel *= Math.pow(0.05, dt);
@@ -107,48 +115,46 @@
           if (!reduce) offset += SPEED * dt;
         }
       }
-      if (visible) layout();
+      if (visible || dragging) layout();
       requestAnimationFrame(tick);
     }
 
-    /* 끌기: 포인터를 띠에 붙잡아 두어, 커서가 띠 밖으로 나가도 끝까지 따라온다 */
+    /* 끌기: 포인터 위치만 기록하고 그리기는 화면 프레임에 맞춰 한 번만 한다 */
     box.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    var pid = null;
     box.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.pointerType === 'mouse') e.preventDefault(); // 글자 선택·이미지 끌기 방지
       dragging = true; moved = 0; vel = 0; pid = e.pointerId;
-      lastX = e.clientX; lastT = performance.now();
+      startX = pointerX = e.clientX; startOffset = offset;
+      samples = [{ x: e.clientX, t: performance.now() }];
       downTarget = e.target.closest('.arc__card');
       try { box.setPointerCapture(pid); } catch (err) { /* 일부 브라우저 */ }
       box.classList.add('is-dragging');
     });
-    function onMove(e) {
+    window.addEventListener('pointermove', function (e) {
       if (!dragging || e.pointerId !== pid) return;
-      var dx = e.clientX - lastX, now = performance.now();
-      if (dx !== 0) {
-        moved += Math.abs(dx);
-        offset -= dx / u;
-        var dtt = Math.max((now - lastT) / 1000, 0.008);
-        vel = (-dx / u) / dtt;
-        lastX = e.clientX; lastT = now;
-        layout(); // 손을 따라 바로 그린다
-      }
-    }
+      moved = Math.max(moved, Math.abs(e.clientX - startX));
+      pointerX = e.clientX;
+      var now = performance.now();
+      samples.push({ x: pointerX, t: now });
+      while (samples.length > 2 && now - samples[0].t > 120) samples.shift();
+    });
     function release(e) {
       if (!dragging || (e && e.pointerId !== pid)) return;
       dragging = false; pid = null;
       box.classList.remove('is-dragging');
-      if (performance.now() - lastT > 80) vel = 0;
-      vel = Math.max(-2500, Math.min(2500, vel));
+      offset = startOffset - (pointerX - startX) / u;
+      /* 놓는 순간의 속도: 최근 0.1초 남짓의 평균 (이벤트 한 번의 튐을 막는다) */
+      var now = performance.now(), first = samples[0];
+      if (first && now - samples[samples.length - 1].t < 80 && now - first.t > 16) {
+        vel = -((pointerX - first.x) / u) / ((now - first.t) / 1000);
+        vel = Math.max(-2500, Math.min(2500, vel));
+      } else vel = 0;
       if (e && e.type === 'pointerup' && moved < 6 && downTarget) onOpen(downTarget.dataset.full, downTarget.dataset.title, downTarget);
       downTarget = null;
     }
-    box.addEventListener('pointermove', onMove);
-    window.addEventListener('pointermove', onMove);
-    box.addEventListener('pointerup', release);
     window.addEventListener('pointerup', release);
-    box.addEventListener('pointercancel', release);
+    window.addEventListener('pointercancel', release);
     box.addEventListener('lostpointercapture', release);
 
     /* 키보드: 카드 띠에 포커스 후 좌우 화살표 */
@@ -170,7 +176,11 @@
 
     measure();
     layout();
-    window.addEventListener('resize', function () { measure(); layout(); });
+    var rz = 0;
+    window.addEventListener('resize', function () {
+      cancelAnimationFrame(rz);
+      rz = requestAnimationFrame(function () { measure(); layout(); });
+    });
     requestAnimationFrame(tick);
   }
 
