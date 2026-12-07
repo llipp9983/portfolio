@@ -427,6 +427,10 @@ html.fx .channel__avatar { animation: bob 3.2s ease-in-out infinite; }
 .chips li:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 .feed { max-width: none !important; margin: clamp(48px, 6vw, 88px) calc(var(--gutter) * -1) 0 !important; overflow: hidden; }
 .feed { padding: 28px 0 36px; margin-top: clamp(20px, 4vw, 60px) !important; }
+/* 다루는 프로그램, 인스타그램, 소개 영역 사이를 좁힌다 */
+main > section.skills { padding-bottom: clamp(24px, 3vw, 48px); }
+main > section.channel { padding-top: clamp(40px, 4vw, 64px); padding-bottom: clamp(16px, 2vw, 32px); }
+main > section.about { padding-top: clamp(40px, 4vw, 64px); }
 .feed__track { display: flex; gap: clamp(12px, 1.4vw, 20px); width: max-content; will-change: transform; }
 .feed__item { display: block; width: clamp(180px, 18vw, 260px); flex: none; border-radius: 14px; overflow: hidden; transition: transform .5s var(--ease); }
 /* 인스타 게시물: 마우스를 올린 게시물은 떠오르며 마우스 쪽으로 기울고(TiltedCard) 빛이 따라가며(GlareHover),
