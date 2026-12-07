@@ -313,6 +313,23 @@ main > section:not(.is-dark):not(.hero) + section:not(.is-dark) { padding-top: c
 .piece__cap span:last-child { color: var(--sub); white-space: nowrap; }
 .piece:has(a:hover) .piece__cap span:first-child { color: var(--red); }
 
+/* ---------- 다루는 프로그램: 3칸 막대 그래프 ---------- */
+.skills__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 80px); align-items: end; }
+.skills__key { display: grid; gap: 10px; }
+.skills__key-row { display: grid; grid-template-columns: 9em 1fr; gap: 12px; align-items: center; font-size: 15px; }
+.skills__key dt { display: flex; align-items: center; gap: 10px; }
+.skills__key dt .meter { width: 48px; }
+.skills__key b { font-weight: 600; white-space: nowrap; }
+.skills__key dd { color: var(--sub); }
+.skills__groups { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(24px, 4vw, 64px); align-items: start; }
+.skill-list { margin-top: 4px; }
+.skill { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, 30%) 4.5em; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.skill__name { font-weight: 500; }
+.skill__level { font-size: 14px; color: var(--sub); text-align: right; white-space: nowrap; }
+.meter { display: flex; gap: 3px; }
+.meter i { flex: 1; height: 8px; border-radius: 2px; background: var(--tile); }
+.meter i.is-on { background: var(--ink); }
+
 /* ---------- 브랜드 계정 ---------- */
 .channel__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
 .channel__handle { display: grid; justify-items: end; text-align: right; }
@@ -355,12 +372,7 @@ main > section:not(.is-dark):not(.hero) + section:not(.is-dark) { padding-top: c
 .timeline__role { display: block; font-size: 14px; color: var(--sub); }
 .timeline__desc { margin-top: 6px; font-size: 15px; }
 .is-empty { color: var(--sub); }
-.tool-level { padding: 18px 0; border-bottom: 1px solid var(--rule); }
-.tool-level__head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
-.tool-level__head b { font-weight: 600; }
-.tool-level__head span { font-size: 14px; color: var(--sub); }
-.tool-level .tools { margin-top: 12px; }
-.facts { display: grid; grid-template-columns: 5em 1fr; gap: 8px 16px; margin-top: 24px; font-size: 15px; }
+.facts { display: grid; grid-template-columns: 5em 1fr; gap: 8px 16px; margin-top: 16px; font-size: 15px; }
 .facts dt { color: var(--sub); }
 
 /* ---------- 연락 ---------- */
@@ -438,6 +450,7 @@ main > section:not(.is-dark):not(.hero) + section:not(.is-dark) { padding-top: c
   .case__metric:nth-child(2) { padding-left: 0; border-left: 0; }
   .case__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
   .design__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .arch__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 899px) {
@@ -467,6 +480,8 @@ main > section:not(.is-dark):not(.hero) + section:not(.is-dark) { padding-top: c
   .design__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
   .piece__cap { flex-direction: column; gap: 2px; font-size: 14px; }
   .channel__handle { justify-items: start; text-align: left; }
+  .skills__head { grid-template-columns: 1fr; }
+  .skills__groups { grid-template-columns: 1fr; }
   .channel__body { grid-template-columns: 1fr; }
   .series li { grid-template-columns: 8.5em 1fr; }
   .channel__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

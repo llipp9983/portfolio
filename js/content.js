@@ -201,14 +201,29 @@ window.CONTENT = {
     ]
   },
 
-  /* 다루는 도구 — 숙련도별로 묶는다 (이전 포트폴리오의 구분: 주력 / 실무 활용 / 기초 활용) */
+  /* 다루는 프로그램 — '다루는 프로그램' 구역에 3칸 막대 그래프로 보입니다.
+     level: 3 = 주력, 2 = 실무 활용, 1 = 기초 활용 (이전 포트폴리오의 숙련도 구분)
+     group: 같은 group 끼리 한 묶음으로 보입니다. 새 프로그램은 한 줄 복사해서 추가 */
+  toolLevels: [
+    { level: 3, name: '주력', desc: '혼자 기획하고 제작해 실무 결과물까지 완성합니다.' },
+    { level: 2, name: '실무 활용', desc: '업무 목적에 맞춰 필요한 제작·편집·운영을 합니다.' },
+    { level: 1, name: '기초 활용', desc: '기본 기능을 이해하고 보조 작업에 씁니다.' }
+  ],
   tools: [
-    { level: '주력', desc: '혼자 기획하고 제작해 실무 결과물까지 완성합니다.',
-      items: ['Photoshop', 'Illustrator'] },
-    { level: '실무 활용', desc: '업무 목적에 맞춰 필요한 제작·편집·운영을 합니다.',
-      items: ['Premiere Pro', 'After Effects', 'InDesign', 'PowerPoint', 'ChatGPT', 'Claude', '카페24', '네이버 스마트스토어', '옥션', '지마켓', '11번가'] },
-    { level: '기초 활용', desc: '기본 기능을 이해하고 보조 작업에 씁니다.',
-      items: ['HTML5 · CSS3'] }
+    { name: 'Photoshop', group: '디자인', level: 3 },
+    { name: 'Illustrator', group: '디자인', level: 3 },
+    { name: 'InDesign', group: '디자인', level: 2 },
+    { name: 'PowerPoint', group: '디자인', level: 2 },
+    { name: 'Premiere Pro', group: '영상', level: 2 },
+    { name: 'After Effects', group: '영상', level: 2 },
+    { name: 'ChatGPT', group: 'AI', level: 2 },
+    { name: 'Claude', group: 'AI', level: 2 },
+    { name: '카페24', group: '쇼핑몰 운영', level: 2 },
+    { name: '네이버 스마트스토어', group: '쇼핑몰 운영', level: 2 },
+    { name: '옥션', group: '쇼핑몰 운영', level: 2 },
+    { name: '지마켓', group: '쇼핑몰 운영', level: 2 },
+    { name: '11번가', group: '쇼핑몰 운영', level: 2 },
+    { name: 'HTML5 · CSS3', group: '웹', level: 1 }
   ],
 
   // 직접 운영하는 인스타그램 브랜드 계정

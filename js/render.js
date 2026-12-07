@@ -222,29 +222,62 @@
         tl.appendChild(li);
       });
     }
-    var tools = document.getElementById('tools');
-    var toolList = RD.list(c.tools);
-    if (toolList.length && typeof toolList[0] === 'string') toolList = [{ items: toolList }]; // 예전처럼 이름만 적은 경우
-    toolList.forEach(function (g) {
-      var items = RD.list(g.items).filter(filled);
-      if (!items.length) return;
-      var box = el('div', 'tool-level');
-      if (filled(g.level)) {
-        var head = el('p', 'tool-level__head');
-        head.appendChild(el('b', null, g.level));
-        if (filled(g.desc)) head.appendChild(el('span', null, g.desc));
-        box.appendChild(head);
-      }
-      var ul = el('ul', 'tools');
-      items.forEach(function (t) { ul.appendChild(el('li', null, t)); });
-      box.appendChild(ul);
-      tools.appendChild(box);
-    });
     var facts = document.getElementById('facts');
     RD.list(c.about && c.about.facts).forEach(function (f) {
       if (!filled(f.value)) return;
       facts.appendChild(el('dt', null, f.label));
       facts.appendChild(el('dd', null, f.value));
+    });
+  }
+
+  /* 다루는 프로그램 — 숙련도 3단계를 칸 수로 보여주는 막대 그래프 */
+  function meter(level, max) {
+    var m = el('span', 'meter');
+    for (var k = 1; k <= max; k++) m.appendChild(el('i', k <= level ? 'is-on' : null));
+    m.setAttribute('aria-hidden', 'true');
+    return m;
+  }
+  function renderSkills(c) {
+    var sec = document.getElementById('skills');
+    if (!sec) return;
+    var tools = RD.list(c.tools).filter(function (t) { return t && filled(t.name); });
+    if (!tools.length) { sec.hidden = true; document.querySelectorAll('a[href="#skills"]').forEach(function (a) { a.hidden = true; }); return; }
+    var levels = RD.list(c.toolLevels), max = 3, names = {};
+    levels.forEach(function (l) { names[l.level] = l.name; max = Math.max(max, l.level); });
+
+    var key = document.getElementById('skills-key');
+    levels.slice().sort(function (a, b) { return b.level - a.level; }).forEach(function (l) {
+      var row = el('div', 'skills__key-row');
+      var dt = el('dt');
+      dt.appendChild(meter(l.level, max));
+      dt.appendChild(el('b', null, l.name));
+      row.appendChild(dt);
+      row.appendChild(el('dd', null, l.desc));
+      key.appendChild(row);
+    });
+
+    var box = document.getElementById('skills-groups'), groups = [];
+    tools.forEach(function (t) {
+      var g = t.group || '기타', found = null;
+      groups.forEach(function (x) { if (x.name === g) found = x; });
+      if (!found) { found = { name: g, items: [] }; groups.push(found); }
+      found.items.push(t);
+    });
+    groups.forEach(function (g) {
+      var wrap = el('div', 'skill-group');
+      wrap.appendChild(el('h3', 'label', g.name));
+      var ul = el('ul', 'skill-list');
+      g.items.forEach(function (t) {
+        var lv = Number(t.level) || 1;
+        var li = el('li', 'skill');
+        li.appendChild(el('span', 'skill__name', t.name));
+        li.appendChild(meter(lv, max));
+        var lab = el('span', 'skill__level', names[lv] || '');
+        li.appendChild(lab);
+        ul.appendChild(li);
+      });
+      wrap.appendChild(ul);
+      box.appendChild(wrap);
     });
   }
 
@@ -350,6 +383,7 @@
     renderVideos(c);
     renderCase(c);
     renderDesign(c);
+    renderSkills(c);
     renderChannel(c);
     renderAbout(c);
     renderContact(c);
