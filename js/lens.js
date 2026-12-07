@@ -75,7 +75,7 @@
 
   RD.initLens = function () {
     var M = RD.motion;
-    if (!M.fine || M.reduce) return;
+    if (!M.fine) return; // 마우스 반응은 "동작 줄이기" 설정에서도 켠다 (사용자가 직접 움직일 때만 반응)
     Array.prototype.forEach.call(document.querySelectorAll('.dots'), dotGrid);
     var mx = -1e4, my = -1e4, dirty = false;
 

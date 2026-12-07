@@ -232,6 +232,29 @@
     }, { passive: true });
   }
 
+  /* 그림 마우스 효과를 붙인다: 빛 줄기(.sweep)를 넣고, 기울기([data-tilt])가 없는 곳엔 마우스 위치를 받도록 붙인다.
+     작업 전체 페이지는 js/works.js 가 카드마다 부른다 */
+  function imgHover(root) {
+    $$('.piece .media, .case__fig, .about__photo img, .card__img', root).forEach(function (n) {
+      var box = n;
+      if (n.tagName === 'IMG') { // 소개 사진: 그림만 감싼다 (설명 글은 밖에)
+        if (n.parentNode.classList.contains('imgfx')) return;
+        box = document.createElement('span');
+        box.className = 'imgfx about__frame';
+        n.parentNode.insertBefore(box, n);
+        box.appendChild(n);
+      }
+      if (box.classList.contains('imgfx') && box.querySelector('.sweep')) return;
+      box.classList.add('imgfx');
+      var s = document.createElement('span');
+      s.className = 'sweep';
+      s.setAttribute('aria-hidden', 'true');
+      box.appendChild(s);
+      if (!box.closest('[data-tilt]')) (n.tagName === 'IMG' ? box : n).setAttribute('data-tilt', '');
+    });
+  }
+  RD.imgHover = imgHover;
+
   RD.initEffects = function () {
     M = RD.motion;
     if (!M.reduce) document.documentElement.classList.add('fx');
@@ -241,6 +264,7 @@
     reveal();
     countUp();
     flows();
+    imgHover(document);
     scrollStack();
     meters();
     clickSpark();

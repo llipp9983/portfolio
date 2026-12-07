@@ -62,8 +62,9 @@
       b.setAttribute('data-tilt', '');
       b.type = 'button'; b.dataset.n = w.n;
       b.setAttribute('aria-label', w.title + ' 자세히 보기');
-      var fig = el('div', 'card__img');
+      var fig = el('div', 'card__img imgfx'); // 그림 마우스 효과 (css/site.css .imgfx)
       fig.appendChild(img(w.thumb, ''));
+      var sw = el('span', 'sweep'); sw.setAttribute('aria-hidden', 'true'); fig.appendChild(sw);
       b.appendChild(fig);
       var m = el('p', 'card__meta');
       m.appendChild(el('span', null, w.n));
