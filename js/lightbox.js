@@ -28,7 +28,6 @@
     }
     box.hidden = false;
     document.body.classList.add('is-locked');
-    RD.sound.shutter();
     closeBtn.focus();
   }
 

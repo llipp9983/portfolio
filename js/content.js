@@ -259,10 +259,10 @@ window.CONTENT = {
 
   contact: {
     // 맨 아래 연락 영역 안내 문장
-    lede: '영상 마케팅, 영상·콘텐츠 디자인 포지션에 지원합니다. 경력과 자세한 내용은 이력서 PDF에 정리했습니다.',
+    lede: '영상 마케팅, 영상·콘텐츠 디자인 포지션에 지원합니다.',
     phone: '010-9983-3892',
     email: '',                       // 예) 'hello@example.com'
-    resume: 'assets/resume.pdf',     // 이력서 PDF 경로
+    resume: '',                      // 이력서 PDF 경로 (비워 두면 이력서 버튼을 만들지 않는다)
     instagram: 'https://www.instagram.com/redoodle.studio/',
     instagramHandle: '@redoodle.studio'
   }

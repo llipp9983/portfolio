@@ -68,7 +68,7 @@
 - 편집·웹디자인: `assets/work/` 폴더에 넣고 `design` 항목의 `image`에 경로를 적습니다. 웹사이트라면 `link`에 주소를 넣으면 클릭했을 때 열립니다.
   - 편집디자인(`type: 'Editorial'`)은 세로 3:4, 웹디자인(`type: 'Web'`)은 가로 16:10 비율로 보입니다.
 - 운영 채널(인스타그램): `assets/insta/` 폴더에 게시물 표지 이미지(세로 4:5)를 넣고 `channel.images` 칸에 경로를 적습니다. 비워 두면 계정 소개와 시리즈 목록만 보입니다. 새 시리즈가 생기면 `channel.series`에 한 줄 추가하세요.
-- 이력서: `assets/resume.pdf` 이름으로 넣습니다.
+- 이력서: 지금은 쓰지 않습니다. 넣으려면 `assets/resume.pdf` 로 넣고 `js/content.js` 의 `contact.resume` 에 그 경로를 적습니다 (상단 메뉴 버튼은 index.html 에 다시 넣어야 합니다).
 
 ## 5. 인터넷에 올리기 (Netlify, 무료)
 1. https://app.netlify.com/drop 에 들어갑니다.
@@ -89,7 +89,6 @@ js/effects.js      스크롤 등장 효과
 js/lens.js         마우스 효과 (스포트라이트, 기울기, 끌림)
 js/render.js       내용을 화면에 그림
 js/lightbox.js     영상 재생 창
-js/sound.js        효과음
 assets/fonts/      사이트에 쓰인 글자만 담은 Pretendard 글꼴
 scripts/stamp.cjs  배포 전 실행: 버전 번호, 첫 화면 글자 미리 넣기, 글꼴에 없는 글자 알림
 scripts/subset-font.py  글꼴 다시 만들기 (stamp 가 '글꼴에 없는 글자' 를 알려 줄 때)

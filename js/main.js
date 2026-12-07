@@ -172,7 +172,6 @@
     RD.renderAll(C);
     checkResume();
     RD.initLightbox();
-    RD.sound.init(document.getElementById('sound-toggle'));
     initDesignTabs();
     initAnchors();
     // 영상 작업 카드: 누르면 재생

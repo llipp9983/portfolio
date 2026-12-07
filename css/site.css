@@ -146,16 +146,6 @@ html.fx [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(32px); }
 .nav__actions { display: flex; align-items: center; gap: 12px; }
 .nav.is-on-dark .btn--ink { background: #fff; color: var(--ink); }
 
-.sound { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: var(--sub); }
-.nav.is-on-dark .sound { color: var(--night-sub); }
-.sound__bars { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
-.sound__bars i { width: 2px; height: 4px; background: currentColor; border-radius: 1px; }
-.sound[aria-pressed="true"] { color: inherit; }
-.sound[aria-pressed="true"] .sound__bars i { animation: eq .9s ease-in-out infinite alternate; }
-.sound[aria-pressed="true"] .sound__bars i:nth-child(2) { animation-delay: -.3s; }
-.sound[aria-pressed="true"] .sound__bars i:nth-child(3) { animation-delay: -.6s; }
-.sound[aria-pressed="true"] .sound__bars i:nth-child(4) { animation-delay: -.15s; }
-@keyframes eq { from { height: 3px; } to { height: 14px; } }
 
 .menu-btn { display: none; width: 40px; height: 40px; position: relative; }
 .menu-btn span { position: absolute; left: 10px; right: 10px; height: 2px; background: currentColor; transition: transform .25s ease-out; }
@@ -169,8 +159,6 @@ html.fx [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(32px); }
 .menu nav a:nth-child(2) { animation-delay: 30ms; } .menu nav a:nth-child(3) { animation-delay: 60ms; } .menu nav a:nth-child(4) { animation-delay: 90ms; }
 .menu nav a:nth-child(5) { animation-delay: 120ms; } .menu nav a:nth-child(6) { animation-delay: 150ms; } .menu nav a:nth-child(7) { animation-delay: 180ms; } .menu nav a:nth-child(8) { animation-delay: 210ms; }
 @keyframes menuIn { from { opacity: 0; transform: translateX(-24px); } }
-.menu__foot { margin-top: 32px; }
-.menu__foot a { font-weight: 600; border-bottom: 1.5px solid var(--ink); }
 
 /* ---------- 구역 공통 ---------- */
 main > section { padding: clamp(96px, 11vw, 168px) var(--gutter); }
@@ -545,7 +533,6 @@ html.fx .contact__stack { animation: stackFloat 6s ease-in-out infinite; }
 @media (max-width: 1199px) {
   .nav__links { gap: 2px; font-size: 14px; }
   .nav__links a { padding: 6px 9px; }
-  .sound__label { display: none; }
 }
 @media (max-width: 1023px) {
   .work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -236,7 +236,7 @@
     if (!rows.length) {
       var li = el('li');
       li.className = 'is-empty-row';
-      li.appendChild(el('span', 'is-empty', '경력 내용은 이력서 PDF에 정리되어 있습니다.'));
+      li.appendChild(el('span', 'is-empty', '경력 내용을 준비하고 있습니다.'));
       tl.appendChild(li);
     } else {
       rows.forEach(function (t) {
