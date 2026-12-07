@@ -58,6 +58,10 @@
       card._src = it.src; // 화면에 보이게 될 때 layout() 에서 불러온다 (처음 화면에 보이는 카드는 곧바로)
       card.appendChild(im);
       if (!it.designed) card.appendChild(overlay(it));
+      var dim = document.createElement('i'); // 가장자리 카드를 어둡게 하는 막 (opacity 만 바꿔 다시 그리지 않게 한다)
+      dim.className = 'band__dim';
+      card.appendChild(dim);
+      card._dim = dim; card._dv = -1;
       card._shown = true;
       box.appendChild(card);
       return card;
@@ -96,7 +100,8 @@
         if (card._src) { card.firstChild.src = card._src; card._src = null; }
         card.style.transform = quadMatrix(BW, BH, x, cy - hl / 2, x + w, cy - hr / 2, x + w, cy + hr / 2, x, cy + hl / 2);
         // 가운데에 가까울수록 밝게 (렌즈 초점)
-        card.style.setProperty('--focus', (1 - Math.min(Math.abs(t) / R, 1)).toFixed(3));
+        var dv = Math.round(Math.min(Math.abs(t) / R, 1) * 55) / 100;
+        if (dv !== card._dv) { card._dv = dv; card._dim.style.opacity = dv; }
       }
     }
 

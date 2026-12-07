@@ -207,6 +207,7 @@ main > section > .dots.is-live { background: none; }
   animation: shine 3.6s linear 1.2s 4;
 }
 @keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (hover: none) { .hero__role { animation-iteration-count: 1; } } /* 휴대폰: 빛은 한 번만 지나간다 (다시 그리는 일을 줄인다) */
 .hero__title { font-size: clamp(40px, 5vw, 80px); font-weight: 600; letter-spacing: -0.055em; line-height: 1.02; }
 .hero__title .line { display: block; white-space: nowrap; }
 .hero__title .ch { display: inline-block; font-weight: calc(620 + var(--w, 0)); }
@@ -225,7 +226,7 @@ html.fx .hero__title .ch { animation: blurIn .9s var(--ease) both; animation-del
 @media (max-width: 819px) { .band__stage { height: calc(100vw * 390 / 640); } }
 .band__card { position: absolute; left: 0; top: 0; transform-origin: 0 0; border-radius: 14px; overflow: hidden; background: var(--night-2); will-change: transform; box-shadow: 0 18px 40px -24px rgba(14, 13, 42, .6); }
 .band__card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.band__card::after { content: ''; position: absolute; inset: 0; background: var(--night); opacity: calc((1 - var(--focus, 1)) * .55); pointer-events: none; z-index: 2; }
+.band__dim { position: absolute; inset: 0; background: var(--night); opacity: 0; pointer-events: none; z-index: 2; will-change: opacity; }
 /* 글자가 그려지지 않은 카드(쇼릴 장면)에 덧입히는 모양: 브랜드 홍보영상 카드 이미지와 같은 구성 */
 .band__ov { position: absolute; inset: 0; z-index: 1; font-size: calc(var(--cw, 240px) / 20); color: #fff; pointer-events: none; background: linear-gradient(180deg, rgba(14, 13, 42, .4) 0%, transparent 24%, transparent 42%, rgba(14, 13, 42, .9) 68%, rgba(14, 13, 42, .98) 100%); }
 .band__corners { position: absolute; inset: 5.5%; opacity: .9; --c: rgba(255, 255, 255, .9); --l: 1.5em; background:
@@ -464,7 +465,7 @@ html.fx .channel__avatar { animation: bob 3.2s ease-in-out infinite; }
 .contact__title { font-size: clamp(38px, 6vw, 96px); font-weight: 700; letter-spacing: -0.06em; line-height: 1.02; }
 .contact__grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 40px clamp(32px, 5vw, 80px); align-items: center; }
 .contact__lede { margin-top: 32px; color: var(--night-sub); font-size: 18px; max-width: 34em; }
-/* 대표 작업 세 장: 겹쳐 놓았다가 마우스를 올리면 부채처럼 펼친다 (React Bits 의 Stack 을 참고) */
+/* 대표 작업 세 장: 겹쳐 놓았다가 마우스를 올리면 부채처럼 벌린다 (React Bits 의 Stack 을 참고) */
 .contact__stack { position: relative; height: clamp(320px, 30vw, 440px); }
 .stack__card { --x: calc((var(--k) - 1) * 58%); --r: calc((var(--k) - 1) * 9deg); --y: 0px; --s: 1;
   position: absolute; top: 50%; left: 50%; z-index: calc(3 - var(--k)); width: clamp(150px, 15vw, 230px); aspect-ratio: 3 / 5; border-radius: 16px; overflow: hidden; background: var(--night-2);
