@@ -23,7 +23,6 @@
 | 첫 화면 빨간 손글씨 메모 | `hero.noteLeft`, `hero.noteRight` |
 | 강점 3가지, 성과 숫자 | `strengths` (숫자는 `metric.value`에 넣으면 나타남) |
 | 영상 4개 | `videos` |
-| AI 작업 흐름 | `workflow` |
 | 편집·웹디자인 | `design` |
 | 소개글, 경력, 도구 | `about`, `tools` |
 | 이메일, 이력서 | `contact` |

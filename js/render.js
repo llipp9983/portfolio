@@ -163,28 +163,6 @@
     });
   }
 
-  function renderWorkflow(c) {
-    var ol = document.getElementById('flow-steps');
-    RD.list(c.workflow).forEach(function (s, i) {
-      var li = el('li', 'step');
-      var head = el('div', 'step__head');
-      head.appendChild(el('span', 'step__num', String(i + 1)));
-      head.appendChild(el('h3', 'step__title', s.title));
-      li.appendChild(head);
-      var aiBox = el('div', 'step__ai');
-      aiBox.appendChild(el('b', null, 'AI가 돕는 일'));
-      var ai = el('ul');
-      RD.list(s.ai).forEach(function (t) { ai.appendChild(el('li', null, t)); });
-      aiBox.appendChild(ai);
-      li.appendChild(aiBox);
-      var hu = el('p', 'step__human');
-      hu.appendChild(el('b', null, '사람이 하는 일'));
-      hu.appendChild(document.createTextNode(s.human));
-      li.appendChild(hu);
-      ol.appendChild(li);
-    });
-  }
-
   function renderDesign(c) {
     var arch = document.getElementById('design-archive');
     if (c.designArchive && filled(c.designArchive.url)) {
@@ -371,7 +349,6 @@
     renderStrengths(c);
     renderVideos(c);
     renderCase(c);
-    renderWorkflow(c);
     renderDesign(c);
     renderChannel(c);
     renderAbout(c);
