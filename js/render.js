@@ -270,7 +270,21 @@
       g.items.forEach(function (t) {
         var lv = Number(t.level) || 1;
         var li = el('li', 'skill');
-        li.appendChild(el('span', 'skill__name', t.name));
+        var nm = el('span', 'skill__name');
+        var icons = [].concat(t.icon || []).filter(filled);
+        if (icons.length) {
+          var ic = el('span', 'skill__icons');
+          ic.setAttribute('aria-hidden', 'true');
+          icons.forEach(function (src) {
+            var im = document.createElement('img');
+            im.src = src; im.alt = ''; im.width = 24; im.height = 24;
+            im.loading = 'lazy'; im.decoding = 'async';
+            ic.appendChild(im);
+          });
+          nm.appendChild(ic);
+        }
+        nm.appendChild(document.createTextNode(t.name));
+        li.appendChild(nm);
         li.appendChild(meter(lv, max));
         var lab = el('span', 'skill__level', names[lv] || '');
         li.appendChild(lab);

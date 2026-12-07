@@ -32,3 +32,10 @@
 
 ## 효과 참고
 연락 구역의 등고선 배경(Topography)과 소개 사진의 망점 효과(Halftone)는 React Bits Tools(https://reactbits.dev/tools)의 Background Studio, Texture Lab 을 참고해 WebGL 없이 2D 캔버스로 새로 작성했습니다(`js/fx.js`).
+
+## 로고와 프로그램 아이콘
+- `assets/brand/soonity-logo-light.png`: 본인 로고 (portfolio-test-kim-20261106.choyatv.chatgpt.site 에서 옮김). 어두운 구역에서는 CSS 로 흰색으로 바꿔 보여 줍니다.
+- `assets/tools/` 의 Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, PowerPoint, Word, 한컴오피스, 3ds Max, Unity, HTML5, CSS3 아이콘: 같은 사이트에서 옮김.
+- ChatGPT, Claude, Excel, 네이버 아이콘: Simple Icons(CC0)의 모양을 색 사각형 위에 얹어 새로 만듦.
+- 카페24, 옥션, 지마켓, 11번가: 공식 로고 파일이 없어 글자 아이콘으로 임시 제작. 색은 각 브랜드 색에 가깝게 맞춘 것이라 공식 로고로 바꾸려면 같은 이름의 파일을 덮어쓰면 됩니다.
+- 각 상표는 해당 회사의 것이며, 다룰 수 있는 프로그램을 알아보기 쉽게 표시하는 데만 씁니다.
