@@ -110,10 +110,12 @@
   /* 흐르는 띠 (React Bits 의 ScrollVelocity, LogoLoop): 항상 왼쪽으로 천천히 흐른다.
      같은 내용이 두 벌 들어 있어서, 한 벌만큼 가면 처음 자리로 돌아가 끊김 없이 이어진다.
      - boost: 스크롤을 빨리 하면 잠깐 빨라진다 (키워드 띠)
-     - slowOnHover: 마우스를 올리면 느려진다 (프로그램 아이콘, 인스타 게시물) */
+     - slowOnHover: 마우스를 올리면 느려진다 (프로그램 아이콘, 인스타 게시물)
+     기기의 '동작 줄이기'(윈도우의 '애니메이션 효과' 끔)가 켜져 있어도 아주 천천히는 흐른다 (빨라지는 효과만 끈다). */
   function flow(box, track, speed, opt) {
-    if (!box || !track || box.hidden || M.reduce) return;
+    if (!box || !track || box.hidden) return;
     opt = opt || {};
+    if (M.reduce) { speed *= 0.6; opt.boost = false; }
     var x = 0, half = 0, visible = false, boost = 0, mult = 1, target = 1, lastY = window.scrollY;
     function measure() {
       var kids = track.children, n = kids.length;

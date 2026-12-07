@@ -393,9 +393,15 @@ html.fx [data-reveal].is-in .meter i.is-on::after { transform: none; }
 
 /* ---------- 브랜드 계정 ---------- */
 .channel__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
-.channel__handle { display: grid; justify-items: end; text-align: right; }
-.channel__handle span:first-child { font-size: 20px; font-weight: 700; transition: color .2s ease-out; }
-.channel__handle:hover span:first-child { color: var(--blue); }
+/* 계정 이름 옆 캐릭터 '레두': 천천히 둥실거리고, 마우스를 올리면 고개를 갸웃한다 */
+.channel__handle { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 14px; align-items: center; justify-items: end; text-align: right; }
+.channel__avatar { grid-row: 1 / 3; grid-column: 1; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #FFF6E3; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--rule), 0 14px 28px -16px rgba(28, 27, 77, .5); transition: transform .5s var(--ease); }
+html.fx .channel__avatar { animation: bob 3.2s ease-in-out infinite; }
+.channel__handle:hover .channel__avatar { animation-play-state: paused; transform: rotate(-12deg) scale(1.12); }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(4deg); } }
+.channel__handle > span { grid-column: 2; }
+.channel__handle span[data-bind="channel.name"] { font-size: 20px; font-weight: 700; transition: color .2s ease-out; }
+.channel__handle:hover span[data-bind="channel.name"] { color: var(--blue); }
 .channel__at { color: var(--sub); }
 .channel__body { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 80px); }
 .channel__summary { font-size: clamp(20px, 1.9vw, 27px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.55; }
