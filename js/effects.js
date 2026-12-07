@@ -107,29 +107,46 @@
     });
   }
 
-  /* ScrollVelocity: 키워드 띠가 늘 흐르고, 스크롤을 빨리 할수록 빨라지며 방향도 따라 바뀐다 */
-  function velocityMarquee() {
-    var box = document.getElementById('marquee'), track = document.getElementById('marquee-track');
+  /* 흐르는 띠 (React Bits 의 ScrollVelocity, LogoLoop): 항상 왼쪽으로 천천히 흐른다.
+     같은 내용이 두 벌 들어 있어서, 한 벌만큼 가면 처음 자리로 돌아가 끊김 없이 이어진다.
+     - boost: 스크롤을 빨리 하면 잠깐 빨라진다 (키워드 띠)
+     - slowOnHover: 마우스를 올리면 느려진다 (프로그램 아이콘, 인스타 게시물) */
+  function flow(box, track, speed, opt) {
     if (!box || !track || box.hidden || M.reduce) return;
-    var x = 0, dir = -1, boost = 0, lastY = window.scrollY, half = 0, visible = false;
-    function measure() { half = track.scrollWidth / 2; }
+    opt = opt || {};
+    var x = 0, half = 0, visible = false, boost = 0, mult = 1, target = 1, lastY = window.scrollY;
+    function measure() {
+      var kids = track.children, n = kids.length;
+      half = n > 1 ? kids[n / 2 | 0].offsetLeft - kids[0].offsetLeft : track.scrollWidth / 2;
+    }
     measure();
     window.addEventListener('resize', measure, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    M.onScroll(function () {
-      var y = window.scrollY, d = y - lastY;
+    window.addEventListener('load', measure);
+    if (opt.boost) M.onScroll(function () {
+      var y = window.scrollY, d = Math.abs(y - lastY);
       lastY = y;
-      if (Math.abs(d) > 1) { dir = d > 0 ? -1 : 1; boost = Math.min(boost + Math.abs(d) * 0.9, 1600); }
+      if (d > 1) boost = Math.min(boost + d * 0.9, 1400);
     });
+    if (opt.slowOnHover && M.fine) {
+      box.addEventListener('pointerenter', function () { target = 0.18; });
+      box.addEventListener('pointerleave', function () { target = 1; });
+    }
     function step(dt) {
       if (!visible) return false;
-      x += dir * (60 + boost) * dt;
+      mult += (target - mult) * Math.min(1, dt * 4);
+      x -= (speed * mult + boost) * dt;
       boost *= Math.pow(0.08, dt);
-      if (half) { if (x <= -half) x += half; if (x > 0) x -= half; }
-      track.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
-      box.style.setProperty('--skew', (dir * -Math.min(boost / 160, 8)).toFixed(2) + 'deg');
+      if (half > 0) while (x <= -half) x += half;
+      // 키워드 띠는 빨라질수록 글자가 앞으로 기운다
+      track.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)' + (opt.boost ? ' skewX(' + (-Math.min(boost / 160, 8)).toFixed(2) + 'deg)' : '');
     }
     M.inView(box, function (on) { visible = on; if (on) M.add(step); });
+  }
+  function flows() {
+    flow(document.getElementById('marquee'), document.getElementById('marquee-track'), 55, { boost: true });
+    $$('.logo-loop').forEach(function (b) { flow(b, b.querySelector('.logo-loop__track'), 32, { slowOnHover: true }); });
+    $$('.feed').forEach(function (b) { flow(b, b.querySelector('.feed__track'), 30, { slowOnHover: true }); });
   }
 
   /* ScrollStack: 성과 사례 단계 카드가 위에 붙으며 쌓이고, 뒤로 밀린 카드는 작아진다 (PC) */
@@ -161,14 +178,6 @@
   function meters() {
     $$('.skill-group').forEach(function (g) {
       $$('.skill', g).forEach(function (row, i) { row.style.setProperty('--row', i); });
-    });
-  }
-
-  /* 흐르는 띠(인스타 게시물, 프로그램 아이콘): CSS 애니메이션을 보일 때만 돌린다 */
-  function loops() {
-    $$('.feed, .logo-loop').forEach(function (box) {
-      if (M.reduce) return;
-      M.inView(box, function (on) { box.classList.toggle('is-running', on); });
     });
   }
 
@@ -229,10 +238,9 @@
     scrollWords();
     reveal();
     countUp();
-    velocityMarquee();
+    flows();
     scrollStack();
     meters();
-    loops();
     clickSpark();
   };
 })(window.RD = window.RD || {});

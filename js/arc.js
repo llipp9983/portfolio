@@ -29,6 +29,20 @@
     function startT(i) { return ((i * PITCH) % L + L) % L - L / 2; }
     var center = 0;
     items.forEach(function (it, i) { if (Math.abs(startT(i)) < Math.abs(startT(center))) center = i; });
+    // 글자가 그려진 카드 이미지(예: 브랜드 홍보영상)와 같은 모양을 덧입힌다: 모서리 표시, 장면 번호, 분류, 제목, 밑줄
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function overlay(it) {
+      var o = document.createElement('span');
+      o.className = 'band__ov';
+      o.setAttribute('aria-hidden', 'true');
+      var top = '<span class="band__tc"><i></i>' + (it.scene ? 'SCENE ' + pad(it.scene) : 'VIDEO') + '</span>' +
+        (it.label ? '<span class="band__badge">' + it.label + '</span>' : '');
+      var words = it.title.split(' ');
+      var title = words.length > 1 ? words.slice(0, -1).join(' ') + '<br>' + words[words.length - 1] : it.title;
+      o.innerHTML = '<span class="band__corners"></span><span class="band__top">' + top + '</span>' +
+        '<span class="band__cap">' + (it.scene ? '<small>모던위생복 영상 장면</small>' : '') + '<b>' + title + '</b><em></em></span>';
+      return o;
+    }
     var cards = items.map(function (it, i) {
       var card = document.createElement('button');
       card.type = 'button';
@@ -43,6 +57,7 @@
       if (i === center) im.fetchPriority = 'high';
       card._src = it.src; // 화면에 보이게 될 때 layout() 에서 불러온다 (처음 화면에 보이는 카드는 곧바로)
       card.appendChild(im);
+      if (!it.designed) card.appendChild(overlay(it));
       card._shown = true;
       box.appendChild(card);
       return card;
@@ -62,6 +77,7 @@
       // 모든 카드는 가운데 카드 크기로 한 번만 배치하고 이후엔 transform 으로만 휜다 (떨림 방지)
       var g0 = RD.arcCard(0, R);
       BW = g0.w * u; BH = g0.hl * u;
+      box.style.setProperty('--cw', BW.toFixed(1) + 'px'); // 카드 안 글자 크기 기준
       for (var i = 0; i < cards.length; i++) { cards[i].style.width = BW + 'px'; cards[i].style.height = BH + 'px'; }
     }
 

@@ -7,13 +7,13 @@
   <meta name="description" content="AI를 활용하는 영상 디자인 마케터 김순규의 포트폴리오. 영상, 모션그래픽, 웹, 편집디자인.">
   <meta name="theme-color" content="#F3F4F8">
   <meta property="og:title" content="김순규, AI 영상 디자인 마케터">
-  <meta property="og:description" content="AI로 기획하고, 영상으로 팔리게 만듭니다.">
+  <meta property="og:description" content="AI로 기획하고, 영상과 디자인으로 팔리게 만듭니다.">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 
   <!-- 글꼴: 사이트에 쓰인 글자만 담은 Pretendard (scripts/subset-font.py) -->
   <link rel="preload" href="assets/fonts/pretendard-site.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=202612070700">
+  <link rel="stylesheet" href="css/site.css?v=202612070712">
   <link rel="preload" as="image" data-band href="assets/posters/brand-film-card.webp" fetchpriority="high">
   <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fx");</script>
 </head>
@@ -64,9 +64,10 @@
   <main>
     <!-- 첫 화면: 제목 + 끌어서 돌리는 3D 카드 띠 -->
     <section class="hero" id="top">
+      <div class="dots" aria-hidden="true"></div>
       <div class="hero__copy">
         <p class="hero__role"><span data-bind="profile.title">AI 영상 디자인 마케터</span> <span data-bind="profile.name">김순규</span></p>
-        <h1 class="hero__title" id="hero-title" aria-label="AI로 기획하고, 영상으로 팔리게 만듭니다"><span class="line" aria-hidden="true"><span class="fw"><span class="ch" style="--i: 0;">A</span><span class="ch" style="--i: 1;">I</span><span class="ch" style="--i: 2;">로</span></span> <span class="fw"><span class="ch" style="--i: 3;">기</span><span class="ch" style="--i: 4;">획</span><span class="ch" style="--i: 5;">하</span><span class="ch" style="--i: 6;">고</span><span class="ch" style="--i: 7;">,</span></span></span><span class="line" aria-hidden="true"><span class="fw"><span class="ch" style="--i: 8;">영</span><span class="ch" style="--i: 9;">상</span><span class="ch" style="--i: 10;">으</span><span class="ch" style="--i: 11;">로</span></span> <span class="fw"><span class="ch" style="--i: 12;">팔</span><span class="ch" style="--i: 13;">리</span><span class="ch" style="--i: 14;">게</span></span> <span class="fw"><span class="ch" style="--i: 15;">만</span><span class="ch" style="--i: 16;">듭</span><span class="ch" style="--i: 17;">니</span><span class="ch" style="--i: 18;">다</span></span></span></h1>
+        <h1 class="hero__title" id="hero-title" aria-label="AI로 기획하고, 영상과 디자인으로 팔리게 만듭니다"><span class="line" aria-hidden="true"><span class="fw"><span class="ch" style="--i: 0;">A</span><span class="ch" style="--i: 1;">I</span><span class="ch" style="--i: 2;">로</span></span> <span class="fw"><span class="ch" style="--i: 3;">기</span><span class="ch" style="--i: 4;">획</span><span class="ch" style="--i: 5;">하</span><span class="ch" style="--i: 6;">고</span><span class="ch" style="--i: 7;">,</span></span></span><span class="line" aria-hidden="true"><span class="fw"><span class="ch" style="--i: 8;">영</span><span class="ch" style="--i: 9;">상</span><span class="ch" style="--i: 10;">과</span></span> <span class="fw"><span class="ch" style="--i: 11;">디</span><span class="ch" style="--i: 12;">자</span><span class="ch" style="--i: 13;">인</span><span class="ch" style="--i: 14;">으</span><span class="ch" style="--i: 15;">로</span></span> <span class="fw"><span class="ch" style="--i: 16;">팔</span><span class="ch" style="--i: 17;">리</span><span class="ch" style="--i: 18;">게</span></span> <span class="fw"><span class="ch" style="--i: 19;">만</span><span class="ch" style="--i: 20;">듭</span><span class="ch" style="--i: 21;">니</span><span class="ch" style="--i: 22;">다</span></span></span></h1>
         <div class="hero__side">
           <p class="hero__sub" data-bind="hero.sub">기획, 촬영, 편집, 모션그래픽, 웹까지 한 사람이 끝까지 책임집니다. AI는 시간을 줄이는 데 쓰고, 판단은 직접 합니다.</p>
           <div class="hero__cta">
@@ -79,8 +80,6 @@
         <div class="band__stage" id="band-stage" role="region" aria-label="영상 작업 카드. 끌어서 넘길 수 있습니다."></div>
         <p class="band__note band__note--left" data-bind="hero.noteLeft" aria-hidden="true">AI는 도구,
 판단은 사람</p>
-        <p class="band__note band__note--right" data-bind="hero.noteRight" aria-hidden="true">전부 직접
-기획·촬영·편집</p>
         <p class="band__hint" aria-hidden="true">끌어서 넘겨보세요</p>
       </div>
     </section>
@@ -196,6 +195,7 @@
 
     <!-- 연락 -->
     <section class="contact is-dark" id="contact" aria-labelledby="contact-h" data-lens>
+      <div class="dots" aria-hidden="true"></div>
       <h2 class="contact__title" id="contact-h">면접에서 더 많이<br>보여드리겠습니다</h2>
       <p class="contact__lede" data-bind="contact.lede">영상 마케팅, 영상·콘텐츠 디자인 포지션에 지원합니다. 경력과 자세한 내용은 이력서 PDF에 정리했습니다.</p>
       <div class="contact__actions" id="contact-actions"></div>
@@ -214,15 +214,15 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/content.js?v=202612070700" defer></script>
-  <script src="js/lib.js?v=202612070700" defer></script>
-  <script src="js/engine.js?v=202612070700" defer></script>
-  <script src="js/render.js?v=202612070700" defer></script>
-  <script src="js/sound.js?v=202612070700" defer></script>
-  <script src="js/lightbox.js?v=202612070700" defer></script>
-  <script src="js/arc.js?v=202612070700" defer></script>
-  <script src="js/effects.js?v=202612070700" defer></script>
-  <script src="js/lens.js?v=202612070700" defer></script>
-  <script src="js/main.js?v=202612070700" defer></script>
+  <script src="js/content.js?v=202612070712" defer></script>
+  <script src="js/lib.js?v=202612070712" defer></script>
+  <script src="js/engine.js?v=202612070712" defer></script>
+  <script src="js/render.js?v=202612070712" defer></script>
+  <script src="js/sound.js?v=202612070712" defer></script>
+  <script src="js/lightbox.js?v=202612070712" defer></script>
+  <script src="js/arc.js?v=202612070712" defer></script>
+  <script src="js/effects.js?v=202612070712" defer></script>
+  <script src="js/lens.js?v=202612070712" defer></script>
+  <script src="js/main.js?v=202612070712" defer></script>
 </body>
 </html>

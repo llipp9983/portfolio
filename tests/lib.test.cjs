@@ -87,15 +87,15 @@ test('parseCount / formatCount: count-up keeps the original format', () => {
 test('bandItems: videos with images first, then reel frames, repeated to min', () => {
   const { bandItems } = require('../js/lib.js');
   const vids = [
-    { title: 'A', card: 'a-card.webp', poster: 'a.webp', full: 'https://youtu.be/aaaaaa' },
+    { title: 'A', category: 'Film', card: 'a-card.webp', poster: 'a.webp', full: 'https://youtu.be/aaaaaa' },
     { title: 'B', poster: 'b.webp', full: '' },
     { title: 'C', poster: '', full: 'https://youtu.be/cccccc' }
   ];
   const items = bandItems(vids, ['r1.webp'], 'https://youtu.be/reel00', 6);
   assert.deepEqual(items.slice(0, 3), [
-    { src: 'a-card.webp', full: 'https://youtu.be/aaaaaa', title: 'A' },
-    { src: 'b.webp', full: '', title: 'B' },
-    { src: 'r1.webp', full: 'https://youtu.be/reel00', title: '쇼릴' }
+    { src: 'a-card.webp', full: 'https://youtu.be/aaaaaa', title: 'A', designed: true, label: 'Film', scene: 0 },
+    { src: 'b.webp', full: '', title: 'B', designed: false, label: '', scene: 0 },
+    { src: 'r1.webp', full: 'https://youtu.be/reel00', title: '쇼릴', designed: false, label: 'Showreel', scene: 1 }
   ]);
   assert.equal(items.length, 6);
   assert.deepEqual(items[3], items[0]);

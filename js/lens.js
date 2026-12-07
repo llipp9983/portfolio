@@ -1,14 +1,82 @@
 /* 마우스 효과 (PC 전용). React Bits 의 SpotlightCard, TiltedCard, GlareHover, Magnet,
-   VariableProximity 를 가볍게 다시 쓴 것.
+   VariableProximity, DotGrid 를 가볍게 다시 쓴 것.
    - 렌즈: 어두운 구역([data-lens])에서 마우스 주변만 밝아진다
    - 기울기: [data-tilt] 카드가 마우스 쪽으로 기울고 반사광이 따라간다
    - 끌림: [data-magnet] 버튼이 마우스 쪽으로 끌려온다
    - 굵기: 첫 화면 제목에서 마우스에 가까운 글자가 굵어진다
    모든 계산은 마우스가 움직인 프레임에 한 번만 한다. */
 (function (RD) {
+  /* DotGrid (React Bits): 배경 점 격자. 마우스 가까운 점은 파랗게 커지며 밀려나고, 누르면 물결이 퍼진다.
+     마우스가 구역 안에 있거나 점이 제자리로 돌아오는 동안만 그린다. 휴대폰은 CSS 점 무늬만 보인다. */
+  function dotGrid(host) {
+    var M = RD.motion, sec = host.parentNode;
+    var cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+    host.appendChild(cv);
+    host.classList.add('is-live');
+    var dark = sec.classList.contains('is-dark');
+    var base = dark ? [52, 51, 110] : [200, 202, 222], hot = dark ? [142, 193, 255] : [31, 123, 216];
+    var GAP = 30, R = 140, dots = [], W = 0, H = 0, dpr = 1, mx = -1e4, my = -1e4, inside = false, running = false, waves = [];
+    function build() {
+      var r = host.getBoundingClientRect();
+      W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = W * dpr; cv.height = H * dpr;
+      dots = [];
+      var ox = (W % GAP) / 2 + GAP / 2, oy = (H % GAP) / 2 + GAP / 2;
+      for (var y = oy; y < H; y += GAP) for (var x = ox; x < W; x += GAP) dots.push({ x: x, y: y, dx: 0, dy: 0, h: 0 });
+      draw();
+    }
+    function draw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i], h = d.h;
+        ctx.fillStyle = h > 0.01 ? 'rgb(' + Math.round(base[0] + (hot[0] - base[0]) * h) + ',' + Math.round(base[1] + (hot[1] - base[1]) * h) + ',' + Math.round(base[2] + (hot[2] - base[2]) * h) + ')' : 'rgb(' + base.join(',') + ')';
+        ctx.beginPath();
+        ctx.arc(d.x + d.dx, d.y + d.dy, 1.4 + h * 2.2, 0, 6.2832);
+        ctx.fill();
+      }
+    }
+    function step(dt, now) {
+      var moving = false;
+      for (var w = waves.length - 1; w >= 0; w--) { waves[w].r += 700 * dt; if (waves[w].r > Math.max(W, H)) waves.splice(w, 1); }
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i], tx = 0, ty = 0, th = 0;
+        var vx = d.x - mx, vy = d.y - my, dist = Math.sqrt(vx * vx + vy * vy);
+        if (inside && dist < R) { var f = 1 - dist / R; th = f; tx = vx / (dist || 1) * f * 16; ty = vy / (dist || 1) * f * 16; }
+        for (var k = 0; k < waves.length; k++) {
+          var wv = waves[k], wx = d.x - wv.x, wy = d.y - wv.y, wd = Math.sqrt(wx * wx + wy * wy), band = 1 - Math.abs(wd - wv.r) / 60;
+          if (band > 0) { var fade = 1 - wv.r / Math.max(W, H); tx += wx / (wd || 1) * band * 14 * fade; ty += wy / (wd || 1) * band * 14 * fade; th = Math.max(th, band * fade); }
+        }
+        var k2 = Math.min(1, dt * 9);
+        d.dx += (tx - d.dx) * k2; d.dy += (ty - d.dy) * k2; d.h += (th - d.h) * k2;
+        if (Math.abs(d.dx) > 0.05 || Math.abs(d.dy) > 0.05 || d.h > 0.01) moving = true;
+      }
+      draw();
+      if (!inside && !waves.length && !moving) { running = false; return false; }
+    }
+    function go() { if (!running) { running = true; M.add(step); } }
+    sec.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = host.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top; inside = true; go();
+    }, { passive: true });
+    sec.addEventListener('pointerleave', function () { inside = false; go(); });
+    sec.addEventListener('pointerdown', function (e) {
+      var r = host.getBoundingClientRect();
+      waves.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 0 });
+      if (waves.length > 4) waves.shift();
+      go();
+    }, { passive: true });
+    var rt = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); }, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(build, 150); }).observe(host);
+    build();
+  }
+
   RD.initLens = function () {
     var M = RD.motion;
     if (!M.fine || M.reduce) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.dots'), dotGrid);
     var mx = -1e4, my = -1e4, dirty = false;
 
     /* 렌즈 */

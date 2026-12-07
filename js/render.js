@@ -404,7 +404,7 @@
       var track = document.getElementById('feed-track');
       [0, 1].forEach(function (copy) {
         imgs.forEach(function (it) {
-          var a = el('a', 'feed__item');
+          var a = el('a', 'feed__item'); a.setAttribute('data-tilt', '');
           a.href = filled(it.link) ? it.link : ch.url; a.target = '_blank'; a.rel = 'noopener';
           a.setAttribute('aria-label', (it.alt || '인스타그램 게시물') + ', 인스타그램에서 보기');
           if (copy) { a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; }
