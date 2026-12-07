@@ -216,7 +216,7 @@ html.fx .hero__title .ch { animation: blurIn .9s var(--ease) both; animation-del
 .band__card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .band__dim { position: absolute; inset: 0; background: var(--night); opacity: 0; pointer-events: none; z-index: 2; will-change: opacity; }
 /* 글자가 그려지지 않은 카드(쇼릴 장면)에 덧입히는 모양: 브랜드 홍보영상 카드 이미지와 같은 구성 */
-.band__ov { position: absolute; inset: 0; z-index: 1; font-size: calc(var(--cw, 240px) / 20); color: #fff; pointer-events: none; background: linear-gradient(180deg, rgba(14, 13, 42, .4) 0%, transparent 24%, transparent 42%, rgba(14, 13, 42, .9) 68%, rgba(14, 13, 42, .98) 100%); }
+.band__ov { position: absolute; inset: 0; z-index: 1; font-size: calc(var(--cw, 240px) / 20); color: #fff; pointer-events: none; background: linear-gradient(180deg, rgba(14, 13, 42, .4) 0%, transparent 22%, transparent 56%, rgba(14, 13, 42, .78) 78%, rgba(14, 13, 42, .96) 100%); }
 .band__corners { position: absolute; inset: 5.5%; opacity: .9; --c: rgba(255, 255, 255, .9); --l: 1.5em; background:
   linear-gradient(var(--c), var(--c)) top left / var(--l) 2px no-repeat, linear-gradient(var(--c), var(--c)) top left / 2px var(--l) no-repeat,
   linear-gradient(var(--c), var(--c)) top right / var(--l) 2px no-repeat, linear-gradient(var(--c), var(--c)) top right / 2px var(--l) no-repeat,

@@ -81,7 +81,13 @@
       // designed: 글자와 테두리가 이미 그려진 세로 카드 이미지. 아니면 화면에서 같은 모양을 덧입힌다
       if (isFilled(src)) base.push({ src: src, full: v.full || '', title: v.title, designed: isFilled(v.card), label: v.category || '', scene: 0 });
     });
-    list(frames).forEach(function (f, i) { base.push({ src: f, full: reelUrl || '', title: '쇼릴', designed: false, label: 'Showreel', scene: i + 1 }); });
+    // 쇼릴 장면: 그림 경로만 주거나 { src, title } 로 장면 이름을 함께 준다
+    list(frames).forEach(function (f, i) {
+      var src = typeof f === 'string' ? f : f && f.src;
+      if (!isFilled(src)) return;
+      var title = typeof f === 'object' && isFilled(f.title) ? f.title : '쇼릴';
+      base.push({ src: src, full: reelUrl || '', title: title, designed: false, label: 'Showreel', scene: i + 1 });
+    });
     if (!base.length) return [];
     var out = [], copies = Math.max(1, Math.ceil((min || 0) / base.length));
     for (var k = 0; k < copies; k++) base.forEach(function (b) { out.push({ src: b.src, full: b.full, title: b.title, designed: b.designed, label: b.label, scene: b.scene }); });

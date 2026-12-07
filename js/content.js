@@ -139,7 +139,12 @@ window.CONTENT = {
   // 첫 화면 모니터와 V2 트랙 — 직접 만든 영상의 장면(16:9). 모니터의 '쇼릴 재생'은 hero.reel.full 영상을 연다
   reelBanner: {
     title: '영상 작업 장면 모음',
-    frames: ['assets/reel/reel-1.webp', 'assets/reel/reel-2.webp', 'assets/reel/reel-3.webp', 'assets/reel/reel-4.webp', 'assets/reel/reel-5.webp', 'assets/reel/reel-6.webp']
+    // 첫 화면 카드 띠에 넣는 쇼릴 장면: 세로 카드 모양으로 사람이 보이게 잘라 둔 그림과 장면 이름 (영상 속 자막은 빼고 잘랐다)
+    frames: [
+      { src: 'assets/reel/card-1.webp', title: '위생모자' },
+      { src: 'assets/reel/card-2.webp', title: '위생 작업복' },
+      { src: 'assets/reel/card-3.webp', title: '조리복' }
+    ]
   },
 
   // 성과 사례 — 작업 36(이커머스 채널 개선 성과 프로젝트)의 실제 수치만 사용

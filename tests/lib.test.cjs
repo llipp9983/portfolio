@@ -100,6 +100,9 @@ test('bandItems: videos with images first, then reel frames, repeated to min', (
   assert.equal(items.length, 6);
   assert.deepEqual(items[3], items[0]);
   assert.deepEqual(bandItems([], [], '', 12), []);
+  // 장면 이름을 함께 준 쇼릴 장면
+  assert.deepEqual(bandItems([], [{ src: 'c1.webp', title: '조리복' }, { src: '' }], 'https://youtu.be/reel00', 1),
+    [{ src: 'c1.webp', full: 'https://youtu.be/reel00', title: '조리복', designed: false, label: 'Showreel', scene: 1 }]);
   assert.equal(bandItems(vids, [], '', 1).length, 2);
 });
 
