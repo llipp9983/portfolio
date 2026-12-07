@@ -3,32 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>김순규 — AI 영상 디자인 마케터</title>
+  <title>김순규, AI 영상 디자인 마케터</title>
   <meta name="description" content="AI를 활용하는 영상 디자인 마케터 김순규의 포트폴리오. 영상, 모션그래픽, 웹, 편집디자인.">
-  <meta name="theme-color" content="#F7F7F5">
-  <meta property="og:title" content="김순규 — AI 영상 디자인 마케터">
+  <meta name="theme-color" content="#ECEDEF">
+  <meta property="og:title" content="김순규, AI 영상 디자인 마케터">
   <meta property="og:description" content="AI로 기획하고, 영상으로 팔리게 만듭니다.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M8 21c3-9 7-12 9-9s-5 9 1 8 6-8 6-8' fill='none' stroke='%23E1261C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121315'/%3E%3Crect x='15' y='5' width='2.5' height='22' rx='1' fill='%23E1261C'/%3E%3Cpath d='M11 5h10l-5 5z' fill='%23E1261C'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=202612030143">
+  <link rel="stylesheet" href="css/main.css?v=202612070324">
 </head>
 <body>
   <a class="skip" href="#work">작업으로 바로 가기</a>
-
-  <!-- 손그림 SVG 모음 (재사용) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="pen-arrow-down" viewBox="0 0 120 160"><path d="M18 8c30 6 62 22 72 52 9 27-4 52-18 70m0 0c-1-11 1-19 4-27m-4 27c9-4 17-6 26-6"/></symbol>
-      <symbol id="pen-arrow-left" viewBox="0 0 160 110"><path d="M150 12C120 6 82 14 58 40 42 57 34 76 30 96m0 0c-5-9-11-16-19-21m19 21c5-9 12-15 20-19"/></symbol>
-      <symbol id="pen-circle" viewBox="0 0 300 120"><path d="M162 14C92 8 22 26 12 60c-9 32 64 50 146 48 78-2 134-22 132-52C288 26 220 8 140 12 104 14 72 22 50 30"/></symbol>
-      <symbol id="pen-underline" viewBox="0 0 300 24"><path d="M4 16c40-8 92-12 150-10 50 2 96 5 142 2M40 20c60-4 130-6 210-2"/></symbol>
-    </defs>
-  </svg>
 
   <header class="nav" id="nav">
     <a class="nav__brand" href="#top" aria-label="맨 위로">
@@ -72,7 +59,7 @@
   </div>
 
   <main>
-    <!-- 히어로 -->
+    <!-- 첫 화면: 편집 프로그램의 모니터와 타임라인 -->
     <section class="hero" id="top">
       <div class="hero__copy">
         <p class="hero__role"><span data-bind="profile.title"></span> <span data-bind="profile.name"></span></p>
@@ -81,21 +68,28 @@
         <div class="hero__cta">
           <a class="btn btn--ink" href="#work">영상 작업 보기</a>
           <a class="btn btn--line" data-resume href="assets/resume.pdf" download>이력서 PDF 받기</a>
-          <button class="btn btn--line" type="button" id="reel-btn" hidden>쇼릴 재생</button>
         </div>
       </div>
 
-      <p class="note note--left" aria-hidden="true">
-        <span class="note__text" data-bind="hero.noteLeft"></span>
-        <svg class="pen pen--left"><use href="#pen-arrow-left"/></svg>
-      </p>
-      <p class="note note--right" aria-hidden="true">
-        <span class="note__text" data-bind="hero.noteRight"></span>
-        <svg class="pen pen--down"><use href="#pen-arrow-down"/></svg>
-      </p>
+      <figure class="monitor" id="monitor">
+        <div class="monitor__screen" id="monitor-screen">
+          <button class="monitor__play" id="reel-btn" type="button" hidden>
+            <svg viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z" fill="currentColor"/></svg>
+            쇼릴 재생
+          </button>
+        </div>
+        <figcaption class="monitor__bar">
+          <span id="monitor-title"></span>
+          <b class="monitor__stage" id="monitor-stage" aria-live="polite"></b>
+        </figcaption>
+      </figure>
 
-      <div class="arc" id="arc" aria-label="영상 작업 미리보기. 끌어서 넘길 수 있습니다." role="region"></div>
-      <p class="arc__hint" aria-hidden="true">끌어서 넘겨보세요</p>
+      <div class="tl" id="timeline-hero">
+        <div class="tl__track tl__track--marks" id="tl-marks"></div>
+        <div class="tl__track tl__track--v1" id="tl-stages" data-label="V1"></div>
+        <div class="tl__track tl__track--v2" id="tl-frames" data-label="V2"></div>
+        <div class="tl__head" id="tl-head" role="slider" tabindex="0" aria-label="타임라인 재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      </div>
     </section>
 
     <!-- 강점 -->
@@ -104,26 +98,19 @@
       <ol class="strengths__list" id="strengths-list"></ol>
     </section>
 
-    <!-- 흐르는 글자 띠 -->
-    <div class="ticker" id="ticker" aria-hidden="true"><div class="ticker__track" id="ticker-track"></div></div>
-
     <!-- 영상 작업 -->
     <section class="work is-dark" id="work" aria-labelledby="work-h">
-      <div class="work__head">
-        <h2 class="section-title" id="work-h">영상 작업</h2>
-        <p class="work__lede">클릭하면 소리와 함께 재생됩니다.</p>
+      <h2 class="section-title" id="work-h">영상 작업</h2>
+      <div class="work__body">
+        <div class="work__monitor" id="work-monitor" aria-hidden="true"></div>
+        <div class="work__list" id="work-grid"></div>
       </div>
-      <button class="reel" id="reel-banner" type="button" data-cursor="재생" hidden></button>
-      <div class="work__grid" id="work-grid"></div>
     </section>
 
     <!-- 성과 사례 -->
     <section class="case" id="case" aria-labelledby="case-h">
       <div class="case__head">
-        <div>
-          <p class="case__flag">성과 사례</p>
-          <h2 class="section-title" id="case-h" data-bind="caseStudy.title"></h2>
-        </div>
+        <h2 class="section-title" id="case-h" data-bind="caseStudy.title"></h2>
         <p class="case__lede" data-bind="caseStudy.lede"></p>
       </div>
       <dl class="case__metrics" id="case-metrics"></dl>
@@ -140,10 +127,7 @@
 
     <!-- AI 워크플로 -->
     <section class="flow" id="workflow" aria-labelledby="flow-h">
-      <div class="flow__head">
-        <h2 class="section-title" id="flow-h">AI를 어디에 쓰고,<br>어디서 직접 판단하는지</h2>
-        <p class="flow__lede">AI가 대신하는 일과 사람이 정하는 일을 나눠서 일합니다.</p>
-      </div>
+      <h2 class="section-title" id="flow-h">AI를 어디에 쓰고,<br>어디서 직접 판단하는지</h2>
       <ol class="flow__steps" id="flow-steps"></ol>
     </section>
 
@@ -151,21 +135,24 @@
     <section class="design" id="design" aria-labelledby="design-h">
       <div class="design__head">
         <h2 class="section-title" id="design-h">편집디자인과 웹디자인</h2>
-        <div class="design__aside">
-          <p class="design__lede">영상이 놓일 지면과 화면까지 같은 손으로 만듭니다.</p>
-          <a class="design__archive" id="design-archive" target="_blank" rel="noopener" hidden></a>
+        <p class="design__lede">영상이 들어갈 지면과 웹 화면도 직접 디자인합니다.</p>
+      </div>
+      <div class="design__bar">
+        <div class="tabs" id="design-tabs" role="group" aria-label="분야별로 보기">
+          <button class="tab" type="button" data-type="all" aria-pressed="true">전체</button>
+          <button class="tab" type="button" data-type="Web" aria-pressed="false">웹디자인</button>
+          <button class="tab" type="button" data-type="Editorial" aria-pressed="false">편집디자인</button>
         </div>
+        <a class="link" id="design-archive" hidden></a>
       </div>
-      <div class="design__viewport" id="design-viewport">
-        <ul class="design__track" id="design-track"></ul>
-      </div>
+      <ul class="design__grid" id="design-track"></ul>
     </section>
 
     <!-- 직접 운영하는 브랜드 계정 -->
     <section class="channel" id="channel" aria-labelledby="channel-h">
       <div class="channel__head">
         <h2 class="section-title" id="channel-h">직접 운영하는<br>브랜드 계정</h2>
-        <a class="channel__handle" data-bind-href="channel.url" target="_blank" rel="noopener" data-cursor="보기">
+        <a class="channel__handle" data-bind-href="channel.url" target="_blank" rel="noopener">
           <span data-bind="channel.name"></span>
           <span class="channel__at" data-bind="channel.handle"></span>
         </a>
@@ -174,11 +161,11 @@
         <p class="channel__summary" data-bind="channel.summary"></p>
         <div class="channel__side">
           <div>
-            <h3 class="about__label">연재 중인 시리즈</h3>
+            <h3 class="label">연재 중인 시리즈</h3>
             <ul class="series" id="channel-series"></ul>
           </div>
           <div>
-            <h3 class="about__label">이 계정으로 보여드리는 것</h3>
+            <h3 class="label">이 계정으로 보여드리는 것</h3>
             <ul class="tools" id="channel-skills"></ul>
           </div>
         </div>
@@ -195,11 +182,11 @@
       </div>
       <div class="about__cols">
         <div class="about__block" id="timeline-block">
-          <h3 class="about__label">경력</h3>
-          <ul class="timeline" id="timeline"></ul>
+          <h3 class="label">경력</h3>
+          <ul class="career" id="timeline"></ul>
         </div>
         <div class="about__block">
-          <h3 class="about__label">다루는 도구</h3>
+          <h3 class="label">다루는 도구</h3>
           <div class="tool-levels" id="tools"></div>
           <dl class="facts" id="facts"></dl>
         </div>
@@ -225,21 +212,16 @@
     <button class="lightbox__close" id="lightbox-close" type="button" aria-label="닫기">닫기</button>
   </div>
 
-  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
-  <script src="js/content.js?v=202612030143" defer></script>
-  <script src="js/lib.js?v=202612030143" defer></script>
-  <script src="js/render.js?v=202612030143" defer></script>
-  <script src="js/arc.js?v=202612030143" defer></script>
-  <script src="js/sound.js?v=202612030143" defer></script>
-  <script src="js/cursor.js?v=202612030143" defer></script>
-  <script src="js/lightbox.js?v=202612030143" defer></script>
-  <script src="js/motion.js?v=202612030143" defer></script>
-  <script src="js/fx.js?v=202612030143" defer></script>
-  <script src="js/main.js?v=202612030143" defer></script>
+  <script src="js/content.js?v=202612070324" defer></script>
+  <script src="js/lib.js?v=202612070324" defer></script>
+  <script src="js/render.js?v=202612070324" defer></script>
+  <script src="js/sound.js?v=202612070324" defer></script>
+  <script src="js/lightbox.js?v=202612070324" defer></script>
+  <script src="js/hero.js?v=202612070324" defer></script>
+  <script src="js/ui.js?v=202612070324" defer></script>
+  <script src="js/fx.js?v=202612070324" defer></script>
+  <script src="js/main.js?v=202612070324" defer></script>
 </body>
 </html>

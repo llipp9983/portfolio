@@ -25,7 +25,7 @@
       boxes.forEach(function (box) {
         var v = box.querySelector('video.preview');
         if (!v) return;
-        var hit = box.closest('.project__open') || box;
+        var hit = box.closest('.clip') || box;
         hit.addEventListener('mouseenter', function () { RD.playPreview(v); });
         hit.addEventListener('mouseleave', function () { v.pause(); box.classList.remove('is-previewing'); });
       });
@@ -50,7 +50,6 @@
       menu.hidden = !open;
       document.body.classList.toggle('is-locked', open);
       document.getElementById('nav').classList.toggle('is-menu', open);
-      if (RD.lenis) { if (open) RD.lenis.stop(); else RD.lenis.start(); }
     }
     btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
@@ -129,13 +128,9 @@
     checkResume();
     RD.initLightbox();
     RD.sound.init(document.getElementById('sound-toggle'));
-    RD.initCursor();
-    RD.initArc(C, RD.openLightbox);
+    RD.initHero(C);
+    RD.initUI(C, RD.openLightbox);
 
-    document.getElementById('work-grid').addEventListener('click', function (e) {
-      var b = e.target.closest('.project__open');
-      if (b) RD.openLightbox(b.dataset.full, b.dataset.title, b);
-    });
     var reel = document.getElementById('reel-btn');
     reel.addEventListener('click', function () { RD.openLightbox(reel.dataset.full, '쇼릴', reel); });
 
@@ -143,8 +138,7 @@
     initMenu();
     initNavState();
     initCopy();
-    RD.initMotion();
-    if (RD.initFx) RD.initFx(C, RD.openLightbox);
+    RD.initFx();
   }
 
   if (!C) {

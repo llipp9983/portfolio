@@ -25,7 +25,7 @@ window.CONTENT = {
     // \n 은 줄바꿈입니다
     headline: 'AI로 기획하고,\n영상으로 팔리게 만듭니다',
     sub: '기획, 촬영, 편집, 모션그래픽, 웹까지 한 사람이 끝까지 책임집니다. AI는 시간을 줄이는 데 쓰고, 판단은 직접 합니다.',
-    // 손글씨 메모 (빨간 펜)
+    // 첫 화면 타임라인의 마커 코멘트 두 개
     noteLeft: 'AI는 도구,\n판단은 사람',
     noteRight: '전부 직접\n기획·촬영·편집',
     // 쇼릴(대표 영상) — 있으면 '쇼릴 보기' 버튼이 생깁니다
@@ -134,10 +134,10 @@ window.CONTENT = {
     }
   ],
 
-  // 흐르는 글자 띠 — 스크롤을 빠르게 하면 더 빨리 흐른다
+  // 첫 화면 타임라인의 V1 트랙 — 작업 단계 이름. 재생 막대가 지나가면 모니터 아래에 표시된다
   ticker: ['기획', '촬영', '편집', '모션그래픽', '상세페이지', '웹디자인', '브랜드 계정 운영'],
 
-  // 쇼릴 배너 — 직접 만든 영상의 장면을 이어서 보여주고, 누르면 hero.reel.full 영상을 재생
+  // 첫 화면 모니터와 V2 트랙 — 직접 만든 영상의 장면(16:9). 모니터의 '쇼릴 재생'은 hero.reel.full 영상을 연다
   reelBanner: {
     title: '영상 작업 장면 모음',
     frames: ['assets/reel/reel-1.webp', 'assets/reel/reel-2.webp', 'assets/reel/reel-3.webp', 'assets/reel/reel-4.webp', 'assets/reel/reel-5.webp', 'assets/reel/reel-6.webp']
@@ -161,8 +161,8 @@ window.CONTENT = {
     ],
     insight: '주문당 매출은 +0.24%로 거의 그대로였습니다. 매출이 오른 건 가격 인상이 아니라 방문 증가와 구매 전환 개선 덕분이었습니다.',
     images: [
-      { src: 'assets/works/w36-4.webp', alt: '카페24 자사몰 전환 효율 개선 — 개선 전후 지표 비교 차트' },
-      { src: 'assets/works/w36-5.webp', alt: '쿠팡 판매 채널 성장 — 판매 지표 증가율 차트' }
+      { src: 'assets/works/w36-4.webp', alt: '카페24 자사몰 전환 효율 개선, 개선 전후 지표 비교 차트' },
+      { src: 'assets/works/w36-5.webp', alt: '쿠팡 판매 채널 성장, 판매 지표 증가율 차트' }
     ],
     link: { label: '프로젝트 자세히 보기', url: 'works.html#w36' },
     note: '카페24는 개선 전후 각 4개월, 쿠팡은 최근 180일 기준입니다.'
