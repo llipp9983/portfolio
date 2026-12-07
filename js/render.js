@@ -82,13 +82,16 @@
 
   function renderHero(c) {
     var h = document.getElementById('hero-title');
-    h.innerHTML = '';
-    h.setAttribute('aria-label', c.hero.headline.replace(/\n/g, ' '));
+    var label = c.hero.headline.replace(/\n/g, ' ');
+    // 배포할 때(npm run stamp) HTML 에 미리 넣어 둔 제목이 같으면 그대로 쓴다 (등장 효과가 다시 시작되지 않게)
+    var ready = h.getAttribute('aria-label') === label && h.querySelector('.ch');
     var n = 0;
-    c.hero.headline.split('\n').forEach(function (line) {
+    if (!ready) h.innerHTML = '';
+    h.setAttribute('aria-label', label);
+    if (!ready) c.hero.headline.split('\n').forEach(function (line) {
       var row = el('span', 'line');
       row.setAttribute('aria-hidden', 'true');
-      // \ub2e8\uc5b4 \ub2e8\uc704\ub85c \ubb36\uc5b4\uc11c \ud734\ub300\ud3f0\uc5d0\uc11c\ub3c4 \ub2e8\uc5b4 \uc911\uac04\uc5d0\uc11c \uc904\uc774 \ubc14\ub00c\uc9c0 \uc54a\uac8c
+      // 단어 단위로 묶어서 휴대폰에서도 단어 중간에서 줄이 바뀌지 않게
       line.split(' ').forEach(function (word, wi) {
         if (wi) row.appendChild(document.createTextNode(' '));
         var w = el('span', 'fw');

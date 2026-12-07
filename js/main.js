@@ -168,13 +168,13 @@
 
   function start() {
     applySamples();
+    RD.initArc(C, function (u, t, b) { RD.openLightbox(u, t, b); }); // 첫 화면 카드 띠를 가장 먼저
     RD.renderAll(C);
     checkResume();
     RD.initLightbox();
     RD.sound.init(document.getElementById('sound-toggle'));
     initDesignTabs();
     initAnchors();
-    RD.initArc(C, RD.openLightbox);
     // 영상 작업 카드: 누르면 재생
     document.getElementById('work-grid').addEventListener('click', function (e) {
       var b = e.target.closest('.clip__thumb, .clip__play');
@@ -190,17 +190,24 @@
     initCopy();
     RD.initEffects();
     RD.initLens();
-    // 첫 화면 등장은 한 번만 (CSS 가 .is-ready 를 보고 움직인다)
-    requestAnimationFrame(function () { document.documentElement.classList.add('is-ready'); });
   }
 
   if (!C) {
     showError('content.js 를 읽지 못했습니다. 마지막으로 고친 부분의 따옴표나 쉼표(,)가 빠지지 않았는지 확인하세요.');
     return;
   }
-  try { start(); }
-  catch (err) {
-    showError('content.js 내용에 문제가 있습니다: ' + err.message);
-    if (window.console) console.error(err);
+  var started = false;
+  function safeStart() {
+    if (started) return;
+    started = true;
+    try { start(); }
+    catch (err) {
+      showError('content.js 내용에 문제가 있습니다: ' + err.message);
+      if (window.console) console.error(err);
+    }
   }
+  // HTML 에 미리 들어 있는 첫 화면 글자를 먼저 그리고, 그다음 프레임에 나머지를 만든다 (첫 화면이 빨리 보이게)
+  // (백그라운드 탭에서는 프레임이 멈추므로 시간으로도 한 번 더 부른다)
+  requestAnimationFrame(function () { setTimeout(safeStart, 0); });
+  setTimeout(safeStart, 400);
 })(window.RD = window.RD || {});

@@ -90,6 +90,9 @@ js/lens.js         마우스 효과 (스포트라이트, 기울기, 끌림)
 js/render.js       내용을 화면에 그림
 js/lightbox.js     영상 재생 창
 js/sound.js        효과음
+assets/fonts/      사이트에 쓰인 글자만 담은 Pretendard 글꼴
+scripts/stamp.cjs  배포 전 실행: 버전 번호, 첫 화면 글자 미리 넣기, 글꼴에 없는 글자 알림
+scripts/subset-font.py  글꼴 다시 만들기 (stamp 가 '글꼴에 없는 글자' 를 알려 줄 때)
 assets/            영상·이미지·이력서
 tests/             기본 로직 테스트 (npm test)
 ```

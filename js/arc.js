@@ -25,7 +25,7 @@
 
     var PITCH = 196, SPEED = 42;
     var L = items.length * PITCH;
-    // 처음 화면에서 가운데 가까운 카드만 바로 불러오고, 나머지는 띠가 돌아 보이게 될 때 불러온다
+    // 가운데 카드 (HTML 에서 미리 불러오는 이미지와 같다. scripts/stamp.cjs)
     function startT(i) { return ((i * PITCH) % L + L) % L - L / 2; }
     var center = 0;
     items.forEach(function (it, i) { if (Math.abs(startT(i)) < Math.abs(startT(center))) center = i; });
@@ -40,8 +40,8 @@
       var im = document.createElement('img');
       im.alt = ''; im.decoding = 'async'; im.draggable = false;
       im.width = 360; im.height = 600;
-      if (Math.abs(startT(i)) < 760) { im.src = it.src; if (i === center) im.fetchPriority = 'high'; }
-      else card._src = it.src;
+      if (i === center) im.fetchPriority = 'high';
+      card._src = it.src; // 화면에 보이게 될 때 layout() 에서 불러온다 (처음 화면에 보이는 카드는 곧바로)
       card.appendChild(im);
       card._shown = true;
       box.appendChild(card);
