@@ -60,7 +60,40 @@
     return Math.max(1, Math.ceil(12 / n));
   }
 
-  var api = { list: list, arcCopies: arcCopies, isFilled: isFilled, sourceType: sourceType, toEmbed: toEmbed, pad2: pad2, arcCard: arcCard };
+  /* 숫자 세기: '+12.59%' 같은 글자를 앞·숫자·뒤로 나눈다 (숫자가 없으면 null) */
+  function parseCount(text) {
+    var m = String(text == null ? '' : text).match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
+    if (!m) return null;
+    return { pre: m[1], num: parseFloat(m[2].replace(/,/g, '')), dec: (m[2].split('.')[1] || '').length, comma: m[2].indexOf(',') >= 0, post: m[3] };
+  }
+  /* t(0~1) 만큼 센 값을 원래 모양으로 */
+  function formatCount(p, t) {
+    var s = (p.num * Math.max(0, Math.min(1, t))).toFixed(p.dec);
+    if (p.comma) { var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); s = parts.join('.'); }
+    return p.pre + s + p.post;
+  }
+
+  /* 첫 화면 3D 카드 띠: 이미지가 있는 영상 먼저, 모자라면 쇼릴 장면으로 채우고 min 장 이상 되게 반복 */
+  function bandItems(videos, frames, reelUrl, min) {
+    var base = [];
+    list(videos).forEach(function (v) {
+      var src = isFilled(v.card) ? v.card : v.poster;
+      if (isFilled(src)) base.push({ src: src, full: v.full || '', title: v.title });
+    });
+    list(frames).forEach(function (f) { base.push({ src: f, full: reelUrl || '', title: '쇼릴' }); });
+    if (!base.length) return [];
+    var out = [], copies = Math.max(1, Math.ceil((min || 0) / base.length));
+    for (var k = 0; k < copies; k++) base.forEach(function (b) { out.push({ src: b.src, full: b.full, title: b.title }); });
+    return out;
+  }
+
+  /* 문단 드러남: n 개 단어 중 i 번째가 스크롤 진행 p 에서 얼마나 진해졌는지 (0~1) */
+  function wordLevel(i, n, p) {
+    var w = 0.2, start = (n > 1 ? i / (n - 1) : 0) * (1 - w);
+    return Math.max(0, Math.min(1, Math.round((p - start) / w * 1000) / 1000));
+  }
+
+  var api = { parseCount: parseCount, formatCount: formatCount, bandItems: bandItems, wordLevel: wordLevel, list: list, arcCopies: arcCopies, isFilled: isFilled, sourceType: sourceType, toEmbed: toEmbed, pad2: pad2, arcCard: arcCard };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.RD = Object.assign(root.RD || {}, api);
 })(this);

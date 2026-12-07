@@ -59,6 +59,7 @@
     shown.forEach(function (w) {
       var li = el('li');
       var b = el('button', 'card');
+      b.setAttribute('data-tilt', '');
       b.type = 'button'; b.dataset.n = w.n;
       b.setAttribute('aria-label', w.title + ' 자세히 보기');
       var fig = el('div', 'card__img');
@@ -181,4 +182,5 @@
   }
   window.addEventListener('hashchange', fromHash);
   fromHash();
+  if (RD.initLens) RD.initLens();
 })(window.RD = window.RD || {});

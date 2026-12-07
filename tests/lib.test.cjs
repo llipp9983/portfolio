@@ -69,3 +69,46 @@ test('arcCopies: empty video list never loops forever', () => {
   assert.equal(arcCopies(1), 12);
   assert.equal(arcCopies(20), 1);
 });
+
+test('parseCount / formatCount: count-up keeps the original format', () => {
+  const { parseCount, formatCount } = require('../js/lib.js');
+  const p = parseCount('+12.59%');
+  assert.deepEqual(p, { pre: '+', num: 12.59, dec: 2, comma: false, post: '%' });
+  assert.equal(formatCount(p, 1), '+12.59%');
+  assert.equal(formatCount(p, 0), '+0.00%');
+  const q = parseCount('3,825개');
+  assert.equal(q.comma, true);
+  assert.equal(formatCount(q, 1), '3,825개');
+  assert.equal(formatCount(parseCount('55개'), 0.5), '28개');
+  assert.equal(parseCount('없음'), null);
+  assert.equal(parseCount(''), null);
+});
+
+test('bandItems: videos with images first, then reel frames, repeated to min', () => {
+  const { bandItems } = require('../js/lib.js');
+  const vids = [
+    { title: 'A', card: 'a-card.webp', poster: 'a.webp', full: 'https://youtu.be/aaaaaa' },
+    { title: 'B', poster: 'b.webp', full: '' },
+    { title: 'C', poster: '', full: 'https://youtu.be/cccccc' }
+  ];
+  const items = bandItems(vids, ['r1.webp'], 'https://youtu.be/reel00', 6);
+  assert.deepEqual(items.slice(0, 3), [
+    { src: 'a-card.webp', full: 'https://youtu.be/aaaaaa', title: 'A' },
+    { src: 'b.webp', full: '', title: 'B' },
+    { src: 'r1.webp', full: 'https://youtu.be/reel00', title: '쇼릴' }
+  ]);
+  assert.equal(items.length, 6);
+  assert.deepEqual(items[3], items[0]);
+  assert.deepEqual(bandItems([], [], '', 12), []);
+  assert.equal(bandItems(vids, [], '', 1).length, 2);
+});
+
+test('wordLevel: words light up in order as scroll progress grows', () => {
+  const { wordLevel } = require('../js/lib.js');
+  assert.equal(wordLevel(0, 10, 0), 0);
+  assert.equal(wordLevel(9, 10, 1), 1);
+  assert.equal(wordLevel(0, 10, 1), 1);
+  assert.ok(wordLevel(0, 10, 0.3) > wordLevel(5, 10, 0.3));
+  const v = wordLevel(3, 10, 0.4);
+  assert.ok(v >= 0 && v <= 1);
+});

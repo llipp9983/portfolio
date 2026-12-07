@@ -82,7 +82,7 @@
       var b = e.target.closest('[data-copy]');
       if (!b) return;
       var text = b.dataset.copy;
-      var done = function () { RD.toast('이메일 주소를 복사했습니다.'); };
+      var done = function () { RD.toast(b.dataset.copyMsg || '복사했습니다.'); };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () { RD.toast(text); });
       else {
         var ta = document.createElement('textarea');
@@ -91,6 +91,50 @@
         try { document.execCommand('copy'); done(); } catch (err) { RD.toast(text); }
         ta.remove();
       }
+    });
+  }
+
+  /* 편집·웹디자인 분야 탭 */
+  function initDesignTabs() {
+    var box = document.getElementById('design-tabs');
+    var grid = document.getElementById('design-track');
+    if (!box || !grid) return;
+    var pieces = Array.prototype.slice.call(grid.children);
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('.tab'));
+    tabs.forEach(function (t) {
+      var n = t.dataset.type === 'all' ? pieces.length : pieces.filter(function (p) { return p.dataset.type === t.dataset.type; }).length;
+      if (!n) { t.hidden = true; return; }
+      var c = document.createElement('span'); c.className = 'tab__n'; c.textContent = n;
+      t.appendChild(c);
+    });
+    if (tabs.filter(function (t) { return !t.hidden; }).length < 3) box.hidden = true;
+    box.addEventListener('click', function (e) {
+      var t = e.target.closest('.tab');
+      if (!t || t.getAttribute('aria-pressed') === 'true') return;
+      tabs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === t)); });
+      var type = t.dataset.type;
+      function apply() {
+        pieces.forEach(function (p) { p.hidden = !(type === 'all' || p.dataset.type === type); });
+        grid.classList.remove('is-switching');
+      }
+      if (RD.motion.reduce) { apply(); return; }
+      grid.classList.add('is-switching');
+      setTimeout(apply, 180);
+    });
+  }
+
+  /* 페이지 안 링크: 부드럽게 이동하고 그 구역으로 포커스를 옮긴다 */
+  function initAnchors() {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href');
+      var target = id === '#' ? null : document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: RD.motion.reduce ? 'auto' : 'smooth' });
+      if (id !== '#top') { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+      history.replaceState(null, '', id);
     });
   }
 
@@ -128,8 +172,14 @@
     checkResume();
     RD.initLightbox();
     RD.sound.init(document.getElementById('sound-toggle'));
-    RD.initHero(C);
-    RD.initUI(C, RD.openLightbox);
+    initDesignTabs();
+    initAnchors();
+    RD.initArc(C, RD.openLightbox);
+    // 영상 작업 카드: 누르면 재생
+    document.getElementById('work-grid').addEventListener('click', function (e) {
+      var b = e.target.closest('.clip__thumb, .clip__play');
+      if (b && !b.disabled && RD.isFilled(b.dataset.full)) RD.openLightbox(b.dataset.full, b.dataset.title, b);
+    });
 
     var reel = document.getElementById('reel-btn');
     reel.addEventListener('click', function () { RD.openLightbox(reel.dataset.full, '쇼릴', reel); });
@@ -138,7 +188,10 @@
     initMenu();
     initNavState();
     initCopy();
-    RD.initFx();
+    RD.initEffects();
+    RD.initLens();
+    // 첫 화면 등장은 한 번만 (CSS 가 .is-ready 를 보고 움직인다)
+    requestAnimationFrame(function () { document.documentElement.classList.add('is-ready'); });
   }
 
   if (!C) {

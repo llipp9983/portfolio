@@ -28,7 +28,6 @@
     }
     box.hidden = false;
     document.body.classList.add('is-locked');
-    if (RD.lenis) RD.lenis.stop();
     RD.sound.shutter();
     closeBtn.focus();
   }
@@ -38,7 +37,6 @@
     stage.innerHTML = ''; // 재생 중인 미디어 제거 = 정지
     box.hidden = true;
     document.body.classList.remove('is-locked');
-    if (RD.lenis) RD.lenis.start();
     if (returnFocus && returnFocus.focus) returnFocus.focus({ preventScroll: true });
   }
 

@@ -79,10 +79,17 @@
 
 ## 6. 파일 구조
 ```
-index.html         페이지 뼈대
-css/main.css       디자인 (메인·작업 전체 페이지 공용)
+index.html         페이지 뼈대 (works.html: 작업 전체 페이지)
+css/site.css       디자인 (두 페이지 공용)
 js/content.js      ← 내용 (여기만 고치면 됨)
-js/*.js            동작 (렌더링, 첫 화면 타임라인, 플레이어, 사운드, 효과)
+js/works-data.js   작업 전체 목록
+js/engine.js       공용 애니메이션 루프 (보일 때만 움직임)
+js/arc.js          첫 화면 3D 카드 띠
+js/effects.js      스크롤 등장 효과
+js/lens.js         마우스 효과 (스포트라이트, 기울기, 끌림)
+js/render.js       내용을 화면에 그림
+js/lightbox.js     영상 재생 창
+js/sound.js        효과음
 assets/            영상·이미지·이력서
 tests/             기본 로직 테스트 (npm test)
 ```

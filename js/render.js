@@ -83,13 +83,24 @@
   function renderHero(c) {
     var h = document.getElementById('hero-title');
     h.innerHTML = '';
+    h.setAttribute('aria-label', c.hero.headline.replace(/\n/g, ' '));
+    var n = 0;
     c.hero.headline.split('\n').forEach(function (line) {
-      var outer = el('span', 'line');
-      outer.appendChild(el('span', null, line));
-      h.appendChild(outer);
+      var row = el('span', 'line');
+      row.setAttribute('aria-hidden', 'true');
+      // \ub2e8\uc5b4 \ub2e8\uc704\ub85c \ubb36\uc5b4\uc11c \ud734\ub300\ud3f0\uc5d0\uc11c\ub3c4 \ub2e8\uc5b4 \uc911\uac04\uc5d0\uc11c \uc904\uc774 \ubc14\ub00c\uc9c0 \uc54a\uac8c
+      line.split(' ').forEach(function (word, wi) {
+        if (wi) row.appendChild(document.createTextNode(' '));
+        var w = el('span', 'fw');
+        Array.prototype.forEach.call(word, function (ch) {
+          var s = el('span', 'ch', ch);
+          s.style.setProperty('--i', n++);
+          w.appendChild(s);
+        });
+        row.appendChild(w);
+      });
+      h.appendChild(row);
     });
-    var mt = document.getElementById('monitor-title');
-    if (mt) mt.textContent = (c.reelBanner && c.reelBanner.title) || '';
     var reelBtn = document.getElementById('reel-btn');
     if (filled(c.hero && c.hero.reel && c.hero.reel.full)) {
       reelBtn.hidden = false;
@@ -100,18 +111,18 @@
   function renderStrengths(c) {
     var list = document.getElementById('strengths-list');
     RD.list(c.strengths).forEach(function (s, i) {
-      var li = el('li', 'strength' + (i === 0 ? ' is-lead' : ''));
-      var left = el('div');
-      left.appendChild(el('h3', 'strength__title', s.title));
-      var right = el('div');
-      right.appendChild(el('p', 'strength__desc', s.desc));
-      if (s.metric && filled(s.metric.value)) {
-        var m = el('p', 'strength__metric');
-        m.appendChild(el('b', null, s.metric.value));
-        m.appendChild(el('span', null, s.metric.label));
-        right.appendChild(m);
-      }
-      li.appendChild(left); li.appendChild(right);
+      var li = el('li', 'strength');
+      var has = s.metric && filled(s.metric.value);
+      var fig = el('p', 'strength__fig');
+      // 숫자가 없으면 제목의 마지막 단어를 크게 보여 준다
+      var big = el('b', null, has ? s.metric.value : String(s.title).split(' ').pop());
+      if (has) big.setAttribute('data-count', '');
+      fig.appendChild(big);
+      if (has && filled(s.metric.label)) fig.appendChild(el('span', null, s.metric.label));
+      var body = el('div', 'strength__body');
+      body.appendChild(el('h3', 'strength__title', s.title));
+      body.appendChild(el('p', 'strength__desc', s.desc));
+      li.appendChild(fig); li.appendChild(body);
       list.appendChild(li);
     });
   }
@@ -130,12 +141,24 @@
       var has = filled(v.full);
       var art = el('article', 'clip');
       art.dataset.index = i;
+      art.setAttribute('data-tilt', '');
       var thumb = el('button', 'clip__thumb');
       thumb.type = 'button';
       thumb.dataset.full = v.full || '';
       thumb.dataset.title = v.title;
       thumb.setAttribute('aria-label', v.title + (has ? ' 영상 재생' : ', 영상 준비 중'));
       thumb.appendChild(buildMedia({ poster: v.poster, preview: v.preview, title: v.category, alt: v.title, kind: 'video', index: i + 1 }));
+      // 마우스를 올리면 바뀌는 두 번째 장면 (세로 카드 이미지)
+      if (filled(v.card) && v.card !== v.poster) {
+        var alt = el('img', 'clip__alt');
+        alt.alt = ''; alt.loading = 'lazy'; alt.decoding = 'async'; alt.src = v.card;
+        thumb.querySelector('.media').appendChild(alt);
+        art.classList.add('has-alt');
+      }
+      var badge = el('span', 'clip__badge');
+      badge.setAttribute('aria-hidden', 'true');
+      badge.appendChild(playIcon());
+      thumb.appendChild(badge);
       art.appendChild(thumb);
 
       var body = el('div', 'clip__body');
@@ -145,6 +168,7 @@
       body.appendChild(head);
       body.appendChild(el('p', 'clip__intent', v.intent));
       var dl = el('dl', 'clip__facts');
+      dl.setAttribute('data-reveal', '');
       dl.appendChild(el('dt', null, '역할'));
       dl.appendChild(el('dd', null, RD.list(v.role).join(', ')));
       dl.appendChild(el('dt', null, '도구'));
@@ -175,6 +199,7 @@
     RD.list(c.design).forEach(function (d) {
       var web = d.type === 'Web';
       var li = el('li', 'piece');
+      li.setAttribute('data-tilt', '');
       li.dataset.type = web ? 'Web' : 'Editorial';
       var media = buildMedia({ poster: d.image, kind: 'print', alt: d.title });
       var wrap = media;
@@ -233,7 +258,11 @@
   /* 다루는 프로그램 — 숙련도 3단계를 칸 수로 보여주는 막대 그래프 */
   function meter(level, max) {
     var m = el('span', 'meter');
-    for (var k = 1; k <= max; k++) m.appendChild(el('i', k <= level ? 'is-on' : null));
+    for (var k = 1; k <= max; k++) {
+      var bar = el('i', k <= level ? 'is-on' : null);
+      bar.style.setProperty('--k', k);
+      m.appendChild(bar);
+    }
     m.setAttribute('aria-hidden', 'true');
     return m;
   }
@@ -256,6 +285,24 @@
       key.appendChild(row);
     });
 
+    /* LogoLoop: 다루는 프로그램 아이콘이 끊임없이 흐르는 띠 */
+    var seen = {}, logos = [];
+    tools.forEach(function (t) { [].concat(t.icon || []).filter(filled).forEach(function (src) { if (!seen[src]) { seen[src] = 1; logos.push(src); } }); });
+    if (logos.length) {
+      var loop = el('div', 'logo-loop');
+      loop.setAttribute('aria-hidden', 'true');
+      var lt = el('div', 'logo-loop__track');
+      [0, 1].forEach(function () {
+        logos.forEach(function (src) {
+          var im = document.createElement('img');
+          im.src = src; im.alt = ''; im.width = 44; im.height = 44; im.loading = 'lazy'; im.decoding = 'async';
+          lt.appendChild(im);
+        });
+      });
+      loop.appendChild(lt);
+      sec.insertBefore(loop, document.getElementById('skills-groups'));
+    }
+
     var box = document.getElementById('skills-groups'), groups = [];
     tools.forEach(function (t) {
       var g = t.group || '기타', found = null;
@@ -265,6 +312,7 @@
     });
     groups.forEach(function (g) {
       var wrap = el('div', 'skill-group');
+      wrap.setAttribute('data-reveal', '');
       wrap.appendChild(el('h3', 'label', g.name));
       var ul = el('ul', 'skill-list');
       g.items.forEach(function (t) {
@@ -277,7 +325,7 @@
           ic.setAttribute('aria-hidden', 'true');
           icons.forEach(function (src) {
             var im = document.createElement('img');
-            im.src = src; im.alt = ''; im.width = 24; im.height = 24;
+            im.src = src; im.alt = ''; im.width = 28; im.height = 28;
             im.loading = 'lazy'; im.decoding = 'async';
             ic.appendChild(im);
           });
@@ -299,25 +347,33 @@
     var box = document.getElementById('contact-actions');
     var ct = c.contact;
     if (filled(ct.phone)) {
-      var tel = el('a', 'contact__email', ct.phone);
+      var tel = el('a', 'contact__big', ct.phone);
       tel.href = 'tel:' + String(ct.phone).replace(/[^0-9+]/g, '');
+      tel.setAttribute('data-magnet', '');
       box.appendChild(tel);
+      var cp = el('button', 'btn btn--light', '번호 복사');
+      cp.type = 'button';
+      cp.dataset.copy = ct.phone;
+      cp.dataset.copyMsg = '전화번호를 복사했습니다.';
+      cp.setAttribute('data-magnet', '');
+      box.appendChild(cp);
     }
     if (filled(ct.email)) {
-      var a = el('a', 'contact__email', ct.email);
+      var a = el('a', 'contact__big', ct.email);
       a.href = 'mailto:' + ct.email;
       box.appendChild(a);
-      var copy = el('button', 'btn btn--line', '이메일 복사');
+      var copy = el('button', 'btn btn--light', '이메일 복사');
       copy.type = 'button';
       copy.dataset.copy = ct.email;
       box.appendChild(copy);
     }
     if (filled(ct.resume)) {
-      var r = el('a', 'btn btn--ink', '이력서 PDF 받기');
+      var r = el('a', 'btn btn--light', '이력서 PDF 받기');
       r.href = ct.resume; r.setAttribute('download', ''); r.setAttribute('data-resume', '');
       box.appendChild(r);
     }
-    var ig = el('a', 'btn btn--line', '인스타그램');
+    var ig = el('a', 'btn btn--light', '인스타그램');
+    ig.setAttribute('data-magnet', '');
     ig.href = ct.instagram; ig.target = '_blank'; ig.rel = 'noopener';
     box.appendChild(ig);
   }
@@ -336,20 +392,24 @@
     });
     var skills = document.getElementById('channel-skills');
     RD.list(ch.skills).forEach(function (t) { skills.appendChild(el('li', null, t)); });
-    var imgs = RD.list(ch.images);
+    var imgs = RD.list(ch.images).map(function (it) {
+      /* 'assets/insta/a.jpg' 처럼 글자만 적어도, { image, link, alt } 로 적어도 된다 */
+      return typeof it === 'string' ? { image: it } : it;
+    }).filter(function (it) { return filled(it.image); }).slice(0, 6);
     if (imgs.length) {
-      var grid = document.getElementById('channel-grid');
-      imgs.slice(0, 6).forEach(function (it) {
-        /* 'assets/insta/a.jpg' 처럼 글자만 적어도, { image, link, alt } 로 적어도 된다 */
-        if (typeof it === 'string') it = { image: it };
-        if (!filled(it.image)) return;
-        var a = el('a');
-        a.href = filled(it.link) ? it.link : ch.url; a.target = '_blank'; a.rel = 'noopener';
-        a.setAttribute('aria-label', (it.alt || '인스타그램 게시물') + ', 인스타그램에서 보기');
-        a.appendChild(buildMedia({ poster: it.image, kind: 'plain', alt: it.alt || (ch.name || '') + ' 게시물' }));
-        grid.appendChild(a);
+      var feed = document.getElementById('channel-grid');
+      var track = document.getElementById('feed-track');
+      [0, 1].forEach(function (copy) {
+        imgs.forEach(function (it) {
+          var a = el('a', 'feed__item');
+          a.href = filled(it.link) ? it.link : ch.url; a.target = '_blank'; a.rel = 'noopener';
+          a.setAttribute('aria-label', (it.alt || '인스타그램 게시물') + ', 인스타그램에서 보기');
+          if (copy) { a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; }
+          a.appendChild(buildMedia({ poster: it.image, kind: 'plain', alt: copy ? '' : (it.alt || (ch.name || '') + ' 게시물') }));
+          track.appendChild(a);
+        });
       });
-      grid.hidden = false;
+      feed.hidden = false;
     }
   }
 
@@ -366,7 +426,9 @@
     RD.list(cs.metrics).forEach(function (m) {
       var d = el('div', 'case__metric' + (dl.children.length === 0 ? ' is-lead' : ''));
       d.appendChild(el('dt', null, m.label));
-      d.appendChild(el('dd', null, m.value));
+      var dd = el('dd', null, m.value);
+      dd.setAttribute('data-count', '');
+      d.appendChild(dd);
       dl.appendChild(d);
     });
     var figs = document.getElementById('case-figs');
@@ -390,10 +452,23 @@
     else a.hidden = true;
   }
 
+  /* 하는 일 키워드 띠 — 끊김 없이 돌도록 같은 묶음을 두 번 넣는다 */
+  function renderMarquee(c) {
+    var words = RD.list(c.ticker), track = document.getElementById('marquee-track');
+    if (!track) return;
+    if (!words.length) { document.getElementById('marquee').hidden = true; return; }
+    [0, 1].forEach(function () {
+      var g = el('span', 'marquee__group');
+      words.forEach(function (w, i) { g.appendChild(el('span', 'marquee__word' + (i % 2 ? ' is-outline' : ''), w)); });
+      track.appendChild(g);
+    });
+  }
+
   function renderAll(c) {
     bindText(c);
     renderHero(c);
     renderStrengths(c);
+    renderMarquee(c);
     renderVideos(c);
     renderCase(c);
     renderDesign(c);
