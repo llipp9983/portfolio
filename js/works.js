@@ -1,8 +1,8 @@
 /* 작업 전체 페이지 — 분야별 보기 + 상세 보기 (#w39 처럼 주소로 바로 열 수 있음) */
 (function (RD) {
   var W = window.WORKS || [];
-  var CAT = { WEB: '웹', EDITORIAL: '편집', BRAND: '브랜드', GRAPHIC: '그래픽', PACKAGE: '패키지' };
-  var ORDER = ['WEB', 'EDITORIAL', 'BRAND', 'GRAPHIC', 'PACKAGE'];
+  var CAT = { VIDEO: '영상', WEB: '웹', EDITORIAL: '편집', BRAND: '브랜드', GRAPHIC: '그래픽', PACKAGE: '패키지' };
+  var ORDER = ['VIDEO', 'WEB', 'EDITORIAL', 'BRAND', 'GRAPHIC', 'PACKAGE'];
   var grid = document.getElementById('arch-grid');
   var filters = document.getElementById('arch-filters');
   var box = document.getElementById('detail');
@@ -39,13 +39,18 @@
     var n = W.filter(function (w) { return w.cat === k; }).length;
     if (n) addFilter(k, catName(k), n);
   });
+  function pick(k) {
+    var b = filters.querySelector('.chip[data-cat="' + k + '"]');
+    if (!b) return;
+    filters.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+    shown = k === 'ALL' ? W.slice() : W.filter(function (w) { return w.cat === k; });
+    renderGrid();
+  }
   filters.addEventListener('click', function (e) {
     var b = e.target.closest('.chip');
     if (!b) return;
-    filters.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
-    var k = b.dataset.cat;
-    shown = k === 'ALL' ? W.slice() : W.filter(function (w) { return w.cat === k; });
-    renderGrid();
+    pick(b.dataset.cat);
+    try { history.replaceState(null, '', b.dataset.cat === 'ALL' ? location.pathname : '?cat=' + b.dataset.cat.toLowerCase()); } catch (err) { /* 파일로 연 경우 */ }
   });
 
   /* 카드 목록 */
@@ -58,7 +63,6 @@
       b.setAttribute('aria-label', w.title + ' 자세히 보기');
       var fig = el('div', 'card__img');
       fig.appendChild(img(w.thumb, ''));
-      if (w.video) fig.appendChild(el('span', 'card__badge', '영상'));
       b.appendChild(fig);
       var m = el('p', 'card__meta');
       m.appendChild(el('span', null, w.n));
@@ -164,7 +168,10 @@
     if (e.key === 'ArrowLeft' && current > 0) open(shown[current - 1].n);
   });
 
-  renderGrid();
+  // works.html?cat=video 처럼 주소로 분야를 골라서 열 수 있다
+  var q = location.search.match(/[?&]cat=([a-z]+)/i);
+  if (q && filters.querySelector('.chip[data-cat="' + q[1].toUpperCase() + '"]')) pick(q[1].toUpperCase());
+  else renderGrid();
   function fromHash() {
     var m = location.hash.match(/^#w(\d+)$/);
     if (m) {
