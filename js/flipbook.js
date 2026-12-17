@@ -4,7 +4,7 @@
      라이브러리는 책을 처음 열 때만 불러온다.
    - 모든 기기에서 한 번에 한 쪽씩 본다.
    - 휴대폰·좁은 화면: 같은 효과를 가볍게 (넘김 시간 짧게, 그림자 옅게, 모서리 미리보기 없음)
-   - 움직임 줄이기 설정이거나 라이브러리를 못 불러오면 가볍게 옆으로 바뀐다.
+   - 라이브러리를 못 불러올 때만 가볍게 옆으로 바뀐다.
    - 다음/이전 버튼, ← → 키, Esc, 컴퓨터는 페이지를 누르거나 모서리를 끌어서, 휴대폰은 옆으로 밀어서. */
 (function (RD) {
   var LIB = 'js/vendor/page-flip.browser.js';
@@ -101,7 +101,7 @@
   /* ---------- 컴퓨터: StPageFlip ---------- */
   function sheet(src, i) {
     var s = el('div', 'book__sheet');
-    if (i === 0 || i === pages.length - 1) s.setAttribute('data-density', 'hard');
+    /* 모든 장을 부드러운 종이로: 한 쪽 보기에서 '단단한 표지'는 말리지 않고 화면 밖으로 돌아 나가서 쓰지 않는다 */
     var im = el('img');
     im.src = src; im.alt = (opts.title || '기획서') + ' ' + (i + 1) + '쪽';
     im.decoding = 'async'; im.draggable = false;
@@ -153,7 +153,7 @@
     var to = at + d;
     if (busy || to < 0 || to >= pages.length) return;
     at = to; label(); preload(to + d);
-    if (reduce && reduce.matches) { setBase(to); return; }
+
     busy = true;
     var incoming = pageEl(pages[to], 'is-top');
     stage.appendChild(incoming);
@@ -181,7 +181,7 @@
     if (!pages.length) return;
     box.setAttribute('aria-label', (opts.title || '기획서') + ' 넘겨 보기');
     teardown();
-    mode = reduce && reduce.matches ? 'light' : 'flip';
+    mode = 'flip'; // 운영체제의 '애니메이션 줄이기' 설정과 상관없이 항상 종이 넘김 (라이브러리를 못 불러올 때만 가볍게)
     spread = false; // 한 번에 한 쪽씩 (두 쪽 펼침 코드는 남겨 둔다)
     var pw = opts.w || 16, ph = opts.h || 9, k = spread ? 2 : 1;
     stage.style.setProperty('--ratio', (pw * k) + ' / ' + ph);
