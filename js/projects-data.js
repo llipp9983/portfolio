@@ -16,7 +16,7 @@
    - mockups: 완성 단계 아래에 넣는 적용 목업 [{ src, caption, w, h }] (첫 장은 넓게)
    - gallery, galleryTitle: 완성 단계에 넣는 작업 이미지 목록과 그 제목 (shots('번호', 크기들)로 만들 수 있음)
    - site, siteLabel: 실제 사이트 주소와 버튼 글자 (기본 '사이트 보기'), vertical: 세로 영상이면 true
-   - ai: true 이면 썸네일에 'AI 제작' 스티커를 붙이고, 첫 화면 정보에 제작 방식을 적음
+   - ai: true 이면 'AI 제작' 스티커, aiFootage: true 이면 'AI 자료영상' 스티커를 썸네일에 붙이고 첫 화면 정보에 적음
    - feature: true 이면 메인에서 첫 작업처럼 크게 보여 줌
    - note: 작은 안내 문구 */
 window.PROJECTS = [
@@ -163,6 +163,7 @@ window.PROJECTS = [
   /* ---- 아래는 작업 전체 페이지(works.html)에 적어 둔 작업 설명을 과정 순서로 나눈 것 ---- */
   {
     id: 'brand-film',
+    aiFootage: true,
     name: '모던위생복 브랜드 홍보영상',
     field: '영상',
     line: '“위생의 기준을 만드는 기업”',
@@ -199,6 +200,7 @@ window.PROJECTS = [
   },
   {
     id: 'md1001s',
+    aiFootage: true,
     name: 'MD-1001S 제품소개 숏폼',
     field: '영상',
     line: '',
@@ -234,6 +236,7 @@ window.PROJECTS = [
   },
   {
     id: 'company-film',
+    aiFootage: true,
     name: '모던위생복 기업 소개 영상',
     field: '영상',
     line: '“위생을 입고, 신뢰를 더하다”',

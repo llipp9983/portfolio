@@ -45,6 +45,8 @@
     var sec = document.getElementById('projects');
     if (!list || !sec) return;
     if (!data.length) { sec.hidden = true; return; }
+    var head = sec.querySelector('.projects__head');
+    if (head && RD.aiLegend && !sec.querySelector('.ai-legend')) head.appendChild(RD.aiLegend());
     data.forEach(function (p, i) {
       var lead = i === 0 || !!p.feature; // 첫 작업과 feature: true 인 작업은 크게
       var li = el('li', 'proj' + (lead ? ' is-lead' : ''));
@@ -58,7 +60,7 @@
         var play = el('span', 'proj__play', '영상');
         media.appendChild(play);
       }
-      if (p.ai && RD.aiSticker) media.appendChild(RD.aiSticker());
+      if (RD.aiKind && RD.aiKind(p)) media.appendChild(RD.aiSticker(RD.aiKind(p)));
       a.appendChild(media);
 
       var body = el('div', 'proj__body');

@@ -52,6 +52,7 @@ window.CONTENT = {
   videos: [
     {
       id: 'brand-film',
+      aiFootage: true,
       title: '모던위생복 브랜드 홍보영상',
       category: 'Brand Film',
       year: '2026',
@@ -65,6 +66,7 @@ window.CONTENT = {
     },
     {
       id: 'md1001s',
+      aiFootage: true,
       title: 'MD-1001S 제품소개 숏폼',
       category: 'Product Ad',
       year: '2026',
@@ -78,6 +80,7 @@ window.CONTENT = {
     },
     {
       id: 'company-film',
+      aiFootage: true,
       title: '모던위생복 기업 소개 영상',
       category: 'Company Film',
       year: '2026',

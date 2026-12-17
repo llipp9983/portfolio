@@ -43,7 +43,9 @@
   if (p.line) copy.appendChild(el('p', 'phero__line', p.line));
   if (p.summary) copy.appendChild(el('p', 'phero__summary', p.summary));
   var facts = (p.facts || []).slice();
-  if (p.ai) facts.push(['제작', 'AI 활용 (기획과 구성은 직접)']);
+  var kind = RD.aiKind ? RD.aiKind(p) : '';
+  if (kind === 'full') facts.push(['제작', 'AI 활용 (기획과 구성은 직접)']);
+  if (kind === 'footage') facts.push(['자료영상', 'AI 생성 (기획, 구성, 편집은 직접)']);
   if (facts.length) {
     var dl = el('dl', 'phero__facts');
     facts.forEach(function (f) {
@@ -63,7 +65,7 @@
   var art = el('figure', 'phero__art');
   if (p.final && p.final.src) art.appendChild(img(p.final.src, p.name + ' 완성 이미지', p.final.w, p.final.h, true));
   art.style.setProperty('--ratio', p.ratio || '4 / 5');
-  if (p.ai && RD.aiSticker) art.appendChild(RD.aiSticker());
+  if (kind) art.appendChild(RD.aiSticker(kind));
   hero.appendChild(art);
   root.appendChild(hero);
 

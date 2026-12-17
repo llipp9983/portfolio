@@ -26,6 +26,8 @@
   function catName(c) { return CAT[c] || c; }
 
   document.getElementById('arch-total').textContent = W.length;
+  var archHead = document.querySelector('.arch__head');
+  if (archHead && RD.aiLegend) archHead.appendChild(RD.aiLegend()); // 작업을 보여 주기 전에 스티커 안내
 
   /* 분야 버튼 */
   function addFilter(key, label, count) {
@@ -64,7 +66,7 @@
       b.setAttribute('aria-label', w.title + ' 자세히 보기');
       var fig = el('div', 'card__img imgfx'); // 그림 마우스 효과 (css/site.css .imgfx)
       fig.appendChild(img(w.thumb, ''));
-      if (w.ai && RD.aiSticker) fig.appendChild(RD.aiSticker());
+      if (RD.aiKind(w)) fig.appendChild(RD.aiSticker(RD.aiKind(w)));
       var sw = el('span', 'sweep'); sw.setAttribute('aria-hidden', 'true'); fig.appendChild(sw);
       b.appendChild(fig);
       var m = el('p', 'card__meta');
@@ -99,7 +101,7 @@
     var h = el('h2', 'detail__title', w.title); h.id = 'detail-title';
     head.appendChild(h);
     if (w.summary && w.summary !== w.title) head.appendChild(el('p', 'detail__summary', w.summary));
-    if (w.ai && RD.aiNote) head.appendChild(el('p', 'detail__ai', RD.aiNote));
+    if (RD.aiKind(w)) head.appendChild(el('p', 'detail__ai', RD.aiKinds[RD.aiKind(w)].note));
     body.appendChild(head);
 
     if (w.video) {

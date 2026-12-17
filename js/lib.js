@@ -100,18 +100,38 @@
     return Math.max(0, Math.min(1, Math.round((p - start) / w * 1000) / 1000));
   }
 
-  /* AI로 만든 작업의 썸네일 스티커와 안내 문구 (데이터에 ai: true) */
-  var AI_NOTE = 'AI를 활용해 제작했고, 기획과 구성은 모두 직접 했습니다.';
-  function aiSticker() {
-    if (typeof document === 'undefined') return null;
+  /* AI 스티커 두 가지. 데이터에 ai: true (AI 제작) 또는 aiFootage: true (자료영상만 AI 생성) */
+  var AI_KINDS = {
+    full: { label: 'AI 제작', note: 'AI를 활용해 제작했고, 기획과 구성은 모두 직접 했습니다.', legend: '기획과 구성은 직접 하고, 디자인과 제작에 AI를 활용한 작업입니다.' },
+    footage: { label: 'AI 자료영상', note: '자료영상만 AI로 생성했고, 기획, 구성, 편집은 모두 직접 했습니다.', legend: '영상에 들어간 자료 화면만 AI로 생성했습니다. 기획, 구성, 편집은 모두 직접 했습니다.' }
+  };
+  function aiKind(item) { return !item ? '' : item.ai ? 'full' : item.aiFootage ? 'footage' : ''; }
+  function aiSticker(kind) {
+    if (typeof document === 'undefined' || !AI_KINDS[kind]) return null;
     var s = document.createElement('span');
-    s.className = 'ai-sticker';
-    s.textContent = 'AI 제작';
-    s.title = AI_NOTE;
+    s.className = 'ai-sticker ai-sticker--' + kind;
+    s.textContent = AI_KINDS[kind].label;
+    s.title = AI_KINDS[kind].note;
     return s;
   }
+  /* 작업 목록 앞에 두는 스티커 안내 */
+  function aiLegend() {
+    var box = document.createElement('dl');
+    box.className = 'ai-legend';
+    box.setAttribute('aria-label', '스티커 안내');
+    ['full', 'footage'].forEach(function (k) {
+      var row = document.createElement('div');
+      var dt = document.createElement('dt');
+      dt.appendChild(aiSticker(k));
+      var dd = document.createElement('dd');
+      dd.textContent = AI_KINDS[k].legend;
+      row.appendChild(dt); row.appendChild(dd);
+      box.appendChild(row);
+    });
+    return box;
+  }
 
-  var api = { aiNote: AI_NOTE, aiSticker: aiSticker, youtubeId: youtubeId, parseCount: parseCount, formatCount: formatCount, bandItems: bandItems, wordLevel: wordLevel, list: list, arcCopies: arcCopies, isFilled: isFilled, sourceType: sourceType, toEmbed: toEmbed, pad2: pad2, arcCard: arcCard };
+  var api = { aiKinds: AI_KINDS, aiKind: aiKind, aiSticker: aiSticker, aiLegend: aiLegend, youtubeId: youtubeId, parseCount: parseCount, formatCount: formatCount, bandItems: bandItems, wordLevel: wordLevel, list: list, arcCopies: arcCopies, isFilled: isFilled, sourceType: sourceType, toEmbed: toEmbed, pad2: pad2, arcCard: arcCard };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.RD = Object.assign(root.RD || {}, api);
 })(this);

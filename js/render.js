@@ -162,6 +162,7 @@
       badge.setAttribute('aria-hidden', 'true');
       badge.appendChild(playIcon());
       thumb.appendChild(badge);
+      if (RD.aiKind(v)) thumb.querySelector('.media').appendChild(RD.aiSticker(RD.aiKind(v)));
       art.appendChild(thumb);
 
       var body = el('div', 'clip__body');
@@ -205,7 +206,7 @@
       li.setAttribute('data-tilt', '');
       li.dataset.type = web ? 'Web' : 'Editorial';
       var media = buildMedia({ poster: d.image, kind: 'print', alt: d.title });
-      if (d.ai && RD.aiSticker) media.appendChild(RD.aiSticker());
+      if (RD.aiKind(d)) media.appendChild(RD.aiSticker(RD.aiKind(d)));
       var wrap = media;
       if (filled(d.link)) {
         wrap = el('a');
