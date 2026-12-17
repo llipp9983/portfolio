@@ -21,6 +21,7 @@
   }
   function figure(f, cls) {
     var fig = el('figure', cls || 'pfig');
+    if (f.w && f.h && f.h / f.w > 1.6) fig.classList.add('is-tall'); // 긴 웹 화면은 상자 안에서 내려 본다
     fig.appendChild(img(f.src, f.caption, f.w, f.h));
     if (f.caption) fig.appendChild(el('figcaption', null, f.caption));
     return fig;
@@ -50,6 +51,11 @@
       dl.appendChild(row);
     });
     copy.appendChild(dl);
+  }
+  if (p.site) {
+    var go = el('a', 'btn btn--light phero__site', (p.siteLabel || '사이트 보기') + ' ↗');
+    go.href = p.site; go.target = '_blank'; go.rel = 'noopener';
+    copy.appendChild(go);
   }
   hero.appendChild(copy);
   var art = el('figure', 'phero__art');
@@ -94,6 +100,12 @@
     else {
       if (s.quote) body.appendChild(el('p', 'pquote', s.quote));
       if (s.text) body.appendChild(el('p', 'ptext', s.text));
+      if (s.flow) {
+        var fl = el('ol', 'pflow');
+        fl.setAttribute('aria-label', '구성 순서');
+        s.flow.forEach(function (t) { fl.appendChild(el('li', null, t)); });
+        body.appendChild(fl);
+      }
       if (s.swatches) {
         var sw = el('ul', 'pswatch');
         sw.setAttribute('aria-label', '색');
@@ -150,7 +162,7 @@
   function renderFinal(body) {
     var yt = p.video && RD.youtubeId ? RD.youtubeId(p.video) : '';
     if (yt) {
-      var v = el('div', 'pvideo');
+      var v = el('div', 'pvideo' + (p.vertical ? ' is-vertical' : ''));
       var f = el('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?rel=0';
       f.title = p.name; f.allow = 'fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen = true; f.loading = 'lazy';
@@ -181,18 +193,21 @@
       legend.appendChild(el('span', null, '완성'));
       wrap.appendChild(legend);
       body.appendChild(wrap);
-    } else if (!yt && p.final && p.final.src) {
+    } else if (!yt && !p.gallery && p.final && p.final.src) {
       body.appendChild(figure({ src: p.final.src, caption: '', w: p.final.w, h: p.final.h }, 'pfig pfig--final'));
     }
-    /* 적용 목업: 첫 장은 넓게, 나머지는 두 칸씩 */
-    if (p.mockups && p.mockups.length) {
+    /* 적용 목업, 작업 이미지: 첫 장은 넓게, 나머지는 두 칸씩 */
+    function shelf(title, list, even) {
+      if (!list || !list.length) return;
       var mk = el('div', 'pmock');
-      mk.appendChild(el('h3', 'pmock__title', '적용 목업'));
-      var grid = el('div', 'pmock__grid');
-      p.mockups.forEach(function (f) { grid.appendChild(figure(f)); });
+      mk.appendChild(el('h3', 'pmock__title', title));
+      var grid = el('div', 'pmock__grid' + (list.length === 1 ? ' is-one' : '') + (even ? ' is-even' : ''));
+      list.forEach(function (f) { grid.appendChild(figure(f)); });
       mk.appendChild(grid);
       body.appendChild(mk);
     }
+    shelf(p.galleryTitle || '작업 이미지', p.gallery, true);
+    shelf('적용 목업', p.mockups);
   }
 
   if (p.note) root.appendChild(el('p', 'pnote', p.note));
