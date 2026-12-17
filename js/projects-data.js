@@ -104,6 +104,7 @@ window.PROJECTS = [
   },
   {
     id: 'songdo-vlog',
+    feature: true,
     name: '어느 날, 송도',
     field: '영상, 시네마틱 브이로그',
     line: 'SONGDO, A DAY BY THE SEA',

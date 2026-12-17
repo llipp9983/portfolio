@@ -608,9 +608,10 @@ html.fx .contact__stack { animation: stackFloat 6s ease-in-out infinite; }
 .proj__more { display: inline-block; margin-top: 24px; font-size: 15px; font-weight: 600; border-bottom: 1.5px solid currentColor; padding-bottom: 1px; transition: color .2s ease-out; }
 .proj__link:hover .proj__name, .proj__link:hover .proj__more { color: var(--blue); }
 /* 과정 띠: 단계를 가는 선으로 잇는다 */
-.proj__trace { position: relative; margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--sub); }
-.proj__step { position: relative; display: flex; align-items: center; gap: 18px; }
-.proj__step + .proj__step::before { content: ''; width: 12px; height: 1px; margin-left: -18px; background: var(--rule); order: -1; }
+/* 줄이 바뀌어도 줄 맨 앞에는 선이 보이지 않게: 선은 단계 왼쪽에 두고, 띠를 18px 당긴 뒤 그만큼 잘라 낸다 */
+.proj__trace { position: relative; margin-top: 22px; margin-left: -18px; display: flex; flex-wrap: wrap; gap: 6px 0; font-size: 13.5px; color: var(--sub); clip-path: inset(-6px -6px -6px 18px); }
+.proj__step { position: relative; display: flex; align-items: center; margin-left: 18px; }
+.proj__step::before { content: ''; position: absolute; left: -15px; top: 50%; width: 12px; height: 1px; background: var(--rule); }
 .proj.is-lead { grid-column: 1 / -1; }
 .proj.is-lead .proj__link { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 88px); align-items: center; }
 .proj.is-lead .proj__body { margin-top: 0; }
@@ -618,7 +619,9 @@ html.fx .contact__stack { animation: stackFloat 6s ease-in-out infinite; }
 .proj.is-lead .proj__line { font-size: clamp(18px, 1.7vw, 24px); }
 .proj.is-lead .proj__trace { margin-top: 32px; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 12px; font-size: 13px; }
 .proj.is-lead .proj__step { flex-direction: column; align-items: stretch; gap: 8px; }
-.proj.is-lead .proj__step + .proj__step::before { display: none; }
+.proj.is-lead .proj__trace { margin-left: 0; clip-path: none; }
+.proj.is-lead .proj__step { margin-left: 0; }
+.proj.is-lead .proj__step::before { display: none; }
 .proj__thumb { display: block; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--rule); }
 .proj__thumb img { width: 100%; height: 100%; object-fit: cover; }
 .proj__thumb.is-text { background: var(--ink) linear-gradient(135deg, var(--ink), var(--blue)); }
