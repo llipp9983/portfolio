@@ -11,7 +11,8 @@
    - facts: [이름, 값] 목록 (도구, 크기 등)
    - steps: 과정 단계. 단계마다 name(단계 이름), lead(한 줄 요약)와 아래 중 필요한 것만:
        text(문단), quote(큰 문구), swatches(색 [{name, hex}]), images([{src, caption, w, h}]),
-       points([{h: 소제목, items: [...]}]), notes(그림 옆 메모 목록), flow(구성 순서 목록)
+       points([{h: 소제목, items: [...]}]), notes(그림 옆 메모 목록), flow(구성 순서 목록),
+       wide(true 이면 분석 아래에 그림을 넓게), cols(그림 한 줄 개수)
    - compare: 완성 단계에서 완성본과 겹쳐 보여 줄 스케치 그림 (없으면 ''), finalLead: 완성 단계 한 줄 요약
    - mockups: 완성 단계 아래에 넣는 적용 목업 [{ src, caption, w, h }] (첫 장은 넓게)
    - gallery, galleryTitle: 완성 단계에 넣는 작업 이미지 목록과 그 제목 (shots('번호', 크기들)로 만들 수 있음)
@@ -21,7 +22,93 @@
    - note: 작은 안내 문구 */
 window.PROJECTS = [
   {
+    id: 'bexco-vlog',
+    name: '부산국제주류&와인박람회 브이로그',
+    field: '영상, 브이로그',
+    line: 'A GLASS AT BEXCO',
+    summary: '2026 부산국제주류&와인박람회를 직접 걸으며 찍은 장면으로 만든 2분 15초 하이라이트 브이로그입니다. 기획, 촬영, 편집을 모두 직접 했습니다.',
+    cover: 'assets/projects/bexco/cover.webp',
+    ratio: '16 / 9',
+    final: { src: 'assets/projects/bexco/final.webp', w: 1280, h: 720 },
+    video: 'https://youtu.be/6QkhIPVqNLU',
+    facts: [['분야', '브이로그 영상'], ['길이', '2분 15초, 92컷, 16:9'], ['촬영', 'Galaxy S21, 핸드헬드'], ['장소', '부산 벡스코 제1전시장 3홀'], ['역할', '기획, 촬영, 편집']],
+    note: '기획, 촬영, 편집을 모두 직접 했습니다.',
+    steps: [
+      {
+        name: '기획',
+        lead: '박람회를 걷는 하루를 2분 하이라이트로. 부스를 지나는 동선을 그대로 따라가며 진열과 사람, 먹거리를 음악 비트에 맞춰 엮기로 했습니다.',
+        wide: true,
+        points: [
+          { h: '형식', items: ['가로 16:9, 2분 15초, 92컷', '평균 1.5초 컷. 오프닝과 엔딩만 위스키 매크로와 타이틀로 천천히, 본편은 비트에 맞춘 몽타주'] },
+          { h: '주인공', items: ['부스와 진열, 그 앞의 사람들', '술을 따라 주는 직원, 병을 살펴보는 관람객, 시즌 장식과 먹거리'] },
+          { h: '사운드', items: ['내레이션 없이 음악과 현장음', '따르는 소리, 부스의 웅성거림, 철판 소리를 음악 사이에 살림'] },
+          { h: '하지 않는 것', items: ['술 평점과 순위', '내 얼굴과 소감 자막', '과장된 홍보 문구'] }
+        ],
+        images: [{ src: 'assets/projects/bexco/plan-03.webp', caption: '기획서, 기획 의도', w: 1536, h: 864 }]
+      },
+      {
+        name: '레퍼런스 분석',
+        lead: '주류 박람회 공식 하이라이트 영상 세 편에서 키워드 자막, 사람 중심 몽타주, 매크로와 수치 자막을 가져왔습니다.',
+        wide: true,
+        points: [
+          { h: 'BarShow2026 Official Trailer', items: ['1초 안팎의 컷 위에 짧은 영문 키워드, 검은 화면의 로고와 일정으로 마무리', '가져올 것: 구간마다 영문 키워드 하나, 검은 엔드 카드'] },
+          { h: '2025 Seoul Bar & Spirits Show Highlight', items: ['내레이션 없이 음악 비트로 편집한 사람 중심 영상', '가져올 것: 렌즈를 향한 건배, 1초 단위 비트 편집'] },
+          { h: 'Whisky Live Germany 2025 Aftermovie', items: ['따르는 매크로 슬로모션으로 열고 수치를 자막으로', '가져올 것: 매크로 오프닝, 수치 자막, 인터뷰 한 마디'] }
+        ],
+        images: [{ src: 'assets/projects/bexco/plan-04.webp', caption: '기획서, 레퍼런스 분석', w: 1536, h: 864 }]
+      },
+      {
+        name: '스토리보드',
+        lead: '답사 전에 24컷 러프 콘티를 그려 도착부터 시음, 엔딩 크레딧까지 구도와 소리를 정했습니다.',
+        cols: 2,
+        images: [{ src: 'assets/projects/bexco/plan-13.webp', caption: '01–04 벡스코 바깥에서 시작', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/plan-14.webp', caption: '05–08 게이트를 지나 박람회 안으로', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/plan-15.webp', caption: '09–12 술과 부스 둘러보기', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/plan-16.webp', caption: '13–16 첫 시음', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/plan-17.webp', caption: '17–20 다른 가게에서 한 번 더', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/plan-18.webp', caption: '21–24 마지막 잔과 엔딩 크레딧', w: 1536, h: 864 }]
+      },
+      {
+        name: '촬영과 연출',
+        lead: 'Galaxy S21 한 대로 걸으며 찍었습니다. 매크로와 타이틀로 천천히 열고, 부스 몽타주로 속도를 올린 뒤 바깥 햇살과 엔딩 타이틀로 닫습니다.',
+        wide: true,
+        points: [
+          { h: '매크로 오프닝', items: ['검은 배경 앞, 얼음 잔에 위스키를 따르는 장면을 따로 촬영', '초점이 풀리는 순간 타이틀을 얹고, 엔딩도 같은 호박빛으로'] },
+          { h: '1인칭 워킹', items: ['휴대폰을 가슴 높이로 들고 부스 사이를 걸으며 촬영', '통로 컷을 구간 사이 연결로 사용'] },
+          { h: '진열 클로즈업', items: ['병, 라벨, 선물 세트, 시즌 장식을 가까이에서 짧게', '0.6~1초로 비트마다 교체'] },
+          { h: '간판으로 소개', items: ['자막 대신 현수막과 간판, 메뉴판으로 부스를 알림', '그래픽은 처음과 끝의 타이틀 두 번뿐 (Barlow Condensed, 흰 글자)'] },
+          { h: '먹거리로 마무리', items: ['철판, 어묵, 디저트 진열대를 가까이에서', '지글거리는 소리를 살리고 밖으로 나와 햇살로 끝냄'] }
+        ],
+        images: [{ src: 'assets/projects/bexco/plan-07.webp', caption: '기획서, 촬영과 편집', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/plan-08.webp', caption: '기획서, 타이틀과 화면 속 글자', w: 1536, h: 864 }]
+      },
+      {
+        name: '편집 구성',
+        lead: '완성본을 실제로 걸은 동선에 따라 일곱 구간, 92컷으로 나눴습니다.',
+        flow: ['오프닝과 도착', '부스 탐색', '시음과 사람들', '브랜드 부스', '와인 · 위스키 · 우리술', '하이볼과 먹거리', '엔딩'],
+        text: '오프닝은 2~4초로 천천히, 부스 탐색은 0.6초 컷까지 당기고 이후 1~2초를 유지합니다. 위스키 매크로의 호박빛으로 시작해 박람회 일정 현수막 위 같은 타이틀로 끝나도록 처음과 끝을 맞췄습니다.',
+        images: [{ src: 'assets/projects/bexco/plan-09.webp', caption: '2분 15초, 92컷의 흐름', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/plan-10.webp', caption: '92컷을 한눈에', w: 1536, h: 864 }]
+      },
+      {
+        name: '현장에서 바뀐 것',
+        lead: '레퍼런스대로 짠 처음 기획을 실제 현장에 맞춰 다시 정리했습니다.',
+        wide: true,
+        points: [
+          { h: '길이와 컷 수', items: ['2분 64컷에서 2분 15초 92컷으로', '부스가 많아 컷을 더 짧게 나눔'] },
+          { h: '구간 키워드 자막', items: ['처음과 끝의 타이틀만 남김', '간판과 현수막이 자막을 대신함'] },
+          { h: '렌즈를 향한 건배', items: ['시음잔을 건네는 직원 장면으로', '혼잡한 현장이라 따로 연출하지 않음'] },
+          { h: '세미나와 바텐더 쇼', items: ['촬영하지 못해 시즌 장식과 먹거리 부스로 채움'] },
+          { h: '엔딩', items: ['저녁 외관 대신 겨울 햇살, 일정 현수막, 타이틀 순으로', '낮 촬영에 맞춰 변경'] }
+        ],
+        images: [{ src: 'assets/projects/bexco/plan-11.webp', caption: '기획서, 현장에서 바뀐 것', w: 1536, h: 864 }]
+      }
+    ],
+    finalLead: '위스키 매크로로 열고, 부스를 걷는 92컷의 몽타주를 지나, 박람회 일정 현수막 위 같은 타이틀로 끝냅니다.'
+  },
+  {
     id: 'sony-focus',
+    feature: true,
     name: 'Sony 콘셉트 포스터',
     field: '2D 그래픽',
     line: "Because some moments don't come twice",

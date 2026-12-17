@@ -22,7 +22,14 @@
   function figure(f, cls) {
     var fig = el('figure', cls || 'pfig');
     if (f.w && f.h && f.h / f.w > 1.6) fig.classList.add('is-tall'); // 긴 웹 화면은 상자 안에서 내려 본다
-    fig.appendChild(img(f.src, f.caption, f.w, f.h));
+    var pic = img(f.src, f.caption, f.w, f.h);
+    if (f.w >= 1200) { // 큰 그림(기획서 페이지 등)은 눌러서 원본 크기로
+      var zoom = el('a', 'pfig__zoom');
+      zoom.href = f.src; zoom.target = '_blank'; zoom.rel = 'noopener';
+      zoom.setAttribute('aria-label', (f.caption || '그림') + ' 크게 보기');
+      zoom.appendChild(pic);
+      fig.appendChild(zoom);
+    } else fig.appendChild(pic);
     if (f.caption) fig.appendChild(el('figcaption', null, f.caption));
     return fig;
   }
@@ -127,6 +134,7 @@
       }
       var imgs = s.images || [];
       var into = body; // 분석(points)을 넣을 곳
+      var g = null;
       if (s.notes && imgs.length) {
         /* 그림 + 메모 두 칸 */
         var two = el('div', 'pnotes');
@@ -136,13 +144,13 @@
         two.appendChild(ul);
         body.appendChild(two);
       } else if (imgs.length) {
-        var g = el('div', 'pfigs pfigs--' + Math.min(imgs.length, 3));
+        g = el('div', 'pfigs pfigs--' + (s.cols || Math.min(imgs.length, 3)) + (s.cols ? ' is-wide' : ''));
         imgs.forEach(function (f) { g.appendChild(figure(f)); });
-        if (s.points) { // 참고 그림 + 분석: 그림은 왼쪽에 붙여 두고 오른쪽에서 분석을 읽는다
+        if (s.points && !s.wide) { // 참고 그림 + 분석: 그림은 왼쪽에 붙여 두고 오른쪽에서 분석을 읽는다
           into = el('div', 'pres');
           into.appendChild(g);
           body.appendChild(into);
-        } else body.appendChild(g);
+        } else if (!(s.points && s.wide)) body.appendChild(g);
       }
       if (s.points) {
         var pts = el('dl', 'ppoints');
@@ -157,6 +165,7 @@
           pts.appendChild(row);
         });
         into.appendChild(pts);
+        if (s.wide && g) body.appendChild(g); // 분석 먼저, 그림은 아래에 넓게
       }
     }
     sec.appendChild(body);

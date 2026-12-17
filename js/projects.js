@@ -47,9 +47,10 @@
     if (!data.length) { sec.hidden = true; return; }
     var head = sec.querySelector('.projects__head');
     if (head && RD.aiLegend && !sec.querySelector('.ai-legend')) head.appendChild(RD.aiLegend());
+    var bigs = 0; // 큰 카드는 그림을 왼쪽, 오른쪽 번갈아
     data.forEach(function (p, i) {
       var lead = i === 0 || !!p.feature; // 첫 작업과 feature: true 인 작업은 크게
-      var li = el('li', 'proj' + (lead ? ' is-lead' : ''));
+      var li = el('li', 'proj' + (lead ? ' is-lead' : '') + (lead && bigs++ % 2 ? ' is-flip' : ''));
       var a = el('a', 'proj__link');
       a.href = 'project.html?id=' + encodeURIComponent(p.id);
 
