@@ -109,7 +109,7 @@
       if (!visible && !dragging) return false; // 안 보이면 루프에서 빠진다
       if (dragging) offset = startOffset - (pointerX - startX) / u;
       else if (Math.abs(vel) > 1) { offset += vel * dt; vel *= Math.pow(0.05, dt); }
-      else { vel = 0; if (!M.reduce) offset += SPEED * dt; else if (!dragging) { layout(); return false; } }
+      else { vel = 0; offset += SPEED * dt; } // 애니메이션 줄이기 설정이어도 천천히 흐른다
       layout();
     }
     function run() { M.add(step); }
