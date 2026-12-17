@@ -23,13 +23,13 @@
     var fig = el('figure', cls || 'pfig');
     if (f.w && f.h && f.h / f.w > 1.6) fig.classList.add('is-tall'); // 긴 웹 화면은 상자 안에서 내려 본다
     var pic = img(f.src, f.caption, f.w, f.h);
-    if (f.w >= 1200) { // 큰 그림(기획서 페이지 등)은 눌러서 원본 크기로
+    { // 그림을 누르면 페이지 안 보기 창(js/viewer.js)에서 크게 본다
       var zoom = el('a', 'pfig__zoom');
-      zoom.href = f.src; zoom.target = '_blank'; zoom.rel = 'noopener';
+      zoom.href = f.src;
       zoom.setAttribute('aria-label', (f.caption || '그림') + ' 크게 보기');
       zoom.appendChild(pic);
       fig.appendChild(zoom);
-    } else fig.appendChild(pic);
+    }
     if (f.caption) fig.appendChild(el('figcaption', null, f.caption));
     return fig;
   }
@@ -69,9 +69,19 @@
     copy.appendChild(go);
   }
   hero.appendChild(copy);
-  var art = el('figure', 'phero__art');
-  if (p.final && p.final.src) art.appendChild(img(p.final.src, p.name + ' 완성 이미지', p.final.w, p.final.h, true));
-  art.style.setProperty('--ratio', p.ratio || '4 / 5');
+  /* 영상 작업은 첫 화면 오른쪽에 영상을 바로 둔다 (완성 단계에 다시 넣지 않음) */
+  var yt = p.video && RD.youtubeId ? RD.youtubeId(p.video) : '';
+  var art = el(yt ? 'div' : 'figure', 'phero__art' + (yt ? ' phero__video' + (p.vertical ? ' is-vertical' : '') : ''));
+  if (yt) {
+    hero.classList.add('has-video');
+    var vf = el('iframe');
+    vf.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?rel=0';
+    vf.title = p.name + ' 영상'; vf.allow = 'fullscreen; picture-in-picture; encrypted-media'; vf.allowFullscreen = true;
+    art.appendChild(vf);
+  } else {
+    if (p.final && p.final.src) art.appendChild(img(p.final.src, p.name + ' 완성 이미지', p.final.w, p.final.h, true));
+    art.style.setProperty('--ratio', p.ratio || '4 / 5');
+  }
   if (kind) art.appendChild(RD.aiSticker(kind));
   hero.appendChild(art);
   root.appendChild(hero);
@@ -174,15 +184,6 @@
 
   /* 완성: 영상이면 영상, 스케치가 있으면 스케치와 겹쳐 보는 막대 */
   function renderFinal(body) {
-    var yt = p.video && RD.youtubeId ? RD.youtubeId(p.video) : '';
-    if (yt) {
-      var v = el('div', 'pvideo' + (p.vertical ? ' is-vertical' : ''));
-      var f = el('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?rel=0';
-      f.title = p.name; f.allow = 'fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen = true; f.loading = 'lazy';
-      v.appendChild(f);
-      body.appendChild(v);
-    }
     if (p.compare && p.final && p.final.src) {
       var wrap = el('div', 'pcompare');
       var box = el('div', 'pcompare__box');
