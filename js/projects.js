@@ -46,7 +46,7 @@
     if (!list || !sec) return;
     if (!data.length) { sec.hidden = true; return; }
     data.forEach(function (p, i) {
-      var lead = i === 0;
+      var lead = i === 0 || !!p.feature; // 첫 작업과 feature: true 인 작업은 크게
       var li = el('li', 'proj' + (lead ? ' is-lead' : ''));
       var a = el('a', 'proj__link');
       a.href = 'project.html?id=' + encodeURIComponent(p.id);

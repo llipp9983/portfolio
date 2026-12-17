@@ -16,6 +16,7 @@
    - mockups: 완성 단계 아래에 넣는 적용 목업 [{ src, caption, w, h }] (첫 장은 넓게)
    - gallery, galleryTitle: 완성 단계에 넣는 작업 이미지 목록과 그 제목 (shots('번호', 크기들)로 만들 수 있음)
    - site, siteLabel: 실제 사이트 주소와 버튼 글자 (기본 '사이트 보기'), vertical: 세로 영상이면 true
+   - feature: true 이면 메인에서 첫 작업처럼 크게 보여 줌
    - note: 작은 안내 문구 */
 window.PROJECTS = [
   {
@@ -85,6 +86,77 @@ window.PROJECTS = [
       { src: 'assets/projects/sony/mockup-gallery.webp', caption: '전시장 라이트박스', w: 1536, h: 1024 }
     ],
     finalLead: '스케치에서 정한 배치대로 로고와 세 단어, 크기가 다른 초점 사각형 세 개, 두 줄 문구를 넣어 완성했습니다.'
+  },
+
+  {
+    id: 'yeongdo-festival',
+    feature: true,
+    name: '영도다리축제 포스터',
+    field: '2D 그래픽',
+    line: 'YEONGDO BRIDGE FESTIVAL 2027',
+    summary: '영도대교와 부산의 야경을 중심으로, 건물의 불빛과 바다에 비친 빛으로 영도다리축제의 화려한 밤 분위기를 표현한 포스터입니다.',
+    cover: 'assets/projects/yeongdo/cover.webp',
+    ratio: '4 / 5',
+    final: { src: 'assets/projects/yeongdo/final.webp', w: 1080, h: 1350 },
+    video: '',
+    facts: [['분야', '2D 그래픽, 축제 포스터'], ['도구', 'Illustrator'], ['크기', '1080 × 1350 (4:5)']],
+    note: '실제 축제의 공식 홍보물이 아닌, 영도다리축제를 주제로 직접 기획하고 만든 포스터입니다.',
+    steps: [
+      {
+        name: '자료조사 및 분석',
+        lead: '도시 야경을 단순한 도형으로 그린 포스터 세 장을 골라, 가져올 점을 다섯 가지로 나눠 정리했습니다.',
+        images: [
+          { src: 'assets/projects/yeongdo/ref-city.webp', caption: '참고 1. 건물 아래 바다에 불빛이 길게 비치는 도시 야경', w: 411, h: 581 },
+          { src: 'assets/projects/yeongdo/ref-lyon.webp', caption: '참고 2. 여러 겹의 원형 배경 위 도시 실루엣', w: 406, h: 577 },
+          { src: 'assets/projects/yeongdo/ref-tokyo.webp', caption: '참고 3. 색 막대로 건물 조명을 표현한 포스터', w: 417, h: 623 }
+        ],
+        points: [
+          { h: '레이아웃 구조', items: ['2번과 3번 포스터의 건물 배치를 참고해 영도대교를 중심으로 부산의 도시 풍경 구성', '2번 포스터의 여러 겹 원형 배경으로 폭죽이 퍼지는 모습', '3번 포스터처럼 건물 아래에 바다를 두어 부산의 야경 표현'] },
+          { h: '타이포그래피', items: ['1번 포스터의 크고 굵은 글씨와 글자 안에 여러 색을 나눠 넣는 방식', '밝고 어두운 색을 함께 써서 글자에 빛이 비치는 느낌', '‘영도다리축제’ 제목을 크게, 작은 영문 문구와 축제 정보를 함께 구성'] },
+          { h: '이미지와 텍스트의 결합', items: ['영도대교와 주변 건물이 하나의 도시 풍경으로 이어지도록', '폭죽의 빛이 건물과 바다에 비치는 모습으로 축제 분위기 연출', '제목과 축제 정보는 그림을 가리지 않도록 빈 공간에 배치'] },
+          { h: '색감과 질감', items: ['2번 포스터의 주황, 빨강, 노랑으로 폭죽의 화려한 색감', '3번 포스터의 짙은 남색과 파랑으로 밤하늘과 어두운 건물', '창문과 조명에 밝은 색을 넣어 어두운 배경과 대비', '단순한 도형과 선명한 색으로 깔끔한 일러스트 스타일'] },
+          { h: '디테일 장식', items: ['3번 포스터의 길고 둥근 사각형과 색 막대로 건물 조명 표현', '영도대교의 난간과 구조물은 직선과 반복 도형으로 단순하게', '바다에 비친 빛은 길쭉한 색 도형으로', '작은 별과 빛 입자로 밤하늘 장식'] }
+        ]
+      },
+      {
+        name: '콘셉트 설정',
+        lead: '어두운 배경과 밝은 빛의 차이로 영도다리축제의 밤 풍경을 보여 주기로 했습니다.',
+        text: '건물은 어두운 그림자 형태로, 창문과 조명은 밝은 색으로 그려 밤의 도시를 나타냅니다. 폭죽은 여러 겹의 원형으로 빛이 퍼지는 느낌을 주고, 바다에는 폭죽과 건물의 불빛이 비치는 모습을 넣습니다. 짙은 남색과 파랑을 바탕으로 주황, 노랑, 빨강을 포인트로 쓰고, 제목에는 글자 안에 여러 색을 나눠 넣어 빛이 비치는 느낌을 줍니다.',
+        swatches: [
+          { name: '파랑', hex: '#16569B' },
+          { name: '남색', hex: '#00173F' },
+          { name: '주황', hex: '#E95120' },
+          { name: '노랑', hex: '#E6B40C' },
+          { name: '분홍', hex: '#EB7793' }
+        ]
+      },
+      {
+        name: '아이디어 스케치',
+        lead: '손으로 화면을 먼저 나누고, 요소마다 어떻게 표현할지 메모했습니다.',
+        images: [{ src: 'assets/projects/yeongdo/sketch.webp', caption: '', w: 643, h: 664 }],
+        notes: [
+          '제목 ‘영도다리 축제’는 굵은 글자, GMarket 글꼴',
+          '영문 문구는 자간을 넓게, 얇은 글씨로',
+          '건물 위 막대로 빛과 조명 표현',
+          '다리 난간에 전구 불빛 표현',
+          '다리는 그림자 진 모양으로',
+          '빛이 바다에 퍼지는 것 표현',
+          '아래에 날짜와 장소, 참가·주최 로고'
+        ]
+      },
+      {
+        name: '디자인 구현',
+        lead: 'Illustrator에서 참고 포스터를 옆에 두고, 스케치의 배치대로 도형을 쌓아 만들었습니다.',
+        images: [{ src: 'assets/projects/yeongdo/illustrator.webp', caption: 'Illustrator 작업 화면', w: 1179, h: 632 }]
+      }
+    ],
+    compare: 'assets/projects/yeongdo/sketch-frame.webp',
+    mockups: [
+      { src: 'assets/projects/yeongdo/mockup-busstop.webp', caption: '버스 정류장 광고판', w: 1536, h: 1024 },
+      { src: 'assets/projects/yeongdo/mockup-print.webp', caption: '포스터, 리플렛과 손목 밴드', w: 1536, h: 1024 },
+      { src: 'assets/projects/yeongdo/mockup-night.webp', caption: '바닷가 산책로의 야간 광고판', w: 1536, h: 1024 }
+    ],
+    finalLead: '스케치대로 제목과 영문 문구를 위에, 그림자 진 영도대교와 바다에 비친 불빛을 가운데, 날짜와 장소, 로고를 아래에 두어 완성했습니다.'
   },
 
   /* ---- 아래는 작업 전체 페이지(works.html)에 적어 둔 작업 설명을 과정 순서로 나눈 것 ---- */
