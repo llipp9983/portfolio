@@ -1,9 +1,9 @@
 /* 기획서 넘겨 보기: 표지를 누르면 책처럼 한 장씩 넘긴다.
-   - 컴퓨터: StPageFlip(js/vendor/page-flip.browser.js, MIT)으로 종이가 말리며 넘어가는 효과.
+   - 모든 기기: StPageFlip(js/vendor/page-flip.browser.js, MIT)으로 종이가 말리며 넘어가는 효과.
      표지와 마지막 장은 단단한 표지처럼, 안쪽 장은 모서리부터 휘어 넘어간다.
      라이브러리는 책을 처음 열 때만 불러온다.
-   - 휴대폰·태블릿: 같은 화면, 가볍게 옆으로 밀리는 효과만 (사이트가 무거워지지 않게)
-   - 움직임 줄이기 설정이면 효과 없이 바로 바뀐다.
+   - 휴대폰·좁은 화면: 같은 효과를 가볍게 (넘김 시간 짧게, 그림자 옅게, 모서리 미리보기 없음)
+   - 움직임 줄이기 설정이거나 라이브러리를 못 불러오면 가볍게 옆으로 바뀐다.
    - 다음/이전 버튼, ← → 키, Esc, 컴퓨터는 페이지를 누르거나 모서리를 끌어서, 휴대폰은 옆으로 밀어서. */
 (function (RD) {
   var LIB = 'js/vendor/page-flip.browser.js';
@@ -99,6 +99,7 @@
     var root = el('div', 'book__flip');
     stage.appendChild(root);
     var w = opts.w || 1536, h = opts.h || 864;
+    var small = light && light.matches; // 휴대폰·좁은 화면은 가볍게
     pf = new window.St.PageFlip(root, {
       width: w, height: h,
       size: 'stretch', autoSize: false,
@@ -107,9 +108,9 @@
       usePortrait: true,
       showCover: false,
       drawShadow: true,
-      maxShadowOpacity: 0.45,
-      flippingTime: 820,
-      showPageCorners: true,
+      maxShadowOpacity: small ? 0.25 : 0.45,
+      flippingTime: small ? 620 : 820,
+      showPageCorners: !small,
       mobileScrollSupport: false,
       swipeDistance: 30
     });
@@ -163,7 +164,7 @@
     box.setAttribute('aria-label', (opts.title || '기획서') + ' 넘겨 보기');
     teardown();
     stage.style.setProperty('--ratio', (opts.w || 16) + ' / ' + (opts.h || 9));
-    mode = (light && light.matches) || (reduce && reduce.matches) ? 'light' : 'flip';
+    mode = reduce && reduce.matches ? 'light' : 'flip';
     box.classList.toggle('is-flip', mode === 'flip');
     label(); preload(1);
     returnFocus = opts.opener || document.activeElement;

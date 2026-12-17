@@ -226,7 +226,7 @@ html.fx .hero__title .ch { animation: blurIn .9s var(--ease) both; animation-del
 .band__tc { display: flex; align-items: center; gap: .45em; font-size: .78em; font-weight: 600; letter-spacing: .06em; }
 .band__tc i { width: .5em; height: .5em; border-radius: 50%; background: #E5383B; }
 .band__badge { padding: .28em .75em; border: 1px solid rgba(255, 255, 255, .75); border-radius: 999px; font-size: .7em; font-weight: 600; white-space: nowrap; }
-.band__cap { position: absolute; left: 11%; right: 11%; bottom: 13%; }
+.band__cap { position: absolute; left: 11%; right: 11%; bottom: 13%; text-align: left; } /* 카드가 버튼이라 기본 가운데 정렬을 풀어 다른 카드처럼 왼쪽 정렬 */
 .band__cap small { display: block; margin-bottom: .45em; font-size: .72em; opacity: .85; }
 .band__cap b { display: block; font-size: 2.4em; font-weight: 700; line-height: 1.18; letter-spacing: -0.03em; }
 .band__cap em { display: block; width: 2.4em; height: 2px; margin-top: .8em; background: #E5383B; }
