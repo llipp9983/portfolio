@@ -200,7 +200,6 @@ window.PROJECTS = [
   },
   {
     id: 'md1001s',
-    aiFootage: true,
     name: 'MD-1001S 제품소개 숏폼',
     field: '영상',
     line: '',
@@ -211,7 +210,7 @@ window.PROJECTS = [
     video: 'https://youtu.be/UoqZJAncHMI',
     vertical: true,
     facts: [['분야', '제품소개 세로 영상'], ['길이', '약 30초'], ['도구', 'Premiere Pro, After Effects'], ['역할', '기획, 제작, 편집, 모션그래픽']],
-    note: 'AI는 자료 영상을 생성하는 데에만 썼고, 기획·편집·제작은 모두 직접 했습니다.',
+    note: '직접 촬영한 사진으로 만든 영상입니다. 기획·편집·제작도 모두 직접 했습니다.',
     steps: [
       {
         name: '기획',
