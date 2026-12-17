@@ -46,11 +46,11 @@
     closeBtn = el('button', 'book__x'); closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', '닫기');
     top.appendChild(cap); top.appendChild(closeBtn);
     box.appendChild(top);
-    /* 위: 각 쪽으로 바로 가는 작은 그림 줄 */
-    thumbs = el('nav', 'book__thumbs');
+    /* 위: 각 쪽으로 바로 가는 점 */
+    thumbs = el('nav', 'book__dots');
     thumbs.setAttribute('aria-label', '쪽 바로 가기');
     thumbs.addEventListener('click', function (e) {
-      var b = e.target.closest('.book__thumb');
+      var b = e.target.closest('.book__dot');
       if (b) jump(+b.dataset.i);
     });
     box.appendChild(thumbs);
@@ -99,23 +99,18 @@
     var on = thumbs.children[at];
     if (on) {
       on.classList.add('is-on'); on.setAttribute('aria-current', 'page');
-      /* 지금 쪽이 줄 가운데쯤 오게 */
-      thumbs.scrollTo({ left: on.offsetLeft - (thumbs.clientWidth - on.offsetWidth) / 2, behavior: box.hidden ? 'auto' : 'smooth' });
     }
     if (spread) {
       stage.classList.toggle('is-front', at === 0);                 // 표지만: 오른쪽 한 쪽 → 가운데로
       stage.classList.toggle('is-back', left === last && last % 2 === 1); // 뒤표지만: 왼쪽 한 쪽 → 가운데로
     }
   }
-  function buildThumbs() {
+  function buildDots() {
     thumbs.innerHTML = '';
     pages.forEach(function (src, i) {
-      var b = el('button', 'book__thumb');
+      var b = el('button', 'book__dot');
       b.type = 'button'; b.dataset.i = i;
       b.setAttribute('aria-label', (i + 1) + '쪽으로');
-      var im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
-      b.appendChild(im);
-      b.appendChild(el('span', null, String(i + 1)));
       thumbs.appendChild(b);
     });
   }
@@ -228,7 +223,7 @@
     box.classList.toggle('is-spread', spread);
     box.classList.remove('is-used');
     hint.textContent = light && light.matches ? '옆으로 밀거나 페이지를 눌러서 넘기세요' : '페이지를 누르거나 모서리를 끌어서 넘기세요';
-    buildThumbs();
+    buildDots();
     label(); preload(1);
     returnFocus = opts.opener || document.activeElement;
     box.hidden = false;
