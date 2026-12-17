@@ -100,7 +100,7 @@
     return Math.max(0, Math.min(1, Math.round((p - start) / w * 1000) / 1000));
   }
 
-  var api = { parseCount: parseCount, formatCount: formatCount, bandItems: bandItems, wordLevel: wordLevel, list: list, arcCopies: arcCopies, isFilled: isFilled, sourceType: sourceType, toEmbed: toEmbed, pad2: pad2, arcCard: arcCard };
+  var api = { youtubeId: youtubeId, parseCount: parseCount, formatCount: formatCount, bandItems: bandItems, wordLevel: wordLevel, list: list, arcCopies: arcCopies, isFilled: isFilled, sourceType: sourceType, toEmbed: toEmbed, pad2: pad2, arcCard: arcCard };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.RD = Object.assign(root.RD || {}, api);
 })(this);

@@ -170,6 +170,7 @@
     applySamples();
     RD.initArc(C, function (u, t, b) { RD.openLightbox(u, t, b); }); // 첫 화면 카드 띠를 가장 먼저
     RD.renderAll(C);
+    if (RD.renderProjects) RD.renderProjects();
     checkResume();
     RD.initLightbox();
     initDesignTabs();

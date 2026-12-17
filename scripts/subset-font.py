@@ -21,7 +21,7 @@ CSS = os.path.join(ROOT, 'css', 'site.css')
 
 # 1) 쓰인 글자 모으기
 text = ''
-for rel in ['index.html', 'works.html'] + ['js/' + f for f in os.listdir(os.path.join(ROOT, 'js')) if f.endswith('.js')]:
+for rel in ['index.html', 'works.html', 'project.html'] + ['js/' + f for f in os.listdir(os.path.join(ROOT, 'js')) if f.endswith('.js')]:
     text += io.open(os.path.join(ROOT, rel), encoding='utf-8').read()
 chars = set(c for c in text if ord(c) >= 0x20)
 chars.update(chr(c) for c in range(0x20, 0x7F))  # 영문, 숫자, 기호 전부

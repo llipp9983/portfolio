@@ -235,7 +235,7 @@
   /* 그림 마우스 효과를 붙인다: 빛 줄기(.sweep)를 넣고, 기울기([data-tilt])가 없는 곳엔 마우스 위치를 받도록 붙인다.
      작업 전체 페이지는 js/works.js 가 카드마다 부른다 */
   function imgHover(root) {
-    $$('.piece .media, .case__fig, .about__photo img, .card__img', root).forEach(function (n) {
+    $$('.piece .media, .proj__media, .case__fig, .about__photo img, .card__img', root).forEach(function (n) {
       var box = n;
       if (n.tagName === 'IMG') { // 소개 사진: 그림만 감싼다 (설명 글은 밖에)
         if (n.parentNode.classList.contains('imgfx')) return;

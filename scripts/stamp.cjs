@@ -29,7 +29,7 @@ const lib = require(path.join(root, 'js/lib.js'));
 const band = lib.bandItems(C.videos, C.reelBanner && C.reelBanner.frames, C.hero && C.hero.reel && C.hero.reel.full, 12);
 const centerSrc = band.length ? band[Math.floor(band.length / 2)].src : '';
 
-for (const f of ['index.html', 'works.html']) {
+for (const f of ['index.html', 'works.html', 'project.html']) {
   const p = path.join(root, f);
   let s = fs.readFileSync(p, 'utf8')
     .replace(/((?:href|src)="(?:css|js)\/[^"?]+\.(?:css|js))(?:\?v=\d+)?"/g, '$1?v=' + v + '"')
@@ -56,7 +56,7 @@ const m = css.match(/unicode-range:\s*([^;]+);/);
 if (m) {
   const ranges = m[1].split(',').map((r) => r.trim().replace(/^U\+/i, '').split('-').map((h) => parseInt(h, 16)));
   const covered = (cp) => ranges.some(([a, b]) => cp >= a && cp <= (b || a));
-  const text = ['js/content.js', 'js/works-data.js', 'index.html', 'works.html'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('');
+  const text = ['js/content.js', 'js/works-data.js', 'js/projects-data.js', 'index.html', 'works.html', 'project.html'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('');
   const missing = [...new Set(Array.from(text))].filter((ch) => { const c = ch.codePointAt(0); return c >= 0x20 && !covered(c) && !/\p{Extended_Pictographic}|\uFE0F|\u200D/u.test(ch); }); // 그림 문자는 원래 글꼴에도 없다
   if (missing.length) console.log('글꼴에 없는 글자 ' + missing.length + '개: ' + missing.join('') + '\n  → python scripts/subset-font.py 로 글꼴을 다시 만드세요 (fonttools 필요).');
 }
