@@ -133,5 +133,14 @@
 
   var api = { aiKinds: AI_KINDS, aiKind: aiKind, aiSticker: aiSticker, aiLegend: aiLegend, youtubeId: youtubeId, parseCount: parseCount, formatCount: formatCount, bandItems: bandItems, wordLevel: wordLevel, list: list, arcCopies: arcCopies, isFilled: isFilled, sourceType: sourceType, toEmbed: toEmbed, pad2: pad2, arcCard: arcCard };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.RD = Object.assign(root.RD || {}, api);
+  else {
+    root.RD = Object.assign(root.RD || {}, api);
+    // 우클릭 메뉴와 그림 끌어서 저장하기를 막는다
+    if (root.document) {
+      root.document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      root.document.addEventListener('dragstart', function (e) {
+        if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+      });
+    }
+  }
 })(this);
