@@ -24,7 +24,112 @@
    - note: 작은 안내 문구 */
 window.PROJECTS = [
   {
+    id: 'songdo-vlog',
+    name: '어느 날, 송도',
+    field: '영상, 시네마틱 브이로그',
+    line: 'SONGDO, A DAY BY THE SEA',
+    summary: '부산 송도 바닷가를 거닐며 마주한 거리, 상점, 바다의 일상적인 순간을 기록한 약 2분의 시네마틱 브이로그입니다. 기획, 촬영, 편집을 모두 직접 했습니다.',
+    cover: 'assets/projects/songdo/cover.webp',
+    ratio: '16 / 9',
+    final: { src: 'assets/projects/songdo/final.webp', w: 1280, h: 720 },
+    video: 'https://youtu.be/yADUw7Exmyk',
+    deck: { title: '제작 기획서', src: 'assets/projects/songdo/deck-', pages: 28, w: 1536, h: 864 },
+    facts: [['분야', '시네마틱 브이로그'], ['길이', '약 2분, 16:9'], ['장소', '부산 송도 바닷가와 해안 상점가'], ['편집', 'Premiere Pro, Lumetri Color'], ['역할', '기획, 촬영, 편집']],
+    note: '기획, 촬영, 편집을 모두 직접 했습니다.',
+    steps: [
+      {
+        name: '기획',
+        lead: '관광지 정보를 전하는 영상이 아니라, 송도 바닷가를 걷는 평범한 하루를 빛과 음악으로 기록하기로 했습니다.',
+        wide: true,
+        points: [
+          { h: '핵심 주제', items: ['《어느 날, 송도》 SONGDO, A DAY BY THE SEA', '거리, 상점, 바다에서 마주하는 일상적인 순간을 감각적으로'] },
+          { h: '시각적 톤', items: ['레트로 시네마틱과 필름 감성', '저채도의 부드러운 색감에 바다의 블루와 자연광의 따뜻함, 그레인과 빛 번짐, 레터박스'] },
+          { h: '청각적 톤', items: ['잔잔한 인디 음악 한 곡을 영상 전체에', '박자와 멜로디에 맞춰 컷 길이, 확대, 전환을 조절'] },
+          { h: '화법과 자막', items: ['내레이션, 대화, 설명 자막 없이', '오프닝 타이틀과 엔딩 크레딧만 간결하게'] },
+          { h: '차별화', items: ['맛집과 명소 소개 대신 평범한 풍경을 다양한 촬영 기법으로', '인물 대신 관찰자의 시점에서 공간, 사물, 자연의 움직임으로', '잔잔한 음악에 2~6초 컷, 클로즈업, 초점 전환, 매치컷으로 밀도를 유지'] }
+        ],
+        images: [{ src: 'assets/projects/songdo/deck-11.webp', caption: '콘셉트, 핵심 주제', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-12.webp', caption: '톤앤매너', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-13.webp', caption: '차별화 포인트와 기획 정합성', w: 1536, h: 864 }],
+        cols: 3
+      },
+      {
+        name: '레퍼런스 분석',
+        lead: '짧고 밀도 높은 레트로 여행 영상 「Enoshima Sunset」(약 2분 13초)을 구성, 색감, 구도, 전환과 사운드로 나눠 분석했습니다.',
+        wide: true,
+        points: [
+          { h: '길이와 구성', items: ['도입, 본편, 감정 고조, 마무리의 네 구간', '본편은 상점가와 골목을 다양한 시점으로, 감정 고조는 바닷가와 일몰을 긴 호흡으로'] },
+          { h: '스타일과 색감', items: ['저채도 블루와 그레이, 시간대마다 바뀌는 색온도', '낮은 청량하게, 일몰은 오렌지와 금빛, 야경은 남색과 인공조명'] },
+          { h: '구도와 카메라', items: ['공간 와이드와 클로즈업의 반복, 전경을 둔 입체 구도', '같은 피사체를 여러 거리와 각도에서, 절제된 카메라 움직임'] },
+          { h: '전환과 사운드', items: ['필름 프레임과 라이트 리크는 오프닝에만, 본편은 리듬 중심의 하드컷', '대화 없이 음악이 감정의 흐름을 이끈다'] }
+        ],
+        swatches: [
+          { name: '낮', hex: '#8FA9B8' },
+          { name: '낮', hex: '#6E8796' },
+          { name: '일몰', hex: '#E0A867' },
+          { name: '일몰', hex: '#C97B45' },
+          { name: '야경', hex: '#1F2C3A' },
+          { name: '야경', hex: '#E9B872' }
+        ],
+        images: [{ src: 'assets/projects/songdo/deck-03.webp', caption: '선정 레퍼런스', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-04.webp', caption: '2분 13초의 네 구간', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-05.webp', caption: '스타일과 색감', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-06.webp', caption: '구도와 카메라 워크', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-07.webp', caption: '전환 기법과 사운드 디자인', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-08.webp', caption: '송도에 적용할 점', w: 1536, h: 864 }],
+        cols: 3
+      },
+      {
+        name: '스토리보드',
+        lead: '필름 오프닝부터 엔딩 크레딧까지 아홉 장면으로 나누고, 장면마다 찍을 피사체와 연출을 정했습니다.',
+        cols: 2,
+        images: [{ src: 'assets/projects/songdo/deck-15.webp', caption: '01 필름 오프닝, 02 타이틀과 첫인상', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-16.webp', caption: '03 해안 거리 진입, 04 상점과 골목의 디테일', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-17.webp', caption: '05 잠깐의 휴식, 06 해안 산책로', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-18.webp', caption: '07 파도와 빛, 08 해 질 무렵의 거리', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-19.webp', caption: '09 엔딩', w: 1536, h: 864 }]
+      },
+      {
+        name: '촬영',
+        lead: '장소마다 공간, 디테일, 움직임 세 가지 컷을 한 번씩 찍는 것을 규칙으로 삼았습니다.',
+        wide: true,
+        points: [
+          { h: '공간 컷', items: ['상점가, 바닷가, 해안 산책로의 전체 모습을 와이드로'] },
+          { h: '디테일 컷', items: ['간판, 음료, 파도, 바위, 건축물의 질감과 형태를 클로즈업'] },
+          { h: '움직임 컷', items: ['흔들리는 소품, 케이블카, 갈매기, 파도처럼 스스로 움직이는 피사체'] },
+          { h: '촬영 규칙', items: ['같은 피사체를 원경, 중경, 근경과 여러 각도로', '나무, 난간, 건물을 앞에 두고 찍어 깊이를 만든다', '역광과 햇빛의 반사를 화면 요소로', '4K로 찍어 편집에서 확대와 크롭할 여유를 둔다', '일몰 시간에 맞춰 바닷가와 거리 장면을 마지막에'] }
+        ],
+        images: [{ src: 'assets/projects/songdo/deck-09.webp', caption: '촬영과 편집 적용점', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-21.webp', caption: '장소별 촬영 목록', w: 1536, h: 864 }]
+      },
+      {
+        name: '편집 구성',
+        lead: '약 2분을 아홉 장면으로 나누고, 대부분 2~6초 컷으로 촘촘하게 엮었습니다.',
+        flow: ['필름 오프닝', '타이틀', '거리 진입', '상점 · 골목', '휴식', '산책로', '파도와 빛', '해 질 무렵', '엔딩'],
+        text: '거리와 상점가는 박자에 맞춘 짧은 하드컷, 바닷가와 일몰은 길게 이어 갑니다. 전환은 효과보다 장면 자체의 변화로 넘기고, 필름 효과와 보케, 암전은 처음과 끝에만 썼습니다.',
+        images: [{ src: 'assets/projects/songdo/deck-22.webp', caption: '장면별 시간 배분', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-23.webp', caption: '장면 전환', w: 1536, h: 864 }]
+      },
+      {
+        name: '색보정 · 타이틀 · 사운드',
+        lead: 'Lumetri Color로 저채도 필름 색감을 만들고, 글자는 타이틀과 크레딧 두 장면에만, 소리는 한 곡의 흐름에 맞췄습니다.',
+        wide: true,
+        points: [
+          { h: '색보정', items: ['노출과 화이트밸런스를 먼저 맞춘 뒤 채도를 낮추고 섀도는 블루, 하이라이트는 따뜻하게', '시간대별로 낮은 청량하게, 일몰은 따뜻하게, 야경은 남색과 조명 대비'] },
+          { h: '타이틀', items: ['국문 제목과 영문 부제 두 줄, 간결한 산세리프', '초점이 잡히는 순간 페이드 인, 엔딩은 a film by SOONKYU KIM'] },
+          { h: '사운드', items: ['인트로는 필름 오프닝, 반복 리듬은 하드컷, 고조는 긴 호흡과 슬로우', '음악이 끝나는 순간 크레딧과 암전'] }
+        ],
+        images: [{ src: 'assets/projects/songdo/deck-24.webp', caption: 'Lumetri Color 색보정', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-25.webp', caption: '타이틀과 크레딧', w: 1536, h: 864 },
+          { src: 'assets/projects/songdo/deck-26.webp', caption: '곡 구조에 맞춘 장면 배치', w: 1536, h: 864 }],
+        cols: 3
+      }
+    ],
+    finalLead: '흐릿한 바다에서 초점이 잡히며 타이틀이 오르고, 거리와 상점, 파도와 빛을 지나 해 질 무렵의 보케와 크레딧으로 닫습니다.'
+  },
+  {
     id: 'bexco-vlog',
+    feature: true,
     name: '부산국제주류&와인박람회 브이로그',
     field: '영상, 브이로그',
     line: 'A GLASS AT BEXCO',

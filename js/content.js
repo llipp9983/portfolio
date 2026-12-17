@@ -51,6 +51,32 @@ window.CONTENT = {
 
   videos: [
     {
+      id: 'bexco-vlog',
+      title: '부산국제주류&와인박람회 브이로그',
+      category: 'Vlog',
+      year: '2026',
+      role: ['기획', '촬영', '편집'],
+      tools: ['Premiere Pro', 'Galaxy S21'],
+      intent: '박람회를 걷는 하루를 2분 15초, 92컷의 하이라이트로 엮었습니다. 부스와 진열, 사람, 먹거리를 음악 비트에 맞춰 편집했고, 기획, 촬영, 편집을 모두 직접 했습니다.',
+      poster: 'assets/posters/bexco-frame.webp',
+      card: 'assets/posters/bexco-card.webp',
+      preview: '',
+      full: 'https://youtu.be/6QkhIPVqNLU'
+    },
+    {
+      id: 'songdo-vlog',
+      title: '어느 날, 송도',
+      category: 'Cinematic Vlog',
+      year: '2026',
+      role: ['기획', '촬영', '편집'],
+      tools: ['Premiere Pro', 'Lumetri Color'],
+      intent: '송도 바닷가를 거닐며 마주한 거리, 상점, 바다의 순간을 내레이션 없이 빛과 음악으로 기록한 약 2분의 시네마틱 브이로그입니다. 기획, 촬영, 편집을 모두 직접 했습니다.',
+      poster: 'assets/posters/songdo-frame.webp',
+      card: 'assets/posters/songdo-card.webp',
+      preview: '',
+      full: 'https://youtu.be/yADUw7Exmyk'
+    },
+    {
       id: 'brand-film',
       aiFootage: true,
       title: '모던위생복 브랜드 홍보영상',
@@ -90,20 +116,6 @@ window.CONTENT = {
       card: 'assets/posters/company-film-card.webp',
       preview: '',
       full: 'https://youtu.be/5UvYBxLVJy8'
-    },
-    {
-      id: 'vlog',
-      title: '브이로그',
-      category: 'Vlog',
-      year: '2026',
-      role: ['기획', '촬영', '편집'],
-      tools: ['Premiere Pro'],
-      intent: '일상의 리듬을 컷 길이로 설계했습니다.',
-      poster: '',
-      preview: '',
-      full: '',
-      // 영상이 없으면 공개 화면에서 숨김. 주소에 ?sample 을 붙이면 이 임시 사진(Unsplash)으로 미리보기
-      sample: { poster: 'assets/sample/vlog.webp', card: 'assets/sample/vlog-card.webp' }
     },
     {
       id: 'recipe',
