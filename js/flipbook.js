@@ -2,12 +2,13 @@
    - 모든 기기: StPageFlip(js/vendor/page-flip.browser.js, MIT)으로 종이가 말리며 넘어가는 효과.
      표지와 마지막 장은 단단한 표지처럼, 안쪽 장은 모서리부터 휘어 넘어간다.
      라이브러리는 책을 처음 열 때만 불러온다.
-   - 휴대폰·좁은 화면: 같은 효과를 가볍게 (넘김 시간 짧게, 그림자 옅게, 모서리 미리보기 없음)
+   - 컴퓨터: 두 쪽이 펼쳐진 책. 표지만 있을 때는 책이 가운데로 오고, 열면 펼쳐진다.
+   - 휴대폰·좁은 화면: 한 쪽씩, 같은 효과를 가볍게 (넘김 시간 짧게, 그림자 옅게, 모서리 미리보기 없음)
    - 움직임 줄이기 설정이거나 라이브러리를 못 불러오면 가볍게 옆으로 바뀐다.
    - 다음/이전 버튼, ← → 키, Esc, 컴퓨터는 페이지를 누르거나 모서리를 끌어서, 휴대폰은 옆으로 밀어서. */
 (function (RD) {
   var LIB = 'js/vendor/page-flip.browser.js';
-  var box, stage, count, cap, prevBtn, nextBtn, closeBtn;
+  var box, stage, count, cap, hint, prevBtn, nextBtn, closeBtn, spread = false;
   var pages = [], at = 0, opts = {}, returnFocus = null;
   var mode = 'light';           // 'flip' (컴퓨터) | 'light' (휴대폰, 움직임 줄이기)
   var pf = null, base = null, busy = false, libPromise = null;
@@ -39,17 +40,22 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.hidden = true;
+    /* 위: 제목과 닫기 / 가운데: 책 / 아래: 이전 · 쪽수 · 다음, 넘기는 방법 한 줄 */
+    var top = el('div', 'book__top');
+    cap = el('span', 'book__title');
+    closeBtn = el('button', 'book__x'); closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', '닫기');
+    top.appendChild(cap); top.appendChild(closeBtn);
+    box.appendChild(top);
     stage = el('div', 'book__stage');
     box.appendChild(stage);
-    var bar = el('div', 'viewer__bar');
-    count = el('span', 'viewer__count');
-    cap = el('span', 'viewer__cap');
-    bar.appendChild(count); bar.appendChild(cap);
-    box.appendChild(bar);
-    prevBtn = el('button', 'viewer__nav viewer__nav--prev'); prevBtn.type = 'button'; prevBtn.setAttribute('aria-label', '이전 장');
-    nextBtn = el('button', 'viewer__nav viewer__nav--next'); nextBtn.type = 'button'; nextBtn.setAttribute('aria-label', '다음 장');
-    closeBtn = el('button', 'viewer__close', '닫기'); closeBtn.type = 'button';
-    box.appendChild(prevBtn); box.appendChild(nextBtn); box.appendChild(closeBtn);
+    var ctrl = el('div', 'book__ctrl');
+    prevBtn = el('button', 'book__arrow book__arrow--prev'); prevBtn.type = 'button'; prevBtn.setAttribute('aria-label', '이전 장');
+    count = el('span', 'book__count');
+    nextBtn = el('button', 'book__arrow book__arrow--next'); nextBtn.type = 'button'; nextBtn.setAttribute('aria-label', '다음 장');
+    ctrl.appendChild(prevBtn); ctrl.appendChild(count); ctrl.appendChild(nextBtn);
+    box.appendChild(ctrl);
+    hint = el('p', 'book__hint');
+    box.appendChild(hint);
     document.body.appendChild(box);
 
     prevBtn.addEventListener('click', function () { go(-1); });
@@ -72,10 +78,18 @@
   }
 
   function label() {
-    count.textContent = (at + 1) + ' / ' + pages.length;
+    var n = pages.length, last = n - 1;
+    /* 펼친 책: 표지(1쪽)는 혼자, 그다음부터 두 쪽씩 */
+    var left = at, right = spread && at > 0 ? Math.min(at + 1, last) : at;
+    if (spread && at > 0 && at % 2 === 0) { left = at - 1; right = at; }
+    count.textContent = (left === right ? (left + 1) : (left + 1) + '–' + (right + 1)) + ' / ' + n;
     cap.textContent = opts.title || '';
     prevBtn.disabled = at === 0;
-    nextBtn.disabled = at === pages.length - 1;
+    nextBtn.disabled = right >= last;
+    if (spread) {
+      stage.classList.toggle('is-front', at === 0);                 // 표지만: 오른쪽 한 쪽 → 가운데로
+      stage.classList.toggle('is-back', left === last && last % 2 === 1); // 뒤표지만: 왼쪽 한 쪽 → 가운데로
+    }
   }
   function preload(i) { if (pages[i]) { var im = new Image(); im.src = pages[i]; } }
   function go(d) {
@@ -99,14 +113,15 @@
     var root = el('div', 'book__flip');
     stage.appendChild(root);
     var w = opts.w || 1536, h = opts.h || 864;
-    var small = light && light.matches; // 휴대폰·좁은 화면은 가볍게
+    var small = !spread; // 휴대폰·좁은 화면은 한 쪽씩 가볍게
     pf = new window.St.PageFlip(root, {
       width: w, height: h,
       size: 'stretch', autoSize: false,
-      minWidth: 4000, maxWidth: 4800,   // 넓은 화면에서도 두 쪽 펼침 대신 한 쪽씩 (16:9 장표). 최소 너비 칸은 CSS 에서 푼다
+      /* 컴퓨터는 두 쪽 펼침, 휴대폰은 한 쪽씩 (최소 너비를 크게 주면 한 쪽 모드, 그 칸은 CSS 에서 푼다) */
+      minWidth: spread ? 200 : 4000, maxWidth: spread ? 2400 : 4800,
       minHeight: 100, maxHeight: 3000,
-      usePortrait: true,
-      showCover: false,
+      usePortrait: !spread,
+      showCover: spread,
       drawShadow: true,
       maxShadowOpacity: small ? 0.25 : 0.45,
       flippingTime: small ? 620 : 820,
@@ -115,7 +130,10 @@
       swipeDistance: 30
     });
     pf.loadFromHTML(pages.map(sheet));
-    pf.on('flip', function (e) { at = e.data; label(); preload(at + 1); preload(at + 2); });
+    pf.on('flip', function (e) {
+      at = e.data; label(); preload(at + 2); preload(at + 3);
+      box.classList.add('is-used'); // 한 번 넘기면 안내 문구를 숨긴다
+    });
   }
 
   /* ---------- 휴대폰: 가벼운 밀기 ---------- */
@@ -163,9 +181,16 @@
     if (!pages.length) return;
     box.setAttribute('aria-label', (opts.title || '기획서') + ' 넘겨 보기');
     teardown();
-    stage.style.setProperty('--ratio', (opts.w || 16) + ' / ' + (opts.h || 9));
     mode = reduce && reduce.matches ? 'light' : 'flip';
+    spread = mode === 'flip' && !(light && light.matches);
+    var pw = opts.w || 16, ph = opts.h || 9, k = spread ? 2 : 1;
+    stage.style.setProperty('--ratio', (pw * k) + ' / ' + ph);
+    stage.style.setProperty('--r', (pw * k / ph).toFixed(4));
+    stage.classList.remove('is-front', 'is-back');
     box.classList.toggle('is-flip', mode === 'flip');
+    box.classList.toggle('is-spread', spread);
+    box.classList.remove('is-used');
+    hint.textContent = spread ? '페이지를 누르거나 모서리를 끌어서 넘기세요' : '옆으로 밀거나 페이지를 눌러서 넘기세요';
     label(); preload(1);
     returnFocus = opts.opener || document.activeElement;
     box.hidden = false;
