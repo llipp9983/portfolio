@@ -151,13 +151,6 @@
       thumb.dataset.title = v.title;
       thumb.setAttribute('aria-label', v.title + (has ? ' 영상 재생' : ', 영상 준비 중'));
       thumb.appendChild(buildMedia({ poster: v.poster, preview: v.preview, title: v.category, alt: v.title, kind: 'video', index: i + 1 }));
-      // 마우스를 올리면 바뀌는 두 번째 장면 (세로 카드 이미지)
-      if (filled(v.card) && v.card !== v.poster) {
-        var alt = el('img', 'clip__alt');
-        alt.alt = ''; alt.loading = 'lazy'; alt.decoding = 'async'; alt.src = v.card;
-        thumb.querySelector('.media').appendChild(alt);
-        art.classList.add('has-alt');
-      }
       var badge = el('span', 'clip__badge');
       badge.setAttribute('aria-hidden', 'true');
       badge.appendChild(playIcon());
