@@ -1,9 +1,9 @@
 /* 이미지 보기 창: 그림을 누르면 새 창 대신 이 페이지 안에서 크게 본다.
-   - 프로젝트 상세(project.html)의 그림·기획서 한눈에 보기, 작업 전체(works.html) 상세의 그림에 붙는다.
+   - 프로젝트 상세(project.html)의 그림, 작업 전체(works.html) 상세의 그림에 붙는다.
    - 좌우 버튼, 키보드(← → Esc), 휴대폰은 옆으로 밀어서 넘기기.
    - 그림을 누르면 원래 크기로 확대해 스크롤로 살펴보고, 다시 누르면 화면에 맞춘다. */
 (function (RD) {
-  var SELECTOR = '.pfig img, .detail__images img, .pdeck img';
+  var SELECTOR = '.pfig img, .detail__images img';
   var box, stage, pic, cap, count, prevBtn, nextBtn, closeBtn;
   var list = [], at = 0, returnFocus = null;
 
@@ -132,7 +132,7 @@
       return (n.closest('[data-viewer-group]') || null) === (img.closest('[data-viewer-group]') || null);
     });
     var items = imgs.map(function (n) {
-      var a = n.closest('a.pfig__zoom, a.pdeck__link');
+      var a = n.closest('a.pfig__zoom');
       return { src: a ? a.href : (n.currentSrc || n.src), alt: n.alt };
     });
     open(items, imgs.indexOf(img), link || img);
