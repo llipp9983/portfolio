@@ -2,8 +2,8 @@
    - 모든 기기: StPageFlip(js/vendor/page-flip.browser.js, MIT)으로 종이가 말리며 넘어가는 효과.
      표지와 마지막 장은 단단한 표지처럼, 안쪽 장은 모서리부터 휘어 넘어간다.
      라이브러리는 책을 처음 열 때만 불러온다.
-   - 컴퓨터: 두 쪽이 펼쳐진 책. 표지만 있을 때는 책이 가운데로 오고, 열면 펼쳐진다.
-   - 휴대폰·좁은 화면: 한 쪽씩, 같은 효과를 가볍게 (넘김 시간 짧게, 그림자 옅게, 모서리 미리보기 없음)
+   - 모든 기기에서 한 번에 한 쪽씩 본다.
+   - 휴대폰·좁은 화면: 같은 효과를 가볍게 (넘김 시간 짧게, 그림자 옅게, 모서리 미리보기 없음)
    - 움직임 줄이기 설정이거나 라이브러리를 못 불러오면 가볍게 옆으로 바뀐다.
    - 다음/이전 버튼, ← → 키, Esc, 컴퓨터는 페이지를 누르거나 모서리를 끌어서, 휴대폰은 옆으로 밀어서. */
 (function (RD) {
@@ -113,7 +113,7 @@
     var root = el('div', 'book__flip');
     stage.appendChild(root);
     var w = opts.w || 1536, h = opts.h || 864;
-    var small = !spread; // 휴대폰·좁은 화면은 한 쪽씩 가볍게
+    var small = light && light.matches; // 휴대폰·좁은 화면은 가볍게
     pf = new window.St.PageFlip(root, {
       width: w, height: h,
       size: 'stretch', autoSize: false,
@@ -182,7 +182,7 @@
     box.setAttribute('aria-label', (opts.title || '기획서') + ' 넘겨 보기');
     teardown();
     mode = reduce && reduce.matches ? 'light' : 'flip';
-    spread = mode === 'flip' && !(light && light.matches);
+    spread = false; // 한 번에 한 쪽씩 (두 쪽 펼침 코드는 남겨 둔다)
     var pw = opts.w || 16, ph = opts.h || 9, k = spread ? 2 : 1;
     stage.style.setProperty('--ratio', (pw * k) + ' / ' + ph);
     stage.style.setProperty('--r', (pw * k / ph).toFixed(4));
@@ -190,7 +190,7 @@
     box.classList.toggle('is-flip', mode === 'flip');
     box.classList.toggle('is-spread', spread);
     box.classList.remove('is-used');
-    hint.textContent = spread ? '페이지를 누르거나 모서리를 끌어서 넘기세요' : '옆으로 밀거나 페이지를 눌러서 넘기세요';
+    hint.textContent = light && light.matches ? '옆으로 밀거나 페이지를 눌러서 넘기세요' : '페이지를 누르거나 모서리를 끌어서 넘기세요';
     label(); preload(1);
     returnFocus = opts.opener || document.activeElement;
     box.hidden = false;
