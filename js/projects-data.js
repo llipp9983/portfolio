@@ -16,6 +16,7 @@
    - mockups: 완성 단계 아래에 넣는 적용 목업 [{ src, caption, w, h }] (첫 장은 넓게)
    - gallery, galleryTitle: 완성 단계에 넣는 작업 이미지 목록과 그 제목 (shots('번호', 크기들)로 만들 수 있음)
    - site, siteLabel: 실제 사이트 주소와 버튼 글자 (기본 '사이트 보기'), vertical: 세로 영상이면 true
+   - ai: true 이면 썸네일에 'AI 제작' 스티커를 붙이고, 첫 화면 정보에 제작 방식을 적음
    - feature: true 이면 메인에서 첫 작업처럼 크게 보여 줌
    - note: 작은 안내 문구 */
 window.PROJECTS = [
@@ -304,6 +305,7 @@ window.PROJECTS = [
   },
   {
     id: 'modernhc-web',
+    ai: true,
     name: '모던에이치씨 기업 홈페이지',
     field: '웹디자인',
     line: '',
@@ -313,6 +315,7 @@ window.PROJECTS = [
     final: { src: 'assets/work/modernhc-web.webp', w: 1254, h: 1254 },
     video: '',
     facts: [['분야', '웹디자인, 구축'], ['페이지', '회사소개, 상품안내, 온라인문의, 고객센터'], ['구현', 'HTML, CSS']],
+    note: 'AI를 활용해 제작했고, 기획과 구성은 모두 직접 했습니다.',
     galleryTitle: '페이지 화면',
     gallery: shots('33', [[1200, 1200], [1200, 1739], [1200, 1333], [1200, 959], [1200, 1164]]),
     steps: [
@@ -335,7 +338,7 @@ window.PROJECTS = [
       },
       {
         name: '웹 구현',
-        lead: 'HTML과 CSS로 실제 웹페이지를 만들었습니다.',
+        lead: '직접 짠 구성대로, AI를 활용해 HTML과 CSS로 실제 웹페이지를 만들었습니다.',
         text: '페이지 간 디자인 톤과 레이아웃은 통일하고, 페이지마다 목적에 맞게 콘텐츠 구조를 나눠 쓰기 쉽고 관리하기 쉽게 했습니다.'
       }
     ],
@@ -381,10 +384,12 @@ window.PROJECTS = [
   },
   {
     id: 'noden-web',
+    ai: true,
     name: 'NODEN 웹사이트',
     field: '웹디자인, AI 활용',
     line: '',
-    summary: '스마트 워크스페이스 디바이스 브랜드 NODEN을 주제로, 브랜드 선정부터 실제 웹사이트 제작까지 AI를 활용해 진행한 프로젝트입니다.',
+    summary: '스마트 워크스페이스 디바이스 브랜드 NODEN을 주제로 브랜드 선정부터 사이트 구성까지 직접 기획하고, AI를 활용해 실제 웹사이트로 만든 프로젝트입니다.',
+    note: 'AI를 활용해 제작했고, 기획과 구성은 모두 직접 했습니다.',
     cover: 'assets/work/noden-web.webp',
     ratio: '1 / 1',
     final: { src: 'assets/work/noden-web.webp', w: 1254, h: 1254 },
@@ -408,7 +413,7 @@ window.PROJECTS = [
         name: '웹 구현',
         lead: '스크롤 애니메이션과 인터랙션을 넣어, 시안이 아니라 실제로 둘러볼 수 있는 반응형 홈페이지로 만들었습니다.',
         points: [
-          { h: 'AI 활용', items: ['브랜드 아이디어, 기획서 작성, 콘텐츠 구조 설계', '카피라이팅, UI 구성, 이미지와 그래픽 제작', 'HTML·CSS·JavaScript 웹 구현'] }
+          { h: 'AI 활용', items: ['직접 정한 기획과 구성을 바탕으로 기획서 정리, 콘텐츠 구조 작성', '카피라이팅, UI 구성, 이미지와 그래픽 제작', 'HTML·CSS·JavaScript 웹 구현'] }
         ]
       }
     ],

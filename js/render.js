@@ -205,6 +205,7 @@
       li.setAttribute('data-tilt', '');
       li.dataset.type = web ? 'Web' : 'Editorial';
       var media = buildMedia({ poster: d.image, kind: 'print', alt: d.title });
+      if (d.ai && RD.aiSticker) media.appendChild(RD.aiSticker());
       var wrap = media;
       if (filled(d.link)) {
         wrap = el('a');

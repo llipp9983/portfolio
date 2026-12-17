@@ -58,6 +58,7 @@
         var play = el('span', 'proj__play', '영상');
         media.appendChild(play);
       }
+      if (p.ai && RD.aiSticker) media.appendChild(RD.aiSticker());
       a.appendChild(media);
 
       var body = el('div', 'proj__body');

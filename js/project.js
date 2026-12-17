@@ -42,9 +42,11 @@
   copy.appendChild(h1);
   if (p.line) copy.appendChild(el('p', 'phero__line', p.line));
   if (p.summary) copy.appendChild(el('p', 'phero__summary', p.summary));
-  if (p.facts && p.facts.length) {
+  var facts = (p.facts || []).slice();
+  if (p.ai) facts.push(['제작', 'AI 활용 (기획과 구성은 직접)']);
+  if (facts.length) {
     var dl = el('dl', 'phero__facts');
-    p.facts.forEach(function (f) {
+    facts.forEach(function (f) {
       var row = el('div');
       row.appendChild(el('dt', null, f[0]));
       row.appendChild(el('dd', null, f[1]));
@@ -61,6 +63,7 @@
   var art = el('figure', 'phero__art');
   if (p.final && p.final.src) art.appendChild(img(p.final.src, p.name + ' 완성 이미지', p.final.w, p.final.h, true));
   art.style.setProperty('--ratio', p.ratio || '4 / 5');
+  if (p.ai && RD.aiSticker) art.appendChild(RD.aiSticker());
   hero.appendChild(art);
   root.appendChild(hero);
 

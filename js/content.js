@@ -177,9 +177,9 @@ window.CONTENT = {
   design: [
     { title: '리얼스윔 아카데미 홈페이지', type: 'Web', image: 'assets/work/realswim-web.webp', link: 'works.html#w32' },
     { title: '모던위생복 제품 카탈로그 (34쪽)', type: 'Editorial', image: 'assets/work/catalog.webp', link: 'works.html#w39' },
-    { title: 'NODEN 웹사이트 (AI로 기획·제작)', type: 'Web', image: 'assets/work/noden-web.webp', link: 'works.html#w44' },
+    { title: 'NODEN 웹사이트', ai: true, type: 'Web', image: 'assets/work/noden-web.webp', link: 'works.html#w44' },
     { title: 'PRO PROW 안전화 4단 리플렛', type: 'Editorial', image: 'assets/work/proprow-leaflet.webp', link: 'works.html#w10' },
-    { title: '모던에이치씨 기업 홈페이지', type: 'Web', image: 'assets/work/modernhc-web.webp', link: 'works.html#w33' },
+    { title: '모던에이치씨 기업 홈페이지', ai: true, type: 'Web', image: 'assets/work/modernhc-web.webp', link: 'works.html#w33' },
     { title: '코오롱글로벌 안전화 잡지 광고', type: 'Editorial', image: 'assets/work/kolon-magazine.webp', link: 'works.html#w17' },
     { title: '반도아이비플래닛 홈페이지', type: 'Web', image: 'assets/work/bando-web.webp', link: 'works.html#w29' }
   ],

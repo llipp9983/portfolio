@@ -100,7 +100,18 @@
     return Math.max(0, Math.min(1, Math.round((p - start) / w * 1000) / 1000));
   }
 
-  var api = { youtubeId: youtubeId, parseCount: parseCount, formatCount: formatCount, bandItems: bandItems, wordLevel: wordLevel, list: list, arcCopies: arcCopies, isFilled: isFilled, sourceType: sourceType, toEmbed: toEmbed, pad2: pad2, arcCard: arcCard };
+  /* AI로 만든 작업의 썸네일 스티커와 안내 문구 (데이터에 ai: true) */
+  var AI_NOTE = 'AI를 활용해 제작했고, 기획과 구성은 모두 직접 했습니다.';
+  function aiSticker() {
+    if (typeof document === 'undefined') return null;
+    var s = document.createElement('span');
+    s.className = 'ai-sticker';
+    s.textContent = 'AI 제작';
+    s.title = AI_NOTE;
+    return s;
+  }
+
+  var api = { aiNote: AI_NOTE, aiSticker: aiSticker, youtubeId: youtubeId, parseCount: parseCount, formatCount: formatCount, bandItems: bandItems, wordLevel: wordLevel, list: list, arcCopies: arcCopies, isFilled: isFilled, sourceType: sourceType, toEmbed: toEmbed, pad2: pad2, arcCard: arcCard };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.RD = Object.assign(root.RD || {}, api);
 })(this);
