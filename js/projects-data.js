@@ -13,6 +13,7 @@
        text(문단), quote(큰 문구), swatches(색 [{name, hex}]), images([{src, caption, w, h}]),
        points([{h: 소제목, items: [...]}]), notes(그림 옆 메모 목록)
    - compare: 완성 단계에서 완성본과 겹쳐 보여 줄 스케치 그림 (없으면 ''), finalLead: 완성 단계 한 줄 요약
+   - mockups: 완성 단계 아래에 넣는 적용 목업 [{ src, caption, w, h }] (첫 장은 넓게)
    - note: 작은 안내 문구 */
 window.PROJECTS = [
   {
@@ -76,6 +77,11 @@ window.PROJECTS = [
       }
     ],
     compare: 'assets/projects/sony/sketch-frame.webp',
+    mockups: [
+      { src: 'assets/projects/sony/mockup-station.webp', caption: '역사 벽면 광고판', w: 1536, h: 1024 },
+      { src: 'assets/projects/sony/mockup-print.webp', caption: '인쇄물', w: 1536, h: 1024 },
+      { src: 'assets/projects/sony/mockup-gallery.webp', caption: '전시장 라이트박스', w: 1536, h: 1024 }
+    ],
     finalLead: '스케치에서 정한 배치대로 로고와 세 단어, 크기가 다른 초점 사각형 세 개, 두 줄 문구를 넣어 완성했습니다.'
   }
 ];

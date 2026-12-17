@@ -184,6 +184,15 @@
     } else if (!yt && p.final && p.final.src) {
       body.appendChild(figure({ src: p.final.src, caption: '', w: p.final.w, h: p.final.h }, 'pfig pfig--final'));
     }
+    /* 적용 목업: 첫 장은 넓게, 나머지는 두 칸씩 */
+    if (p.mockups && p.mockups.length) {
+      var mk = el('div', 'pmock');
+      mk.appendChild(el('h3', 'pmock__title', '적용 목업'));
+      var grid = el('div', 'pmock__grid');
+      p.mockups.forEach(function (f) { grid.appendChild(figure(f)); });
+      mk.appendChild(grid);
+      body.appendChild(mk);
+    }
   }
 
   if (p.note) root.appendChild(el('p', 'pnote', p.note));
