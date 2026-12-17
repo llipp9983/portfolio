@@ -77,6 +77,20 @@ window.CONTENT = {
       full: 'https://youtu.be/yADUw7Exmyk'
     },
     {
+      id: 'sony-a7c2',
+      title: 'Sony α7C II 콘셉트 광고',
+      category: 'AI Spec Ad',
+      year: '2026',
+      ai: true,
+      role: ['기획', '조사', 'AI 영상 생성', '컷 편집'],
+      tools: ['AI 영상 생성 도구'],
+      intent: '골목을 함께 걷던 친구가 돌아보며 웃는 순간을 사진으로 남기는 51초 광고입니다. 기획과 조사는 직접 했고, 영상은 전체를 AI로 생성한 뒤 일부 컷 편집과 로고 추가를 직접 했습니다.',
+      poster: 'assets/posters/sony-a7c2-frame.webp',
+      card: 'assets/posters/sony-a7c2-card.webp',
+      preview: '',
+      full: 'https://youtu.be/o9B6yl5pgTo'
+    },
+    {
       id: 'brand-film',
       aiFootage: true,
       title: '모던위생복 브랜드 홍보영상',

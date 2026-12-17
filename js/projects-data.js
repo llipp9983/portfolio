@@ -24,6 +24,85 @@
    - note: 작은 안내 문구 */
 window.PROJECTS = [
   {
+    id: 'sony-a7c2',
+    ai: true,
+    name: 'Sony α7C II 콘셉트 광고',
+    field: '영상, 콘셉트 광고',
+    line: 'TAKE A MOMENT',
+    summary: '광고 제작사 러브앤머니의 연출 방식을 분석하고, 그 방식으로 Sony α7C II의 카피와 라디오 · TV 광고를 기획했습니다. 친구가 돌아보며 웃는 평범한 순간을 사진으로 남기는 51초 영상입니다.',
+    cover: 'assets/projects/sony-cf/cover.webp',
+    ratio: '16 / 9',
+    final: { src: 'assets/projects/sony-cf/final.webp', w: 1280, h: 720 },
+    video: 'https://youtu.be/o9B6yl5pgTo',
+    deck: { title: '광고 제작 기획서', src: 'assets/projects/sony-cf/deck-', pages: 39, w: 1536, h: 864 },
+    facts: [['분야', '콘셉트 광고 (Sony α7C II)'], ['길이', '51초, 16:9'], ['타깃', '20~30대 카메라 입문자, 취미 촬영자'], ['AI 활용', '영상 전체 생성'], ['역할', '기획, 조사, 일부 컷 편집, 로고 추가']],
+    note: 'Sony의 공식 광고가 아닌, 직접 기획한 콘셉트 광고입니다. 기획과 조사는 직접 했고, 영상은 전체를 AI로 생성한 뒤 일부 컷 편집과 로고 추가를 직접 했습니다.',
+    steps: [
+      {
+        name: '제작사 분석',
+        lead: '일상적인 상황에서 인물의 감정을 쌓아 가는 연출과 IT 기기 광고 경험을 기준으로 러브앤머니를 Sony 광고 제작사로 골랐습니다.',
+        wide: true,
+        points: [
+          { h: '대표 광고 유형', items: ['시네마틱 내러티브와 반전 드라마', 'IT 기기 사용 경험, 신제품 출시와 사전예약, 기술 콘셉트와 시각적 비유'] },
+          { h: '감독의 연출 특징', items: ['익숙한 상황으로 감정 이입', '복선을 쌓아 완성하는 반전', '기술을 익숙한 사물로 시각화'] },
+          { h: '제작 스타일', items: ['일상에서 시작하는 시네마틱 스토리텔링', 'Sony에 적용: 걷다가 남기고 싶은 표정을 발견하고 카메라를 드는 흐름'] }
+        ],
+        images: [{ src: 'assets/projects/sony-cf/deck-04.webp', caption: '광고 제작사, 러브앤머니', w: 1536, h: 864 },
+          { src: 'assets/projects/sony-cf/deck-05.webp', caption: '대표 광고물 유형과 작품 사례', w: 1536, h: 864 },
+          { src: 'assets/projects/sony-cf/deck-06.webp', caption: '소속 핵심 감독 분석', w: 1536, h: 864 }],
+        cols: 3
+      },
+      {
+        name: '연출 · 카피 · 음향 분석',
+        lead: '분석작 SK하이닉스 〈HOME〉을 장면, 카피, 영상과 음향으로 나눠 효과와 한계를 정리했습니다.',
+        wide: true,
+        points: [
+          { h: '장면 구성', items: ['도입, 갈등, 반전, 귀결의 네 구간', '명절 귀향 이야기가 ‘반도체의 고향’ 도착으로 뒤집히는 구조'] },
+          { h: '카피', items: ['핵심 슬로건 “반도체의 고향 도착”', '‘고향’의 의미 전환, 화면과 카피의 결합, 짧은 도착 문구'] },
+          { h: '영상과 음향', items: ['화면은 표정을, 소리는 길을 알려 준다', '한계: 기능과 성능 전달이 약함. Sony 광고는 촬영 모습과 찍은 사진으로 잇기로'] }
+        ],
+        images: [{ src: 'assets/projects/sony-cf/deck-10.webp', caption: '장면 단위 연출 요소 분석', w: 1536, h: 864 },
+          { src: 'assets/projects/sony-cf/deck-14.webp', caption: '대표 카피와 메시지 유형', w: 1536, h: 864 },
+          { src: 'assets/projects/sony-cf/deck-19.webp', caption: '장면 단위 영상과 음향 요소', w: 1536, h: 864 }],
+        cols: 3
+      },
+      {
+        name: '카피라이팅',
+        lead: '감성 편은 ‘그 사진’을, 이성 편은 ‘어떻게 찍혔는지’를 말하도록 두 가지 카피를 썼습니다.',
+        wide: true,
+        points: [
+          { h: '감성적 소구', items: ['헤드라인 “오늘도 평범한 날인 줄 알았다.”', '슬로건 “별일 없던 오늘, 오래 남을 한 장.”'] },
+          { h: '이성적 소구', items: ['헤드라인 “가볍게 들고 나가고, 움직이는 인물에 초점을 맞추다.”', '약 514g, 실시간 인식 AF, 약 3,300만 화소 풀프레임을 장면마다 하나씩'] },
+          { h: '보완점', items: ['한 장면에 한 가지 기능만', '무게 자막 아래에 ‘배터리 및 메모리 카드 포함, 렌즈 제외’ 표기'] }
+        ],
+        images: [{ src: 'assets/projects/sony-cf/deck-24.webp', caption: '감성적 소구 카피 시안', w: 1536, h: 864 },
+          { src: 'assets/projects/sony-cf/deck-27.webp', caption: '핵심 논리 구조, 기능을 일상 장면에', w: 1536, h: 864 },
+          { src: 'assets/projects/sony-cf/deck-28.webp', caption: '이성적 소구 카피 시안', w: 1536, h: 864 }],
+        cols: 3
+      },
+      {
+        name: '라디오 광고',
+        lead: '화면 없이도 외출, 산책, 촬영, 다시 보기가 들리도록 30초 라디오 스크립트를 썼습니다.',
+        flow: ['도입 · 평범한 외출', '전개 · 웃음과 셔터음', '설득 · 사진으로 남은 표정', '마무리 · 브랜드 각인'],
+        text: '지퍼와 현관문 소리로 외출을, 발소리와 친구 목소리로 산책을 그립니다. 친구가 웃는 순간 음악을 낮추고 셔터음을 한 번 넣어 사진을 찍는 순간을 들려줍니다.',
+        images: [{ src: 'assets/projects/sony-cf/deck-31.webp', caption: '기획 의도와 청각 연출 포인트', w: 1536, h: 864 },
+          { src: 'assets/projects/sony-cf/deck-32.webp', caption: '30초 라디오 광고 스크립트', w: 1536, h: 864 }]
+      },
+      {
+        name: 'TV 광고 콘티',
+        lead: '60초, 열 장면의 콘티로 장면마다 인물, 구도, 자막, 대사, 소리를 정했습니다.',
+        flow: ['현관, 지퍼 소리', '카메라를 가방에', '햇빛 드는 골목', '“뭐 해? 얼른 와.”', '실시간 인식 AF', '돌아보며 웃는 얼굴', '나란히 멀어지는 두 사람', '그 사진을 다시 보다', '별일 없던 오늘', 'Sony α7C II'],
+        text: '무게는 외출 준비 장면에, 초점 기능은 친구가 돌아서는 장면에, 센서 사양은 촬영 결과를 확인하는 장면에 배치했습니다.',
+        cols: 2,
+        images: [{ src: 'assets/projects/sony-cf/deck-35.webp', caption: 'TV 광고 콘티 개요', w: 1536, h: 864 },
+          { src: 'assets/projects/sony-cf/deck-36.webp', caption: '콘티 한눈에 보기', w: 1536, h: 864 },
+          { src: 'assets/projects/sony-cf/deck-37.webp', caption: '장면별 콘티 S#01~05', w: 1536, h: 864 },
+          { src: 'assets/projects/sony-cf/deck-38.webp', caption: '장면별 콘티 S#06~10', w: 1536, h: 864 }]
+      }
+    ],
+    finalLead: '가방에 카메라를 챙겨 나선 골목에서 친구가 돌아보며 웃고, 그날 저녁 그 사진을 다시 보며 “별일 없던 오늘, 오래 남을 한 장.”으로 닫습니다. 콘티를 바탕으로 영상 전체를 AI로 생성했고, 일부 컷 편집과 로고 추가는 직접 했습니다.'
+  },
+  {
     id: 'songdo-vlog',
     name: '어느 날, 송도',
     field: '영상, 시네마틱 브이로그',
