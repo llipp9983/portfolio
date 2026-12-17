@@ -86,6 +86,38 @@
   hero.appendChild(art);
   root.appendChild(hero);
 
+  /* PPT 같은 기획서: 과정 설명 전에 전체 장을 한눈에 (누르면 보기 창에서 넘겨 본다) */
+  if (p.deck && p.deck.pages) {
+    var dk = p.deck, pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var deck = el('section', 'pdeck');
+    deck.setAttribute('aria-label', dk.title + ' 전체');
+    deck.setAttribute('data-viewer-group', '');
+    var dh = el('div', 'pdeck__head');
+    var dt = el('div');
+    dt.appendChild(el('h2', 'pdeck__title', dk.title + ' 한눈에 보기'));
+    dt.appendChild(el('p', 'pdeck__sub', '전체 ' + dk.pages + '장. 장을 누르면 크게 넘겨 볼 수 있습니다.'));
+    dh.appendChild(dt);
+    var all = el('button', 'btn btn--ink pdeck__all', '처음부터 넘겨 보기');
+    all.type = 'button';
+    dh.appendChild(all);
+    deck.appendChild(dh);
+    var grid = el('ol', 'pdeck__grid');
+    for (var n = 1; n <= dk.pages; n++) {
+      var li = el('li', 'pdeck__item');
+      var a = el('a', 'pdeck__link');
+      a.href = dk.src + pad(n) + '.webp';
+      a.setAttribute('aria-label', dk.title + ' ' + n + '쪽 크게 보기');
+      var t = img(dk.src + pad(n) + '-s.webp', dk.title + ' ' + n + '쪽', 480, 270);
+      a.appendChild(t);
+      li.appendChild(a);
+      li.appendChild(el('span', 'pdeck__no', pad(n)));
+      grid.appendChild(li);
+    }
+    deck.appendChild(grid);
+    all.addEventListener('click', function () { var f = grid.querySelector('img'); if (f) f.click(); });
+    root.appendChild(deck);
+  }
+
   /* 과정 단계 목록 (위에 붙어 따라오며 지금 읽는 단계를 표시) */
   var steps = (p.steps || []).concat([{ name: '완성', final: true, lead: p.finalLead }]);
   var nav = el('nav', 'psteps');

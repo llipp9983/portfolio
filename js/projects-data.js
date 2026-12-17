@@ -13,6 +13,8 @@
        text(문단), quote(큰 문구), swatches(색 [{name, hex}]), images([{src, caption, w, h}]),
        points([{h: 소제목, items: [...]}]), notes(그림 옆 메모 목록), flow(구성 순서 목록),
        wide(true 이면 분석 아래에 그림을 넓게), cols(그림 한 줄 개수)
+     deck: PPT 같은 기획서 전체를 첫 화면 아래에 한눈에 ({ title, src: 'assets/.../deck-', pages, w, h }
+       → deck-01.webp ~ 원본, deck-01-s.webp ~ 작은 그림)
    - compare: 완성 단계에서 완성본과 겹쳐 보여 줄 스케치 그림 (없으면 ''), finalLead: 완성 단계 한 줄 요약
    - mockups: 완성 단계 아래에 넣는 적용 목업 [{ src, caption, w, h }] (첫 장은 넓게)
    - gallery, galleryTitle: 완성 단계에 넣는 작업 이미지 목록과 그 제목 (shots('번호', 크기들)로 만들 수 있음)
@@ -31,6 +33,7 @@ window.PROJECTS = [
     ratio: '16 / 9',
     final: { src: 'assets/projects/bexco/final.webp', w: 1280, h: 720 },
     video: 'https://youtu.be/6QkhIPVqNLU',
+    deck: { title: '제작 기획서', src: 'assets/projects/bexco/deck-', pages: 19, w: 1536, h: 864 },
     facts: [['분야', '브이로그 영상'], ['길이', '2분 15초, 92컷, 16:9'], ['촬영', 'Galaxy S21, 핸드헬드'], ['장소', '부산 벡스코 제1전시장 3홀'], ['역할', '기획, 촬영, 편집']],
     note: '기획, 촬영, 편집을 모두 직접 했습니다.',
     steps: [
@@ -44,7 +47,7 @@ window.PROJECTS = [
           { h: '사운드', items: ['내레이션 없이 음악과 현장음', '따르는 소리, 부스의 웅성거림, 철판 소리를 음악 사이에 살림'] },
           { h: '하지 않는 것', items: ['술 평점과 순위', '내 얼굴과 소감 자막', '과장된 홍보 문구'] }
         ],
-        images: [{ src: 'assets/projects/bexco/plan-03.webp', caption: '기획서, 기획 의도', w: 1536, h: 864 }]
+        images: [{ src: 'assets/projects/bexco/deck-03.webp', caption: '기획서, 기획 의도', w: 1536, h: 864 }]
       },
       {
         name: '레퍼런스 분석',
@@ -55,18 +58,18 @@ window.PROJECTS = [
           { h: '2025 Seoul Bar & Spirits Show Highlight', items: ['내레이션 없이 음악 비트로 편집한 사람 중심 영상', '가져올 것: 렌즈를 향한 건배, 1초 단위 비트 편집'] },
           { h: 'Whisky Live Germany 2025 Aftermovie', items: ['따르는 매크로 슬로모션으로 열고 수치를 자막으로', '가져올 것: 매크로 오프닝, 수치 자막, 인터뷰 한 마디'] }
         ],
-        images: [{ src: 'assets/projects/bexco/plan-04.webp', caption: '기획서, 레퍼런스 분석', w: 1536, h: 864 }]
+        images: [{ src: 'assets/projects/bexco/deck-04.webp', caption: '기획서, 레퍼런스 분석', w: 1536, h: 864 }]
       },
       {
         name: '스토리보드',
         lead: '답사 전에 24컷 러프 콘티를 그려 도착부터 시음, 엔딩 크레딧까지 구도와 소리를 정했습니다.',
         cols: 2,
-        images: [{ src: 'assets/projects/bexco/plan-13.webp', caption: '01–04 벡스코 바깥에서 시작', w: 1536, h: 864 },
-          { src: 'assets/projects/bexco/plan-14.webp', caption: '05–08 게이트를 지나 박람회 안으로', w: 1536, h: 864 },
-          { src: 'assets/projects/bexco/plan-15.webp', caption: '09–12 술과 부스 둘러보기', w: 1536, h: 864 },
-          { src: 'assets/projects/bexco/plan-16.webp', caption: '13–16 첫 시음', w: 1536, h: 864 },
-          { src: 'assets/projects/bexco/plan-17.webp', caption: '17–20 다른 가게에서 한 번 더', w: 1536, h: 864 },
-          { src: 'assets/projects/bexco/plan-18.webp', caption: '21–24 마지막 잔과 엔딩 크레딧', w: 1536, h: 864 }]
+        images: [{ src: 'assets/projects/bexco/deck-13.webp', caption: '01–04 벡스코 바깥에서 시작', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/deck-14.webp', caption: '05–08 게이트를 지나 박람회 안으로', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/deck-15.webp', caption: '09–12 술과 부스 둘러보기', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/deck-16.webp', caption: '13–16 첫 시음', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/deck-17.webp', caption: '17–20 다른 가게에서 한 번 더', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/deck-18.webp', caption: '21–24 마지막 잔과 엔딩 크레딧', w: 1536, h: 864 }]
       },
       {
         name: '촬영과 연출',
@@ -79,16 +82,16 @@ window.PROJECTS = [
           { h: '간판으로 소개', items: ['자막 대신 현수막과 간판, 메뉴판으로 부스를 알림', '그래픽은 처음과 끝의 타이틀 두 번뿐 (Barlow Condensed, 흰 글자)'] },
           { h: '먹거리로 마무리', items: ['철판, 어묵, 디저트 진열대를 가까이에서', '지글거리는 소리를 살리고 밖으로 나와 햇살로 끝냄'] }
         ],
-        images: [{ src: 'assets/projects/bexco/plan-07.webp', caption: '기획서, 촬영과 편집', w: 1536, h: 864 },
-          { src: 'assets/projects/bexco/plan-08.webp', caption: '기획서, 타이틀과 화면 속 글자', w: 1536, h: 864 }]
+        images: [{ src: 'assets/projects/bexco/deck-07.webp', caption: '기획서, 촬영과 편집', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/deck-08.webp', caption: '기획서, 타이틀과 화면 속 글자', w: 1536, h: 864 }]
       },
       {
         name: '편집 구성',
         lead: '완성본을 실제로 걸은 동선에 따라 일곱 구간, 92컷으로 나눴습니다.',
         flow: ['오프닝과 도착', '부스 탐색', '시음과 사람들', '브랜드 부스', '와인 · 위스키 · 우리술', '하이볼과 먹거리', '엔딩'],
         text: '오프닝은 2~4초로 천천히, 부스 탐색은 0.6초 컷까지 당기고 이후 1~2초를 유지합니다. 위스키 매크로의 호박빛으로 시작해 박람회 일정 현수막 위 같은 타이틀로 끝나도록 처음과 끝을 맞췄습니다.',
-        images: [{ src: 'assets/projects/bexco/plan-09.webp', caption: '2분 15초, 92컷의 흐름', w: 1536, h: 864 },
-          { src: 'assets/projects/bexco/plan-10.webp', caption: '92컷을 한눈에', w: 1536, h: 864 }]
+        images: [{ src: 'assets/projects/bexco/deck-09.webp', caption: '2분 15초, 92컷의 흐름', w: 1536, h: 864 },
+          { src: 'assets/projects/bexco/deck-10.webp', caption: '92컷을 한눈에', w: 1536, h: 864 }]
       },
       {
         name: '현장에서 바뀐 것',
@@ -101,7 +104,7 @@ window.PROJECTS = [
           { h: '세미나와 바텐더 쇼', items: ['촬영하지 못해 시즌 장식과 먹거리 부스로 채움'] },
           { h: '엔딩', items: ['저녁 외관 대신 겨울 햇살, 일정 현수막, 타이틀 순으로', '낮 촬영에 맞춰 변경'] }
         ],
-        images: [{ src: 'assets/projects/bexco/plan-11.webp', caption: '기획서, 현장에서 바뀐 것', w: 1536, h: 864 }]
+        images: [{ src: 'assets/projects/bexco/deck-11.webp', caption: '기획서, 현장에서 바뀐 것', w: 1536, h: 864 }]
       }
     ],
     finalLead: '위스키 매크로로 열고, 부스를 걷는 92컷의 몽타주를 지나, 박람회 일정 현수막 위 같은 타이틀로 끝냅니다.'
