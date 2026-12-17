@@ -8,7 +8,7 @@
    - 다음/이전 버튼, ← → 키, Esc, 컴퓨터는 페이지를 누르거나 모서리를 끌어서, 휴대폰은 옆으로 밀어서. */
 (function (RD) {
   var LIB = 'js/vendor/page-flip.browser.js';
-  var box, stage, count, cap, hint, prevBtn, nextBtn, closeBtn, spread = false;
+  var box, stage, count, cap, hint, prevBtn, nextBtn, closeBtn, thumbs, spread = false;
   var pages = [], at = 0, opts = {}, returnFocus = null;
   var mode = 'light';           // 'flip' (컴퓨터) | 'light' (휴대폰, 움직임 줄이기)
   var pf = null, base = null, busy = false, libPromise = null;
@@ -46,6 +46,14 @@
     closeBtn = el('button', 'book__x'); closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', '닫기');
     top.appendChild(cap); top.appendChild(closeBtn);
     box.appendChild(top);
+    /* 위: 각 쪽으로 바로 가는 작은 그림 줄 */
+    thumbs = el('nav', 'book__thumbs');
+    thumbs.setAttribute('aria-label', '쪽 바로 가기');
+    thumbs.addEventListener('click', function (e) {
+      var b = e.target.closest('.book__thumb');
+      if (b) jump(+b.dataset.i);
+    });
+    box.appendChild(thumbs);
     stage = el('div', 'book__stage');
     box.appendChild(stage);
     var ctrl = el('div', 'book__ctrl');
@@ -86,9 +94,38 @@
     cap.textContent = opts.title || '';
     prevBtn.disabled = at === 0;
     nextBtn.disabled = right >= last;
+    var cur = thumbs.querySelector('.is-on');
+    if (cur) { cur.classList.remove('is-on'); cur.removeAttribute('aria-current'); }
+    var on = thumbs.children[at];
+    if (on) {
+      on.classList.add('is-on'); on.setAttribute('aria-current', 'page');
+      /* 지금 쪽이 줄 가운데쯤 오게 */
+      thumbs.scrollTo({ left: on.offsetLeft - (thumbs.clientWidth - on.offsetWidth) / 2, behavior: box.hidden ? 'auto' : 'smooth' });
+    }
     if (spread) {
       stage.classList.toggle('is-front', at === 0);                 // 표지만: 오른쪽 한 쪽 → 가운데로
       stage.classList.toggle('is-back', left === last && last % 2 === 1); // 뒤표지만: 왼쪽 한 쪽 → 가운데로
+    }
+  }
+  function buildThumbs() {
+    thumbs.innerHTML = '';
+    pages.forEach(function (src, i) {
+      var b = el('button', 'book__thumb');
+      b.type = 'button'; b.dataset.i = i;
+      b.setAttribute('aria-label', (i + 1) + '쪽으로');
+      var im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
+      b.appendChild(im);
+      b.appendChild(el('span', null, String(i + 1)));
+      thumbs.appendChild(b);
+    });
+  }
+  function jump(i) {
+    if (i === at || i < 0 || i >= pages.length) return;
+    if (mode === 'flip' && pf) {
+      /* 바로 옆 쪽은 넘기기, 멀리 떨어진 쪽은 한 번 넘기는 모습으로 그 쪽까지 */
+      pf.flip(i, 'top');
+    } else {
+      at = i; setBase(i); label(); preload(i + 1);
     }
   }
   function preload(i) { if (pages[i]) { var im = new Image(); im.src = pages[i]; } }
@@ -191,6 +228,7 @@
     box.classList.toggle('is-spread', spread);
     box.classList.remove('is-used');
     hint.textContent = light && light.matches ? '옆으로 밀거나 페이지를 눌러서 넘기세요' : '페이지를 누르거나 모서리를 끌어서 넘기세요';
+    buildThumbs();
     label(); preload(1);
     returnFocus = opts.opener || document.activeElement;
     box.hidden = false;
@@ -226,7 +264,7 @@
     else if (e.key === 'ArrowRight' || e.key === 'PageDown') go(1);
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(-1);
     else if (e.key === 'Tab') {
-      var f = [prevBtn, nextBtn, closeBtn].filter(function (b) { return !b.disabled; });
+      var f = [closeBtn, thumbs.querySelector('.is-on'), prevBtn, nextBtn].filter(function (b) { return b && !b.disabled; });
       var i = f.indexOf(document.activeElement);
       e.preventDefault();
       f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();

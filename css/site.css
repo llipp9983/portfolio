@@ -896,8 +896,8 @@ body.is-viewing { overflow: hidden; }
 .book__flip .sft__wrapper { height: 100%; padding-bottom: 0 !important; }
 
 /* 기획서 책: 단순한 화면 (위 제목·닫기, 가운데 책, 아래 이전·쪽수·다음) */
-.book { grid-template-rows: auto 1fr auto auto; place-items: center; gap: 14px; padding: 18px clamp(16px, 4vw, 56px) 22px; background: #0d0d1c; }
-.book .book__stage { width: min(100%, calc((100vh - 190px) * var(--r, 1.7778))); }
+.book { grid-template-rows: auto auto 1fr auto auto; place-items: center; gap: 14px; padding: 18px clamp(16px, 4vw, 56px) 22px; background: #0d0d1c; }
+.book .book__stage { width: min(100%, calc((100vh - 270px) * var(--r, 1.7778))); }
 .book__top { justify-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
 .book__title { font-size: 15px; font-weight: 600; color: var(--night-sub); }
 .book__x { position: relative; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .08); transition: background-color .2s ease-out; }
@@ -926,3 +926,13 @@ body.is-viewing { overflow: hidden; }
 .book.is-spread .book__stage.is-front .book__flip::after, .book.is-spread .book__stage.is-back .book__flip::after { opacity: 0; }
 .book.is-spread .book__sheet::after { background: none; }
 @media (prefers-reduced-motion: reduce) { .book.is-spread .book__stage { transition: none; } }
+
+/* 기획서 책: 위쪽 쪽 바로 가기 줄 */
+.book__thumbs { justify-self: stretch; display: flex; gap: 8px; max-width: 100%; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .25) transparent; }
+.book__thumb { position: relative; flex: 0 0 auto; width: 96px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: rgba(255, 255, 255, .06); opacity: .5; outline: 2px solid transparent; outline-offset: 2px; transition: opacity .2s ease-out, outline-color .2s ease-out; }
+.book__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.book__thumb span { position: absolute; left: 5px; bottom: 4px; padding: 1px 6px; border-radius: 999px; background: rgba(8, 8, 26, .75); font-size: 11px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+.book__thumb:hover { opacity: .85; }
+.book__thumb.is-on { opacity: 1; outline-color: #fff; }
+.book__thumb:focus-visible { outline-color: var(--blue-soft); opacity: 1; }
+@media (max-width: 899px) { .book__thumb { width: 64px; } .book .book__stage { width: min(100%, calc((100vh - 240px) * var(--r, 1.7778))); } }
